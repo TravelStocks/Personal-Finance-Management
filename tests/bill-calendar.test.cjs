@@ -4,6 +4,13 @@ const {loadModel}=require('../scripts/finance-review.cjs');
 const {billCalendarEvents}=loadModel('bill-calendar-model');
 const bill={id:'subscription',name:'Subscription',amount:108,date:'2026-11-18',kind:'订阅'};
 
+test('accounting calendar includes payments through the ninth and excludes the next period',()=>{
+  const range={start:'2026-11-10',end:'2026-12-09'};
+  const rows=billCalendarEvents([{...bill,date:'2026-12-18',payments:{'2026-11':'2026-12-05'}},
+    {...bill,id:'early',date:'2026-11-01'}, {...bill,id:'next',date:'2026-12-10'}, {...bill,id:'due',date:'2026-12-09'}],'2026-11',range);
+  assert.deepEqual(rows.map(r=>r.date),['2026-12-05','2026-12-09']);assert.equal(rows[0].paid,true);assert.equal(rows[1].paid,false);
+});
+
 test('calendar shows saved payment status and exact date without booking another expense',()=>{
   const paid={...bill,payments:{'2026-11':'2026-11-20'}};
   const before=structuredClone(paid);

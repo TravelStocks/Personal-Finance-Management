@@ -19,6 +19,8 @@ import {planYearLabel, planYearProgress} from "./plan-year";
 import {financeChartData, financeHealth, waterfallSteps} from "./finance-chart-model";
 import {billCalendarEvents} from "./bill-calendar-model";
 import {budgetCompletion} from "./budget-completion-model";
+import {accountingLedger} from "./accounting-ledger-model";
+import {expenseMonth,expensePeriod} from "./expense-period";
 import ReviewUpdateHistory from "./review-update-history";
 import {commitReviewUpdate, dashboardSourceSignature, parseReviewUpdates, type ReviewUpdate} from "./review-dashboard-sync";
 import {commitReviewModule, reviewModuleLabels, reviewModuleSignature, type ReviewModule} from "./review-module-sync";
@@ -1634,13 +1636,18 @@ export default function FinanceDashboard() {
   }
 
   const activeMonth = monthlyRecords.find((item) => item.id === selectedMonth) ?? monthlyRecords[0];
-  const salary = activeMonth.salary;
-  const stockIncome = activeMonth.stockIncome;
-  const otherIncome = activeMonth.otherIncome;
+  const accounting=useMemo(()=>accountingLedger(monthlyRecords,datedEntries,financeReviews,reviewUpdates),[monthlyRecords,datedEntries,financeReviews,reviewUpdates]);
+  const accountingMonth=accounting.months.find(row=>row.id===activeMonth.id)!;
+  const accountingRange=expensePeriod(activeMonth.id);
+  const accountingLabel=`${accountingRange.start} 至 ${accountingRange.end}`;
+  const salary = accountingMonth.salary;
+  const stockIncome = accountingMonth.stockIncome;
+  const otherIncome = accountingMonth.otherIncome;
   const budgets = activeMonth.budgets;
-  const paymentsForMonth=(id:string)=>projectPayments(fundBuckets,id+"-01",id+"-31");
+  const accountingBudgets=accountingMonth.budgets;
+  const paymentsForMonth=(id:string)=>{const range=expensePeriod(id);return projectPayments(fundBuckets,range.start,range.end);};
   const monthPayments=paymentsForMonth(activeMonth.id);
-  const monthConsumption=(record:MonthRecord)=>Math.round((recordSpendingActual(record)+paymentsForMonth(record.id).total)*100)/100;
+  const monthConsumption=(record:MonthRecord)=>Math.round((recordSpendingActual(accounting.months.find(row=>row.id===record.id)??record)+paymentsForMonth(record.id).total)*100)/100;
   const actualIncome = salary + Math.max(stockIncome, 0) + otherIncome;
   const annualPlanTotals = calculateAnnualBudgetPlan(annualBudgetPlan);
   const cashPlanTotals = annualPlanTotals[annualBudgetPlan.mode];
@@ -1682,7 +1689,7 @@ export default function FinanceDashboard() {
     const budgetUsage = monthlyBudgetUsage(actualIncome, spendingActual, annualBudgetPlan);
     const spendingPlan = budgets.reduce((sum, item) => sum + item.plan, 0);
     const budgetRemaining = budgetUsage.remaining;
-    const fixedSpending = budgets.filter((item) => item.fixed).reduce((sum, item) => sum + item.actual, 0);
+    const fixedSpending = accountingBudgets.filter((item) => item.fixed).reduce((sum, item) => sum + item.actual, 0);
     const requiredSpending = budgets.filter((item) => item.required).reduce((sum, item) => sum + item.plan, 0);
     const investmentValue = reviewInvestmentTotal({holdings,fxUsd,fxHkd});
     const investmentCost = holdings.reduce((sum, item) => sum + toCny(item.cost, item.currency, fxUsd, fxHkd), 0);
@@ -1898,15 +1905,15 @@ export default function FinanceDashboard() {
   })();
   const ledgerEvents: CashflowEvent[] = [
     ...monthPayments.rows.map(p=>({date:p.actualDate!,item:p.name,inflow:0,outflow:p.current,kind:"已记账"})),
-    ...datedEntries.filter(row => row.date.startsWith(selectedMonth + "-")).map(row => ({
+    ...datedEntries.filter(row => expenseMonth(row.date)===selectedMonth).map(row => ({
       date: row.date,
       item: row.flow === "income" ? (row.categoryId === "salary" ? "工资" : "其他收入")
-        : budgets.find(item => item.id === row.categoryId)?.name ?? "支出",
+        : monthlyRecords.find(month=>month.id===row.date.slice(0,7))?.budgets.find(item => item.id === row.categoryId)?.name ?? "支出",
       inflow: row.flow === "income" ? row.amount : 0,
       outflow: row.flow === "expense" ? row.amount : 0,
       kind: "已记账",
     })),
-    ...billCalendarEvents(reminders, selectedMonth),
+    ...billCalendarEvents(reminders, selectedMonth, accountingRange),
   ].sort((a, b) => a.date.localeCompare(b.date));
 
   function updateAccount(id: string, patch: Partial<Account>) {
@@ -2401,14 +2408,14 @@ export default function FinanceDashboard() {
       id: "monthly-overview-income",
       title: "所选月已录收入",
       value: money(actualIncome),
-      detail: `${activeMonth.label}（自然月账本） / 工资 ${money(salary)} / 其他及股票收益 ${money(otherIncome + Math.max(stockIncome, 0))}`,
+      detail: `${accountingLabel} / 工资 ${money(salary)} / 其他及股票收益 ${money(otherIncome + Math.max(stockIncome, 0))}`,
       tone: "blue" as Tone,
     },
     {
       id: "monthly-overview-living",
       title: "所选月实际支出",
       value: reviewMoney(totals.spendingActual),
-      detail: `${activeMonth.label} / 账本实际支出 ${reviewMoney(recordSpendingActual(activeMonth))} + 大花费项目实付 ${reviewMoney(monthPayments.total)}`,
+      detail: `${accountingLabel} / 账本实际支出 ${reviewMoney(recordSpendingActual(accountingMonth))} + 大花费项目实付 ${reviewMoney(monthPayments.total)}`,
       tone: "green" as Tone,
     },
     {
@@ -2451,7 +2458,7 @@ export default function FinanceDashboard() {
     { label: "炒股月结", value: Math.max(stockIncome, 0), color: palette[1] },
     { label: "其他收入", value: otherIncome, color: palette[3] },
   ];
-  const reportMonthRecords = monthlyRecords
+  const reportMonthRecords = accounting.months
     .filter((record) => record.id >= reportStartMonthId)
     .sort((a, b) => a.id.localeCompare(b.id));
   const monthlyIncomeTrend = reportMonthRecords.map((record, index) => ({
@@ -2481,13 +2488,13 @@ export default function FinanceDashboard() {
       color: palette[index % palette.length],
       detail: item.type.trim() || "未分类",
     }));
-  const chartModel = financeChartData(actualIncome, budgets, annualBudgetPlan, monthPayments.total);
+  const chartModel = financeChartData(actualIncome, accountingBudgets, annualBudgetPlan, monthPayments.total);
   const monthlyFundData = chartModel.monthly.map((item, index) => ({...item, color: palette[index % palette.length],
     detail: money(item.value)}));
-  const budgetStatus = budgetCompletion(annualBudgetPlan, budgets, selectedMonth, financeReviews, reviewUpdates);
+  const budgetStatus = budgetCompletion(annualBudgetPlan, accountingBudgets, selectedMonth, financeReviews, reviewUpdates);
   const monthlyBudgetData = chartModel.budget.map((item, index) => ({...item, color: palette[index % palette.length],
     completed: budgetStatus[item.id].completed,
-    completionDetail: `本月已记录 ${reviewMoney(budgetStatus[item.id].actual)}`}));
+    completionDetail: `本账期已记录 ${reviewMoney(budgetStatus[item.id].actual)}${budgetStatus[item.id].uncertain?"；跨账期划拨归属待确认":""}`}));
   const topSpendingData = [...monthlyFundData].sort((a, b) => b.value - a.value);
   const spendingChartData = monthlyFundData.map(item => ({...item,
     max: Math.max(item.plan, Math.abs(item.value), 1), detail: `${money(item.value)} / ${money(item.plan)}`}));
@@ -2746,7 +2753,7 @@ export default function FinanceDashboard() {
           : `应急金继续向 ${emergencyMonths} 个月、${money(totals.emergencyTarget)} 的统一目标推进；分期余额按实际核对。`,
     },
   ];
-  const monthlyLearning = summarizeLearning(budgets);
+  const monthlyLearning = summarizeLearning(accountingBudgets);
   const monthlyAnalysisReportText = [
     `${activeMonth.label}财务分析报告`,
     "",
@@ -2776,7 +2783,7 @@ export default function FinanceDashboard() {
     { id: "salary", name: "工资", amount: salary, flow: "收入", source: `${activeMonth.label}收入底表` },
     { id: "stock-income", name: "炒股月结", amount: Math.max(stockIncome, 0), flow: "收入", source: `${activeMonth.label}收入底表` },
     { id: "other-income", name: "其他收入", amount: otherIncome, flow: "收入", source: `${activeMonth.label}收入底表` },
-    { id: "spending-actual", name: "账本实际支出", amount: recordSpendingActual(activeMonth), flow: "支出", source: "支出预算底表实际汇总" },
+    { id: "spending-actual", name: "账本实际支出", amount: recordSpendingActual(accountingMonth), flow: "支出", source: `${accountingLabel} 实际汇总` },
     { id: "project-payments", name: "大花费项目实付", amount: monthPayments.total, flow: "支出", source: "按实际日期归月，不重复计入已记账项目" },
     { id: "investment-earmark", name: "投资基金预留", amount: totals.budgetUsage.investment, flow: "支出", source: "当前预算方案，每月预留一次；非消费" },
     { id: "emergency-earmark", name: "应急基金预留", amount: totals.budgetUsage.emergency, flow: "支出", source: "当前预算方案，每月预留一次；非消费" },
@@ -3016,7 +3023,7 @@ export default function FinanceDashboard() {
           <div className="section-title">
             <div>
               <h2 id="finance-overview-title">账户与收支总览</h2>
-              <p>{activeMonth.label}账本 · {dashboardAsOf ? `最近整期更新截至 ${dashboardAsOf}` : "尚未整期更新"} · 账户与持仓为当前模块余额。</p>
+              <p>{accountingLabel} · 10号账期 · {dashboardAsOf ? `最近整期更新截至 ${dashboardAsOf}` : "尚未整期更新"} · 账户与持仓为当前模块余额。</p>
             </div>
             <span className="pill good">公开页已脱敏</span>
           </div>
@@ -3077,14 +3084,16 @@ export default function FinanceDashboard() {
             <div className="section-title compact">
               <div>
                 <h2>图表分析区</h2>
-                <p>{activeMonth.label} · 实际收支与预算分开统计，账户余额按最新数据统计。</p>
+                <p>{accountingLabel} · 10号账期 · 账户余额按最新数据统计。</p>
+                {accounting.undatedCount>0&&<p>历史底表有 {accounting.undatedCount} 项未标日期金额，暂沿用原月份归属。</p>}
+                {accounting.warnings.length>0&&<p role="alert">待确认：{accounting.warnings.join("；")}。待确认金额未补算。</p>}
               </div>
             </div>
             <div className="chart-grid four">
-              <ChartPanel title="账本现金流日历" summary={`${activeMonth.label}账本及提醒记录`}>
+              <ChartPanel title="账本现金流日历" summary={accountingLabel}>
                 <CashflowCalendar events={ledgerEvents} />
               </ChartPanel>
-              <ChartPanel title="本月实际收支" summary={activeMonth.label} className="monthly-actual-panel">
+              <ChartPanel title="本月实际收支" summary={accountingLabel} className="monthly-actual-panel">
                 <section className="monthly-actual-section" aria-label="本月实际收入">
                   <div className="monthly-actual-heading"><h3>本月实际收入</h3><strong className="positive">{reviewMoney(actualIncome)}</strong></div>
                   {incomeChartData.some(item => item.value !== 0) ? <HorizontalBarChart data={incomeChartData.filter(item => item.value !== 0)} valueFormatter={money} /> : <p className="muted">本月暂无实际收入</p>}
@@ -3094,7 +3103,7 @@ export default function FinanceDashboard() {
                   {topSpendingData.length ? <HorizontalBarChart data={topSpendingData} valueFormatter={money} /> : <p className="muted">本月暂无实际支出</p>}
                 </section>
               </ChartPanel>
-              <ChartPanel title="本月收支现金瀑布" summary={`${activeMonth.label} / 实际收支，不含预算预留`}>
+              <ChartPanel title="本月收支现金瀑布" summary={`${accountingLabel} / 实际收支`}>
                 <WaterfallChart data={monthlyWaterfall} />
               </ChartPanel>
               <ChartPanel title="本月预算分配" summary={`计划 ${money(totals.budgetUsage.budget)} / 含投资与应急预留`}>
@@ -3198,7 +3207,7 @@ export default function FinanceDashboard() {
                           <p>基金按当前预算方案每月自动预留一次，转入账户不再另记消费；以下账本保留实际消费明细。</p>
                           <DatedLedgerEditor key={`spending-${activeMonth.id}`} flow="expense" month={activeMonth} entries={datedEntries} onSave={saveDatedEntry} onDelete={deleteDatedEntry}/>
                           <EditableBudgetTable budgets={budgets} deleteBudget={deleteBudget} addBudget={addBudget} addDetailedBudgets={addDetailedBudgets} updateBudget={updateBudget} />
-                          <LearningUsage budgets={budgets} monthLabel={activeMonth.label} allowance={annualBudgetPlan.rows.find(row => row.id === "learning")?.[annualBudgetPlan.mode] ?? 0}/>
+                          <LearningUsage budgets={accountingBudgets} monthLabel={accountingLabel} allowance={annualBudgetPlan.rows.find(row => row.id === "learning")?.[annualBudgetPlan.mode] ?? 0}/>
                         </>
                       }
                       charts={
@@ -3458,7 +3467,7 @@ export default function FinanceDashboard() {
                             <Stat label="当前进度" value={percent(totals.emergencyCoverage / Math.max(emergencyMonths, 1))} />
                           </div>
                           <label className="field"><span>学习统计月份</span><select aria-label="学习统计月份" value={selectedMonth} onChange={event => setSelectedMonth(event.target.value)}>{monthlyRecords.map(record => <option key={record.id} value={record.id}>{record.label}</option>)}</select></label>
-                          <LearningUsage budgets={budgets} monthLabel={activeMonth.label} allowance={annualBudgetPlan.rows.find(row => row.id === "learning")?.[annualBudgetPlan.mode] ?? 0}/>
+                          <LearningUsage budgets={accountingBudgets} monthLabel={accountingLabel} allowance={annualBudgetPlan.rows.find(row => row.id === "learning")?.[annualBudgetPlan.mode] ?? 0}/>
                         </>
                       }
                       charts={
@@ -5115,7 +5124,7 @@ function EditableFundBucketTable({
         <strong>自动锁定：投资待投金 {money(investmentReserve)}</strong>
         <span>应急、旅游、学习、家庭专户也计占用；关联同一账户的项目不重复扣款。未关联项目按额外占用计。</span>
       </div>
-      <p className="table-subtext">预算日期不入账。填写实际日期后，实际金额计入付款所在自然月，不再锁定项目资金；同一笔已在当月支出账本记录的，请勾选「已计入支出账本」。</p>
+      <p className="table-subtext">预算日期不入账。实付按10日至次月9日归属账期，10日前付款计入上一账期，不再锁定项目资金；已记入支出账本的项目不重复计入。</p>
       <div className="table-wrap spreadsheet-wrap">
         <table className="spreadsheet-table fund-bucket-table">
           <thead>

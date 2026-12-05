@@ -18,6 +18,7 @@ import {advanceDashboardSource, changedDashboardScopes, dashboardScopes, dashboa
 import type {WeeklyNotes} from "./review-note-model";
 import {reviewExpenseMonths} from "./review-ledger-sync";
 import {expenseMonth} from "./expense-period";
+import MonthlyReviewPanel from "./monthly-review-panel";
 import {goalBalanceSource} from "./goal-sync-model";
 
 function download(name: string, content: string, type: string) {
@@ -65,7 +66,7 @@ export default function FinanceReviewPanel({records, weeklyNotes = {}, onSaveNot
   const [draftModules,setDraftModules] = useState(moduleSignatures);
   const conflicts=changedDashboardScopes(draftSource,sourceSignature);
   const conflictMessage=`需重新核对：${conflicts.map(key=>reviewModuleLabels[key]).join("、")}。未保存的输入仍保留。`;
-  const [view, setView] = useState<"entry" | "report">(records.length ? "report" : "entry");
+  const [view, setView] = useState<"entry" | "report" | "monthly">(records.length ? "report" : "entry");
   const [selectedId, setSelectedId] = useState(records[0]?.id ?? "");
   const [status, setStatus] = useState("");
   const [budgetMode, setBudgetMode] = useState<BudgetMonthMode>(plan.mode);
@@ -451,6 +452,7 @@ export default function FinanceReviewPanel({records, weeklyNotes = {}, onSaveNot
       <div className="period-tabs" aria-label="复盘视图">
         <button type="button" className={view === "entry" ? "active" : ""} aria-pressed={view === "entry"} onClick={() => setView("entry")}>更新数据</button>
         <button type="button" className={view === "report" ? "active" : ""} aria-pressed={view === "report"} onClick={() => setView("report")}>前后对比</button>
+        <button type="button" className={view === "monthly" ? "active" : ""} aria-pressed={view === "monthly"} onClick={() => setView("monthly")}>月度复盘</button>
       </div>
       <div className="data-actions">
         <button className="secondary-button" type="button" onClick={downloadTemplate}>下载模板</button>
@@ -460,6 +462,13 @@ export default function FinanceReviewPanel({records, weeklyNotes = {}, onSaveNot
       </div>
     </div>
     {status && <p className="review-status" role="status">{status}</p>}
+    {view==="monthly"&&<MonthlyReviewPanel records={records} updates={moduleUpdates} today={today} projects={focusSource.projects} onSave={record=>{
+      confirmOrRun(records.some(row=>row.id===record.id),"该账期已有月度报告，是否按最新周复盘更新？旧版本将保留在历史中。",()=>{
+        onChange(upsertFinanceReview(records,record),{record,publish:false,sourceSignature});
+        setSelectedId(record.id);setStatus("月度复盘已保存，未重复写入账本，周复盘与历史版本保留。");
+        setSaveResult({title:"保存并更新完毕",message:"月度复盘已按10号账期汇总保存，没有重复记账。"});
+      });
+    }}/>}
     {view === "entry" && <form noValidate onSubmit={event => {
       event.preventDefault();
       const invalid=event.currentTarget.querySelector<HTMLInputElement>("input:invalid,select:invalid,textarea:invalid");
@@ -473,7 +482,7 @@ export default function FinanceReviewPanel({records, weeklyNotes = {}, onSaveNot
       <div className="review-toolbar">{revision ? <><strong>正在修订：{revision.start} 至 {revision.end}</strong><button type="button" className="secondary-button" onClick={()=>resetDraft("week",today)}>退出修订，返回本周</button></> : <><span>当前看板截至：{dashboardAsOf || "尚未整期更新"}</span><button type="button" className="secondary-button" onClick={refreshDashboard}>重新带入当前模块</button></>}</div>
       {publish && conflicts.length>0 && <div role="alert">{conflictMessage} <button type="button" className="secondary-button" onClick={resolveConflicts}>只带入变化的模块</button></div>}
       <div className="review-fields">
-        <label className="field"><span>复盘周期</span><select disabled={Boolean(revision)} value={draft.type} onChange={event => resetDraft(event.target.value as ReviewType)}>{Object.entries(reviewTypeNames).map(([type,name]) => <option key={type} value={type}>{name}</option>)}</select></label>
+        <label className="field"><span>复盘周期</span><select disabled={Boolean(revision)} value={draft.type} onChange={event => event.target.value==="month"?setView("monthly"):resetDraft(event.target.value as ReviewType)}>{Object.entries(reviewTypeNames).map(([type,name]) => <option key={type} value={type}>{name}</option>)}</select></label>
         <label className="field"><span>数据截至</span><input type="date" required readOnly={Boolean(revision)} value={draft.end} onInput={event => {if (!revision && event.currentTarget.validity.valid && event.currentTarget.value && event.currentTarget.value !== draft.end) resetDraft(draft.type, event.currentTarget.value);}}/></label>
         <label className="field"><span>本期外部收入</span><input aria-label="本期外部收入" type="number" step="0.01" required readOnly={boundIncome} value={draft.income ?? ""} onChange={event => setDraft({...draft, income:numeric(event.target.value)})}/></label>
       </div>

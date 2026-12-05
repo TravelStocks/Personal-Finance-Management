@@ -119,6 +119,7 @@ export type FinanceReview = {
   income: number;
   amounts: Record<ReviewCategory, number>;
   expenseMonthSplit?: Partial<Record<Exclude<ReviewCategory,"investment"|"emergency">,number>>;
+  monthlyProjectPaid?: number;
   notes: Partial<Record<ReviewCategory, string>>;
   balances: ReviewBalances;
   summary: string;
@@ -305,6 +306,10 @@ export function parseFinanceReview(value: unknown): FinanceReview {
     if(Object.keys(split).some(key=>!reviewCategories.some(row=>row.flow==="expense" && row.id===key))) throw new Error("跨月支出分类无效。");
     record.expenseMonthSplit=Object.fromEntries(Object.entries(split).map(([key,value])=>[key,amount(value,`${key}跨月归属金额`)]));
   }
+  if(input.monthlyProjectPaid!==undefined) {
+    if(type!=="month")throw new Error("月度项目实付快照仅用于月度复盘。");
+    record.monthlyProjectPaid=amount(input.monthlyProjectPaid,"月度项目实付");
+  }
   if (input.investments !== undefined) {
     const raw=object(input.investments), ids=new Set<string>();
     if (!Array.isArray(raw.holdings)) throw new Error("投资明细须为列表");
@@ -365,7 +370,7 @@ export function parseFinanceReviews(value: unknown): FinanceReview[] {
 }
 export function reviewTotals(record: FinanceReview, projects?:PaymentSource[]) {
   const ordinary = sum(reviewCategories.filter(row => row.flow === "expense").map(row => record.amounts[row.id]));
-  const projectPaid = record.type === "week" ? projectPayments(projects ?? record.focus?.projects ?? [],record.start,record.end).total : 0;
+  const projectPaid = record.type === "week" ? projectPayments(projects ?? record.focus?.projects ?? [],record.start,record.end).total : record.monthlyProjectPaid ?? 0;
   const spending = sum([ordinary,projectPaid]);
   const assets = sum([record.balances.cash, record.balances.investments, record.balances.otherAssets]);
   return {income: record.income, ordinary, projectPaid, spending, surplus: sum([record.income, -spending]), assets,

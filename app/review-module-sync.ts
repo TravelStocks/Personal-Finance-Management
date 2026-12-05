@@ -192,7 +192,7 @@ export function commitReviewModule<T extends DashboardState>(state:T,draft:Revie
       next.monthlyRecords=syncWeeklyReview(state.monthlyRecords,state.datedEntries ?? [],parseFinanceReview(valid));
       next.goals=addParentSupport(state.goals,`week:${draft.start}`,patch.amounts!.parents!);
     }
-    next.selectedMonth=module==="spending" ? expenseMonth(draft.end) : draft.end.slice(0,7);
+    next.selectedMonth=expenseMonth(draft.end);
   }
   if(module==="accounts" || module==="spending" || module==="goals") next.goals=syncAccountGoals(next.goals,next.accounts);
   const snapshot=(data:DashboardState)=>{const copy={...data};delete copy.reviewUpdates;return structuredClone(copy);};
