@@ -1095,7 +1095,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 		var e = j.p;
 		return e === 0 ? (e = window.event, e === void 0 ? 32 : mp(e.type)) : e;
 	}
-	function B(e, t) {
+	function rt(e, t) {
 		var n = j.p;
 		try {
 			return j.p = e, t();
@@ -1103,17 +1103,17 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 			j.p = n;
 		}
 	}
-	var rt = Math.random().toString(36).slice(2), it = "__reactFiber$" + rt, at = "__reactProps$" + rt, ot = "__reactContainer$" + rt, st = "__reactEvents$" + rt, ct = "__reactListeners$" + rt, lt = "__reactHandles$" + rt, ut = "__reactResources$" + rt, dt = "__reactMarker$" + rt;
+	var it = Math.random().toString(36).slice(2), B = "__reactFiber$" + it, at = "__reactProps$" + it, ot = "__reactContainer$" + it, st = "__reactEvents$" + it, ct = "__reactListeners$" + it, lt = "__reactHandles$" + it, ut = "__reactResources$" + it, dt = "__reactMarker$" + it;
 	function ft(e) {
-		delete e[it], delete e[at], delete e[st], delete e[ct], delete e[lt];
+		delete e[B], delete e[at], delete e[st], delete e[ct], delete e[lt];
 	}
 	function pt(e) {
-		var t = e[it];
+		var t = e[B];
 		if (t) return t;
 		for (var n = e.parentNode; n;) {
-			if (t = n[ot] || n[it]) {
+			if (t = n[ot] || n[B]) {
 				if (n = t.alternate, t.child !== null || n !== null && n.child !== null) for (e = df(e); e !== null;) {
-					if (n = e[it]) return n;
+					if (n = e[B]) return n;
 					e = df(e);
 				}
 				return t;
@@ -1123,7 +1123,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 		return null;
 	}
 	function mt(e) {
-		if (e = e[it] || e[ot]) {
+		if (e = e[B] || e[ot]) {
 			var t = e.tag;
 			if (t === 5 || t === 6 || t === 13 || t === 31 || t === 26 || t === 27 || t === 3) return e;
 		}
@@ -1141,22 +1141,22 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 			hoistableScripts: /* @__PURE__ */ new Map()
 		}, t;
 	}
-	function ht(e) {
+	function U(e) {
 		e[dt] = !0;
 	}
-	var gt = /* @__PURE__ */ new Set(), _t = {};
+	var ht = /* @__PURE__ */ new Set(), gt = {};
+	function _t(e, t) {
+		vt(e, t), vt(e + "Capture", t);
+	}
 	function vt(e, t) {
-		yt(e, t), yt(e + "Capture", t);
+		for (gt[e] = t, e = 0; e < t.length; e++) ht.add(t[e]);
 	}
-	function yt(e, t) {
-		for (_t[e] = t, e = 0; e < t.length; e++) gt.add(t[e]);
+	var yt = RegExp("^[:A-Z_a-z\\u00C0-\\u00D6\\u00D8-\\u00F6\\u00F8-\\u02FF\\u0370-\\u037D\\u037F-\\u1FFF\\u200C-\\u200D\\u2070-\\u218F\\u2C00-\\u2FEF\\u3001-\\uD7FF\\uF900-\\uFDCF\\uFDF0-\\uFFFD][:A-Z_a-z\\u00C0-\\u00D6\\u00D8-\\u00F6\\u00F8-\\u02FF\\u0370-\\u037D\\u037F-\\u1FFF\\u200C-\\u200D\\u2070-\\u218F\\u2C00-\\u2FEF\\u3001-\\uD7FF\\uF900-\\uFDCF\\uFDF0-\\uFFFD\\-.0-9\\u00B7\\u0300-\\u036F\\u203F-\\u2040]*$"), bt = {}, xt = {};
+	function St(e) {
+		return Se.call(xt, e) ? !0 : Se.call(bt, e) ? !1 : yt.test(e) ? xt[e] = !0 : (bt[e] = !0, !1);
 	}
-	var bt = RegExp("^[:A-Z_a-z\\u00C0-\\u00D6\\u00D8-\\u00F6\\u00F8-\\u02FF\\u0370-\\u037D\\u037F-\\u1FFF\\u200C-\\u200D\\u2070-\\u218F\\u2C00-\\u2FEF\\u3001-\\uD7FF\\uF900-\\uFDCF\\uFDF0-\\uFFFD][:A-Z_a-z\\u00C0-\\u00D6\\u00D8-\\u00F6\\u00F8-\\u02FF\\u0370-\\u037D\\u037F-\\u1FFF\\u200C-\\u200D\\u2070-\\u218F\\u2C00-\\u2FEF\\u3001-\\uD7FF\\uF900-\\uFDCF\\uFDF0-\\uFFFD\\-.0-9\\u00B7\\u0300-\\u036F\\u203F-\\u2040]*$"), xt = {}, St = {};
-	function Ct(e) {
-		return Se.call(St, e) ? !0 : Se.call(xt, e) ? !1 : bt.test(e) ? St[e] = !0 : (xt[e] = !0, !1);
-	}
-	function wt(e, t, n) {
-		if (Ct(t)) if (n === null) e.removeAttribute(t);
+	function Ct(e, t, n) {
+		if (St(t)) if (n === null) e.removeAttribute(t);
 		else {
 			switch (typeof n) {
 				case "undefined":
@@ -1174,7 +1174,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 			e.setAttribute(t, "" + n);
 		}
 	}
-	function Tt(e, t, n) {
+	function wt(e, t, n) {
 		if (n === null) e.removeAttribute(t);
 		else {
 			switch (typeof n) {
@@ -1188,7 +1188,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 			e.setAttribute(t, "" + n);
 		}
 	}
-	function Et(e, t, n, r) {
+	function Tt(e, t, n, r) {
 		if (r === null) e.removeAttribute(n);
 		else {
 			switch (typeof r) {
@@ -1202,7 +1202,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 			e.setAttributeNS(t, n, "" + r);
 		}
 	}
-	function Dt(e) {
+	function Et(e) {
 		switch (typeof e) {
 			case "bigint":
 			case "boolean":
@@ -1213,11 +1213,11 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 			default: return "";
 		}
 	}
-	function Ot(e) {
+	function Dt(e) {
 		var t = e.type;
 		return (e = e.nodeName) && e.toLowerCase() === "input" && (t === "checkbox" || t === "radio");
 	}
-	function kt(e, t, n) {
+	function Ot(e, t, n) {
 		var r = Object.getOwnPropertyDescriptor(e.constructor.prototype, t);
 		if (!e.hasOwnProperty(t) && r !== void 0 && typeof r.get == "function" && typeof r.set == "function") {
 			var i = r.get, a = r.set;
@@ -1242,20 +1242,20 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 			};
 		}
 	}
-	function At(e) {
+	function kt(e) {
 		if (!e._valueTracker) {
-			var t = Ot(e) ? "checked" : "value";
-			e._valueTracker = kt(e, t, "" + e[t]);
+			var t = Dt(e) ? "checked" : "value";
+			e._valueTracker = Ot(e, t, "" + e[t]);
 		}
 	}
-	function jt(e) {
+	function At(e) {
 		if (!e) return !1;
 		var t = e._valueTracker;
 		if (!t) return !0;
 		var n = t.getValue(), r = "";
-		return e && (r = Ot(e) ? e.checked ? "true" : "false" : e.value), e = r, e === n ? !1 : (t.setValue(e), !0);
+		return e && (r = Dt(e) ? e.checked ? "true" : "false" : e.value), e = r, e === n ? !1 : (t.setValue(e), !0);
 	}
-	function Mt(e) {
+	function jt(e) {
 		if (e ||= typeof document < "u" ? document : void 0, e === void 0) return null;
 		try {
 			return e.activeElement || e.body;
@@ -1263,35 +1263,35 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 			return e.body;
 		}
 	}
-	var Nt = /[\n"\\]/g;
-	function Pt(e) {
-		return e.replace(Nt, function(e) {
+	var Mt = /[\n"\\]/g;
+	function Nt(e) {
+		return e.replace(Mt, function(e) {
 			return "\\" + e.charCodeAt(0).toString(16) + " ";
 		});
 	}
-	function Ft(e, t, n, r, i, a, o, s) {
-		e.name = "", o != null && typeof o != "function" && typeof o != "symbol" && typeof o != "boolean" ? e.type = o : e.removeAttribute("type"), t == null ? o !== "submit" && o !== "reset" || e.removeAttribute("value") : o === "number" ? (t === 0 && e.value === "" || e.value != t) && (e.value = "" + Dt(t)) : e.value !== "" + Dt(t) && (e.value = "" + Dt(t)), t == null ? n == null ? r != null && e.removeAttribute("value") : Lt(e, o, Dt(n)) : Lt(e, o, Dt(t)), i == null && a != null && (e.defaultChecked = !!a), i != null && (e.checked = i && typeof i != "function" && typeof i != "symbol"), s != null && typeof s != "function" && typeof s != "symbol" && typeof s != "boolean" ? e.name = "" + Dt(s) : e.removeAttribute("name");
+	function Pt(e, t, n, r, i, a, o, s) {
+		e.name = "", o != null && typeof o != "function" && typeof o != "symbol" && typeof o != "boolean" ? e.type = o : e.removeAttribute("type"), t == null ? o !== "submit" && o !== "reset" || e.removeAttribute("value") : o === "number" ? (t === 0 && e.value === "" || e.value != t) && (e.value = "" + Et(t)) : e.value !== "" + Et(t) && (e.value = "" + Et(t)), t == null ? n == null ? r != null && e.removeAttribute("value") : It(e, o, Et(n)) : It(e, o, Et(t)), i == null && a != null && (e.defaultChecked = !!a), i != null && (e.checked = i && typeof i != "function" && typeof i != "symbol"), s != null && typeof s != "function" && typeof s != "symbol" && typeof s != "boolean" ? e.name = "" + Et(s) : e.removeAttribute("name");
 	}
-	function It(e, t, n, r, i, a, o, s) {
+	function Ft(e, t, n, r, i, a, o, s) {
 		if (a != null && typeof a != "function" && typeof a != "symbol" && typeof a != "boolean" && (e.type = a), t != null || n != null) {
 			if (!(a !== "submit" && a !== "reset" || t != null)) {
-				At(e);
+				kt(e);
 				return;
 			}
-			n = n == null ? "" : "" + Dt(n), t = t == null ? n : "" + Dt(t), s || t === e.value || (e.value = t), e.defaultValue = t;
+			n = n == null ? "" : "" + Et(n), t = t == null ? n : "" + Et(t), s || t === e.value || (e.value = t), e.defaultValue = t;
 		}
-		r ??= i, r = typeof r != "function" && typeof r != "symbol" && !!r, e.checked = s ? e.checked : !!r, e.defaultChecked = !!r, o != null && typeof o != "function" && typeof o != "symbol" && typeof o != "boolean" && (e.name = o), At(e);
+		r ??= i, r = typeof r != "function" && typeof r != "symbol" && !!r, e.checked = s ? e.checked : !!r, e.defaultChecked = !!r, o != null && typeof o != "function" && typeof o != "symbol" && typeof o != "boolean" && (e.name = o), kt(e);
 	}
-	function Lt(e, t, n) {
-		t === "number" && Mt(e.ownerDocument) === e || e.defaultValue === "" + n || (e.defaultValue = "" + n);
+	function It(e, t, n) {
+		t === "number" && jt(e.ownerDocument) === e || e.defaultValue === "" + n || (e.defaultValue = "" + n);
 	}
-	function Rt(e, t, n, r) {
+	function Lt(e, t, n, r) {
 		if (e = e.options, t) {
 			t = {};
 			for (var i = 0; i < n.length; i++) t["$" + n[i]] = !0;
 			for (n = 0; n < e.length; n++) i = t.hasOwnProperty("$" + e[n].value), e[n].selected !== i && (e[n].selected = i), i && r && (e[n].defaultSelected = !0);
 		} else {
-			for (n = "" + Dt(n), t = null, i = 0; i < e.length; i++) {
+			for (n = "" + Et(n), t = null, i = 0; i < e.length; i++) {
 				if (e[i].value === n) {
 					e[i].selected = !0, r && (e[i].defaultSelected = !0);
 					return;
@@ -1301,14 +1301,14 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 			t !== null && (t.selected = !0);
 		}
 	}
-	function zt(e, t, n) {
-		if (t != null && (t = "" + Dt(t), t !== e.value && (e.value = t), n == null)) {
+	function Rt(e, t, n) {
+		if (t != null && (t = "" + Et(t), t !== e.value && (e.value = t), n == null)) {
 			e.defaultValue !== t && (e.defaultValue = t);
 			return;
 		}
-		e.defaultValue = n == null ? "" : "" + Dt(n);
+		e.defaultValue = n == null ? "" : "" + Et(n);
 	}
-	function Bt(e, t, n, r) {
+	function zt(e, t, n, r) {
 		if (t == null) {
 			if (r != null) {
 				if (n != null) throw Error(i(92));
@@ -1320,9 +1320,9 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 			}
 			n ??= "", t = n;
 		}
-		n = Dt(t), e.defaultValue = n, r = e.textContent, r === n && r !== "" && r !== null && (e.value = r), At(e);
+		n = Et(t), e.defaultValue = n, r = e.textContent, r === n && r !== "" && r !== null && (e.value = r), kt(e);
 	}
-	function Vt(e, t) {
+	function Bt(e, t) {
 		if (t) {
 			var n = e.firstChild;
 			if (n && n === e.lastChild && n.nodeType === 3) {
@@ -1332,19 +1332,19 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 		}
 		e.textContent = t;
 	}
-	var Ht = new Set("animationIterationCount aspectRatio borderImageOutset borderImageSlice borderImageWidth boxFlex boxFlexGroup boxOrdinalGroup columnCount columns flex flexGrow flexPositive flexShrink flexNegative flexOrder gridArea gridRow gridRowEnd gridRowSpan gridRowStart gridColumn gridColumnEnd gridColumnSpan gridColumnStart fontWeight lineClamp lineHeight opacity order orphans scale tabSize widows zIndex zoom fillOpacity floodOpacity stopOpacity strokeDasharray strokeDashoffset strokeMiterlimit strokeOpacity strokeWidth MozAnimationIterationCount MozBoxFlex MozBoxFlexGroup MozLineClamp msAnimationIterationCount msFlex msZoom msFlexGrow msFlexNegative msFlexOrder msFlexPositive msFlexShrink msGridColumn msGridColumnSpan msGridRow msGridRowSpan WebkitAnimationIterationCount WebkitBoxFlex WebKitBoxFlexGroup WebkitBoxOrdinalGroup WebkitColumnCount WebkitColumns WebkitFlex WebkitFlexGrow WebkitFlexPositive WebkitFlexShrink WebkitLineClamp".split(" "));
-	function Ut(e, t, n) {
+	var Vt = new Set("animationIterationCount aspectRatio borderImageOutset borderImageSlice borderImageWidth boxFlex boxFlexGroup boxOrdinalGroup columnCount columns flex flexGrow flexPositive flexShrink flexNegative flexOrder gridArea gridRow gridRowEnd gridRowSpan gridRowStart gridColumn gridColumnEnd gridColumnSpan gridColumnStart fontWeight lineClamp lineHeight opacity order orphans scale tabSize widows zIndex zoom fillOpacity floodOpacity stopOpacity strokeDasharray strokeDashoffset strokeMiterlimit strokeOpacity strokeWidth MozAnimationIterationCount MozBoxFlex MozBoxFlexGroup MozLineClamp msAnimationIterationCount msFlex msZoom msFlexGrow msFlexNegative msFlexOrder msFlexPositive msFlexShrink msGridColumn msGridColumnSpan msGridRow msGridRowSpan WebkitAnimationIterationCount WebkitBoxFlex WebKitBoxFlexGroup WebkitBoxOrdinalGroup WebkitColumnCount WebkitColumns WebkitFlex WebkitFlexGrow WebkitFlexPositive WebkitFlexShrink WebkitLineClamp".split(" "));
+	function Ht(e, t, n) {
 		var r = t.indexOf("--") === 0;
-		n == null || typeof n == "boolean" || n === "" ? r ? e.setProperty(t, "") : t === "float" ? e.cssFloat = "" : e[t] = "" : r ? e.setProperty(t, n) : typeof n != "number" || n === 0 || Ht.has(t) ? t === "float" ? e.cssFloat = n : e[t] = ("" + n).trim() : e[t] = n + "px";
+		n == null || typeof n == "boolean" || n === "" ? r ? e.setProperty(t, "") : t === "float" ? e.cssFloat = "" : e[t] = "" : r ? e.setProperty(t, n) : typeof n != "number" || n === 0 || Vt.has(t) ? t === "float" ? e.cssFloat = n : e[t] = ("" + n).trim() : e[t] = n + "px";
 	}
-	function Wt(e, t, n) {
+	function Ut(e, t, n) {
 		if (t != null && typeof t != "object") throw Error(i(62));
 		if (e = e.style, n != null) {
 			for (var r in n) !n.hasOwnProperty(r) || t != null && t.hasOwnProperty(r) || (r.indexOf("--") === 0 ? e.setProperty(r, "") : r === "float" ? e.cssFloat = "" : e[r] = "");
-			for (var a in t) r = t[a], t.hasOwnProperty(a) && n[a] !== r && Ut(e, a, r);
-		} else for (var o in t) t.hasOwnProperty(o) && Ut(e, o, t[o]);
+			for (var a in t) r = t[a], t.hasOwnProperty(a) && n[a] !== r && Ht(e, a, r);
+		} else for (var o in t) t.hasOwnProperty(o) && Ht(e, o, t[o]);
 	}
-	function Gt(e) {
+	function Wt(e) {
 		if (e.indexOf("-") === -1) return !1;
 		switch (e) {
 			case "annotation-xml":
@@ -1358,7 +1358,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 			default: return !0;
 		}
 	}
-	var Kt = new Map([
+	var Gt = new Map([
 		["acceptCharset", "accept-charset"],
 		["htmlFor", "for"],
 		["httpEquiv", "http-equiv"],
@@ -1437,53 +1437,53 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 		["writingMode", "writing-mode"],
 		["xmlnsXlink", "xmlns:xlink"],
 		["xHeight", "x-height"]
-	]), qt = /^[\u0000-\u001F ]*j[\r\n\t]*a[\r\n\t]*v[\r\n\t]*a[\r\n\t]*s[\r\n\t]*c[\r\n\t]*r[\r\n\t]*i[\r\n\t]*p[\r\n\t]*t[\r\n\t]*:/i;
-	function Jt(e) {
-		return qt.test("" + e) ? "javascript:throw new Error('React has blocked a javascript: URL as a security precaution.')" : e;
+	]), Kt = /^[\u0000-\u001F ]*j[\r\n\t]*a[\r\n\t]*v[\r\n\t]*a[\r\n\t]*s[\r\n\t]*c[\r\n\t]*r[\r\n\t]*i[\r\n\t]*p[\r\n\t]*t[\r\n\t]*:/i;
+	function qt(e) {
+		return Kt.test("" + e) ? "javascript:throw new Error('React has blocked a javascript: URL as a security precaution.')" : e;
 	}
-	function Yt() {}
-	var Xt = null;
-	function Zt(e) {
+	function Jt() {}
+	var Yt = null;
+	function Xt(e) {
 		return e = e.target || e.srcElement || window, e.correspondingUseElement && (e = e.correspondingUseElement), e.nodeType === 3 ? e.parentNode : e;
 	}
-	var Qt = null, $t = null;
-	function en(e) {
+	var Zt = null, Qt = null;
+	function $t(e) {
 		var t = mt(e);
 		if (t && (e = t.stateNode)) {
 			var n = e[at] || null;
 			a: switch (e = t.stateNode, t.type) {
 				case "input":
-					if (Ft(e, n.value, n.defaultValue, n.defaultValue, n.checked, n.defaultChecked, n.type, n.name), t = n.name, n.type === "radio" && t != null) {
+					if (Pt(e, n.value, n.defaultValue, n.defaultValue, n.checked, n.defaultChecked, n.type, n.name), t = n.name, n.type === "radio" && t != null) {
 						for (n = e; n.parentNode;) n = n.parentNode;
-						for (n = n.querySelectorAll("input[name=\"" + Pt("" + t) + "\"][type=\"radio\"]"), t = 0; t < n.length; t++) {
+						for (n = n.querySelectorAll("input[name=\"" + Nt("" + t) + "\"][type=\"radio\"]"), t = 0; t < n.length; t++) {
 							var r = n[t];
 							if (r !== e && r.form === e.form) {
 								var a = r[at] || null;
 								if (!a) throw Error(i(90));
-								Ft(r, a.value, a.defaultValue, a.defaultValue, a.checked, a.defaultChecked, a.type, a.name);
+								Pt(r, a.value, a.defaultValue, a.defaultValue, a.checked, a.defaultChecked, a.type, a.name);
 							}
 						}
-						for (t = 0; t < n.length; t++) r = n[t], r.form === e.form && jt(r);
+						for (t = 0; t < n.length; t++) r = n[t], r.form === e.form && At(r);
 					}
 					break a;
 				case "textarea":
-					zt(e, n.value, n.defaultValue);
+					Rt(e, n.value, n.defaultValue);
 					break a;
-				case "select": t = n.value, t != null && Rt(e, !!n.multiple, t, !1);
+				case "select": t = n.value, t != null && Lt(e, !!n.multiple, t, !1);
 			}
 		}
 	}
-	var tn = !1;
-	function nn(e, t, n) {
-		if (tn) return e(t, n);
-		tn = !0;
+	var en = !1;
+	function tn(e, t, n) {
+		if (en) return e(t, n);
+		en = !0;
 		try {
 			return e(t);
 		} finally {
-			if (tn = !1, (Qt !== null || $t !== null) && (vu(), Qt && (t = Qt, e = $t, $t = Qt = null, en(t), e))) for (t = 0; t < e.length; t++) en(e[t]);
+			if (en = !1, (Zt !== null || Qt !== null) && (vu(), Zt && (t = Zt, e = Qt, Qt = Zt = null, $t(t), e))) for (t = 0; t < e.length; t++) $t(e[t]);
 		}
 	}
-	function rn(e, t) {
+	function nn(e, t) {
 		var n = e.stateNode;
 		if (n === null) return null;
 		var r = n[at] || null;
@@ -1509,54 +1509,54 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 		if (n && typeof n != "function") throw Error(i(231, t, typeof n));
 		return n;
 	}
-	var an = !(typeof window > "u" || window.document === void 0 || window.document.createElement === void 0), on = !1;
-	if (an) try {
-		var sn = {};
-		Object.defineProperty(sn, "passive", { get: function() {
-			on = !0;
-		} }), window.addEventListener("test", sn, sn), window.removeEventListener("test", sn, sn);
+	var rn = !(typeof window > "u" || window.document === void 0 || window.document.createElement === void 0), an = !1;
+	if (rn) try {
+		var on = {};
+		Object.defineProperty(on, "passive", { get: function() {
+			an = !0;
+		} }), window.addEventListener("test", on, on), window.removeEventListener("test", on, on);
 	} catch {
-		on = !1;
+		an = !1;
 	}
-	var cn = null, ln = null, un = null;
-	function dn() {
-		if (un) return un;
-		var e, t = ln, n = t.length, r, i = "value" in cn ? cn.value : cn.textContent, a = i.length;
+	var sn = null, cn = null, ln = null;
+	function un() {
+		if (ln) return ln;
+		var e, t = cn, n = t.length, r, i = "value" in sn ? sn.value : sn.textContent, a = i.length;
 		for (e = 0; e < n && t[e] === i[e]; e++);
 		var o = n - e;
 		for (r = 1; r <= o && t[n - r] === i[a - r]; r++);
-		return un = i.slice(e, 1 < r ? 1 - r : void 0);
+		return ln = i.slice(e, 1 < r ? 1 - r : void 0);
 	}
-	function fn(e) {
+	function dn(e) {
 		var t = e.keyCode;
 		return "charCode" in e ? (e = e.charCode, e === 0 && t === 13 && (e = 13)) : e = t, e === 10 && (e = 13), 32 <= e || e === 13 ? e : 0;
 	}
-	function pn() {
+	function fn() {
 		return !0;
 	}
-	function mn() {
+	function pn() {
 		return !1;
 	}
-	function hn(e) {
+	function mn(e) {
 		function t(t, n, r, i, a) {
 			for (var o in this._reactName = t, this._targetInst = r, this.type = n, this.nativeEvent = i, this.target = a, this.currentTarget = null, e) e.hasOwnProperty(o) && (t = e[o], this[o] = t ? t(i) : i[o]);
-			return this.isDefaultPrevented = (i.defaultPrevented == null ? !1 === i.returnValue : i.defaultPrevented) ? pn : mn, this.isPropagationStopped = mn, this;
+			return this.isDefaultPrevented = (i.defaultPrevented == null ? !1 === i.returnValue : i.defaultPrevented) ? fn : pn, this.isPropagationStopped = pn, this;
 		}
 		return h(t.prototype, {
 			preventDefault: function() {
 				this.defaultPrevented = !0;
 				var e = this.nativeEvent;
-				e && (e.preventDefault ? e.preventDefault() : typeof e.returnValue != "unknown" && (e.returnValue = !1), this.isDefaultPrevented = pn);
+				e && (e.preventDefault ? e.preventDefault() : typeof e.returnValue != "unknown" && (e.returnValue = !1), this.isDefaultPrevented = fn);
 			},
 			stopPropagation: function() {
 				var e = this.nativeEvent;
-				e && (e.stopPropagation ? e.stopPropagation() : typeof e.cancelBubble != "unknown" && (e.cancelBubble = !0), this.isPropagationStopped = pn);
+				e && (e.stopPropagation ? e.stopPropagation() : typeof e.cancelBubble != "unknown" && (e.cancelBubble = !0), this.isPropagationStopped = fn);
 			},
 			persist: function() {},
-			isPersistent: pn
+			isPersistent: fn
 		}), t;
 	}
-	var gn = {
+	var hn = {
 		eventPhase: 0,
 		bubbles: 0,
 		cancelable: 0,
@@ -1565,10 +1565,10 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 		},
 		defaultPrevented: 0,
 		isTrusted: 0
-	}, _n = hn(gn), vn = h({}, gn, {
+	}, gn = mn(hn), _n = h({}, hn, {
 		view: 0,
 		detail: 0
-	}), yn = hn(vn), bn, xn, Sn, Cn = h({}, vn, {
+	}), vn = mn(_n), yn, bn, xn, Sn = h({}, _n, {
 		screenX: 0,
 		screenY: 0,
 		clientX: 0,
@@ -1579,25 +1579,25 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 		shiftKey: 0,
 		altKey: 0,
 		metaKey: 0,
-		getModifierState: Pn,
+		getModifierState: Mn,
 		button: 0,
 		buttons: 0,
 		relatedTarget: function(e) {
 			return e.relatedTarget === void 0 ? e.fromElement === e.srcElement ? e.toElement : e.fromElement : e.relatedTarget;
 		},
 		movementX: function(e) {
-			return "movementX" in e ? e.movementX : (e !== Sn && (Sn && e.type === "mousemove" ? (bn = e.screenX - Sn.screenX, xn = e.screenY - Sn.screenY) : xn = bn = 0, Sn = e), bn);
+			return "movementX" in e ? e.movementX : (e !== xn && (xn && e.type === "mousemove" ? (yn = e.screenX - xn.screenX, bn = e.screenY - xn.screenY) : bn = yn = 0, xn = e), yn);
 		},
 		movementY: function(e) {
-			return "movementY" in e ? e.movementY : xn;
+			return "movementY" in e ? e.movementY : bn;
 		}
-	}), wn = hn(Cn), Tn = hn(h({}, Cn, { dataTransfer: 0 })), En = hn(h({}, vn, { relatedTarget: 0 })), Dn = hn(h({}, gn, {
+	}), Cn = mn(Sn), wn = mn(h({}, Sn, { dataTransfer: 0 })), Tn = mn(h({}, _n, { relatedTarget: 0 })), En = mn(h({}, hn, {
 		animationName: 0,
 		elapsedTime: 0,
 		pseudoElement: 0
-	})), On = hn(h({}, gn, { clipboardData: function(e) {
+	})), Dn = mn(h({}, hn, { clipboardData: function(e) {
 		return "clipboardData" in e ? e.clipboardData : window.clipboardData;
-	} })), kn = hn(h({}, gn, { data: 0 })), An = {
+	} })), On = mn(h({}, hn, { data: 0 })), kn = {
 		Esc: "Escape",
 		Spacebar: " ",
 		Left: "ArrowLeft",
@@ -1610,7 +1610,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 		Apps: "ContextMenu",
 		Scroll: "ScrollLock",
 		MozPrintableKey: "Unidentified"
-	}, jn = {
+	}, An = {
 		8: "Backspace",
 		9: "Tab",
 		12: "Clear",
@@ -1647,26 +1647,26 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 		144: "NumLock",
 		145: "ScrollLock",
 		224: "Meta"
-	}, Mn = {
+	}, W = {
 		Alt: "altKey",
 		Control: "ctrlKey",
 		Meta: "metaKey",
 		Shift: "shiftKey"
 	};
-	function Nn(e) {
+	function jn(e) {
 		var t = this.nativeEvent;
-		return t.getModifierState ? t.getModifierState(e) : (e = Mn[e]) ? !!t[e] : !1;
+		return t.getModifierState ? t.getModifierState(e) : (e = W[e]) ? !!t[e] : !1;
 	}
-	function Pn() {
-		return Nn;
+	function Mn() {
+		return jn;
 	}
-	var Fn = hn(h({}, vn, {
+	var Nn = mn(h({}, _n, {
 		key: function(e) {
 			if (e.key) {
-				var t = An[e.key] || e.key;
+				var t = kn[e.key] || e.key;
 				if (t !== "Unidentified") return t;
 			}
-			return e.type === "keypress" ? (e = fn(e), e === 13 ? "Enter" : String.fromCharCode(e)) : e.type === "keydown" || e.type === "keyup" ? jn[e.keyCode] || "Unidentified" : "";
+			return e.type === "keypress" ? (e = dn(e), e === 13 ? "Enter" : String.fromCharCode(e)) : e.type === "keydown" || e.type === "keyup" ? An[e.keyCode] || "Unidentified" : "";
 		},
 		code: 0,
 		location: 0,
@@ -1676,17 +1676,17 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 		metaKey: 0,
 		repeat: 0,
 		locale: 0,
-		getModifierState: Pn,
+		getModifierState: Mn,
 		charCode: function(e) {
-			return e.type === "keypress" ? fn(e) : 0;
+			return e.type === "keypress" ? dn(e) : 0;
 		},
 		keyCode: function(e) {
 			return e.type === "keydown" || e.type === "keyup" ? e.keyCode : 0;
 		},
 		which: function(e) {
-			return e.type === "keypress" ? fn(e) : e.type === "keydown" || e.type === "keyup" ? e.keyCode : 0;
+			return e.type === "keypress" ? dn(e) : e.type === "keydown" || e.type === "keyup" ? e.keyCode : 0;
 		}
-	})), In = hn(h({}, Cn, {
+	})), Pn = mn(h({}, Sn, {
 		pointerId: 0,
 		width: 0,
 		height: 0,
@@ -1697,7 +1697,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 		twist: 0,
 		pointerType: 0,
 		isPrimary: 0
-	})), Ln = hn(h({}, vn, {
+	})), Fn = mn(h({}, _n, {
 		touches: 0,
 		targetTouches: 0,
 		changedTouches: 0,
@@ -1705,12 +1705,12 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 		metaKey: 0,
 		ctrlKey: 0,
 		shiftKey: 0,
-		getModifierState: Pn
-	})), Rn = hn(h({}, gn, {
+		getModifierState: Mn
+	})), In = mn(h({}, hn, {
 		propertyName: 0,
 		elapsedTime: 0,
 		pseudoElement: 0
-	})), zn = hn(h({}, Cn, {
+	})), Ln = mn(h({}, Sn, {
 		deltaX: function(e) {
 			return "deltaX" in e ? e.deltaX : "wheelDeltaX" in e ? -e.wheelDeltaX : 0;
 		},
@@ -1719,20 +1719,20 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 		},
 		deltaZ: 0,
 		deltaMode: 0
-	})), Bn = hn(h({}, gn, {
+	})), Rn = mn(h({}, hn, {
 		newState: 0,
 		oldState: 0
-	})), Vn = [
+	})), zn = [
 		9,
 		13,
 		27,
 		32
-	], Hn = an && "CompositionEvent" in window, Un = null;
-	an && "documentMode" in document && (Un = document.documentMode);
-	var Wn = an && "TextEvent" in window && !Un, Gn = an && (!Hn || Un && 8 < Un && 11 >= Un), Kn = " ", qn = !1;
-	function Jn(e, t) {
+	], Bn = rn && "CompositionEvent" in window, Vn = null;
+	rn && "documentMode" in document && (Vn = document.documentMode);
+	var Hn = rn && "TextEvent" in window && !Vn, Un = rn && (!Bn || Vn && 8 < Vn && 11 >= Vn), Wn = " ", Gn = !1;
+	function Kn(e, t) {
 		switch (e) {
-			case "keyup": return Vn.indexOf(t.keyCode) !== -1;
+			case "keyup": return zn.indexOf(t.keyCode) !== -1;
 			case "keydown": return t.keyCode !== 229;
 			case "keypress":
 			case "mousedown":
@@ -1740,20 +1740,20 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 			default: return !1;
 		}
 	}
-	function U(e) {
+	function qn(e) {
 		return e = e.detail, typeof e == "object" && "data" in e ? e.data : null;
 	}
-	var Yn = !1;
-	function Xn(e, t) {
+	var Jn = !1;
+	function Yn(e, t) {
 		switch (e) {
-			case "compositionend": return U(t);
-			case "keypress": return t.which === 32 ? (qn = !0, Kn) : null;
-			case "textInput": return e = t.data, e === Kn && qn ? null : e;
+			case "compositionend": return qn(t);
+			case "keypress": return t.which === 32 ? (Gn = !0, Wn) : null;
+			case "textInput": return e = t.data, e === Wn && Gn ? null : e;
 			default: return null;
 		}
 	}
-	function Zn(e, t) {
-		if (Yn) return e === "compositionend" || !Hn && Jn(e, t) ? (e = dn(), un = ln = cn = null, Yn = !1, e) : null;
+	function Xn(e, t) {
+		if (Jn) return e === "compositionend" || !Bn && Kn(e, t) ? (e = un(), ln = cn = sn = null, Jn = !1, e) : null;
 		switch (e) {
 			case "paste": return null;
 			case "keypress":
@@ -1762,11 +1762,11 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 					if (t.which) return String.fromCharCode(t.which);
 				}
 				return null;
-			case "compositionend": return Gn && t.locale !== "ko" ? null : t.data;
+			case "compositionend": return Un && t.locale !== "ko" ? null : t.data;
 			default: return null;
 		}
 	}
-	var Qn = {
+	var Zn = {
 		color: !0,
 		date: !0,
 		datetime: !0,
@@ -1783,72 +1783,72 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 		url: !0,
 		week: !0
 	};
-	function $n(e) {
+	function Qn(e) {
 		var t = e && e.nodeName && e.nodeName.toLowerCase();
-		return t === "input" ? !!Qn[e.type] : t === "textarea";
+		return t === "input" ? !!Zn[e.type] : t === "textarea";
 	}
-	function er(e, t, n, r) {
-		Qt ? $t ? $t.push(r) : $t = [r] : Qt = r, t = Td(t, "onChange"), 0 < t.length && (n = new _n("onChange", "change", null, n, r), e.push({
+	function $n(e, t, n, r) {
+		Zt ? Qt ? Qt.push(r) : Qt = [r] : Zt = r, t = Td(t, "onChange"), 0 < t.length && (n = new gn("onChange", "change", null, n, r), e.push({
 			event: n,
 			listeners: t
 		}));
 	}
-	var tr = null, nr = null;
-	function rr(e) {
+	var er = null, tr = null;
+	function nr(e) {
 		vd(e, 0);
 	}
-	function ir(e) {
-		if (jt(V(e))) return e;
+	function rr(e) {
+		if (At(V(e))) return e;
 	}
-	function ar(e, t) {
+	function ir(e, t) {
 		if (e === "change") return t;
 	}
-	var or = !1;
-	if (an) {
-		var sr;
-		if (an) {
-			var cr = "oninput" in document;
-			if (!cr) {
-				var lr = document.createElement("div");
-				lr.setAttribute("oninput", "return;"), cr = typeof lr.oninput == "function";
+	var ar = !1;
+	if (rn) {
+		var or;
+		if (rn) {
+			var sr = "oninput" in document;
+			if (!sr) {
+				var cr = document.createElement("div");
+				cr.setAttribute("oninput", "return;"), sr = typeof cr.oninput == "function";
 			}
-			sr = cr;
-		} else sr = !1;
-		or = sr && (!document.documentMode || 9 < document.documentMode);
+			or = sr;
+		} else or = !1;
+		ar = or && (!document.documentMode || 9 < document.documentMode);
 	}
-	function ur() {
-		tr && (tr.detachEvent("onpropertychange", dr), nr = tr = null);
+	function G() {
+		er && (er.detachEvent("onpropertychange", lr), tr = er = null);
 	}
-	function dr(e) {
-		if (e.propertyName === "value" && ir(nr)) {
+	function lr(e) {
+		if (e.propertyName === "value" && rr(tr)) {
 			var t = [];
-			er(t, nr, e, Zt(e)), nn(rr, t);
+			$n(t, tr, e, Xt(e)), tn(nr, t);
 		}
 	}
-	function fr(e, t, n) {
-		e === "focusin" ? (ur(), tr = t, nr = n, tr.attachEvent("onpropertychange", dr)) : e === "focusout" && ur();
+	function ur(e, t, n) {
+		e === "focusin" ? (G(), er = t, tr = n, er.attachEvent("onpropertychange", lr)) : e === "focusout" && G();
 	}
-	function pr(e) {
-		if (e === "selectionchange" || e === "keyup" || e === "keydown") return ir(nr);
+	function dr(e) {
+		if (e === "selectionchange" || e === "keyup" || e === "keydown") return rr(tr);
+	}
+	function fr(e, t) {
+		if (e === "click") return rr(t);
+	}
+	function pr(e, t) {
+		if (e === "input" || e === "change") return rr(t);
 	}
 	function mr(e, t) {
-		if (e === "click") return ir(t);
-	}
-	function hr(e, t) {
-		if (e === "input" || e === "change") return ir(t);
-	}
-	function W(e, t) {
 		return e === t && (e !== 0 || 1 / e == 1 / t) || e !== e && t !== t;
 	}
-	var G = typeof Object.is == "function" ? Object.is : W;
+	var hr = typeof Object.is == "function" ? Object.is : mr;
 	function gr(e, t) {
-		if (G(e, t)) return !0;
+		if (hr(e, t)) return !0;
 		if (typeof e != "object" || !e || typeof t != "object" || !t) return !1;
 		var n = Object.keys(e), r = Object.keys(t);
 		if (n.length !== r.length) return !1;
 		for (r = 0; r < n.length; r++) {
 			var i = n[r];
-			if (!Se.call(t, i) || !G(e[i], t[i])) return !1;
+			if (!Se.call(t, i) || !hr(e[i], t[i])) return !1;
 		}
 		return !0;
 	}
@@ -1856,7 +1856,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 		for (; e && e.firstChild;) e = e.firstChild;
 		return e;
 	}
-	function K(e, t) {
+	function vr(e, t) {
 		var n = _r(e);
 		e = 0;
 		for (var r; n;) {
@@ -1880,12 +1880,12 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 			n = _r(n);
 		}
 	}
-	function vr(e, t) {
-		return e && t ? e === t ? !0 : e && e.nodeType === 3 ? !1 : t && t.nodeType === 3 ? vr(e, t.parentNode) : "contains" in e ? e.contains(t) : e.compareDocumentPosition ? !!(e.compareDocumentPosition(t) & 16) : !1 : !1;
+	function yr(e, t) {
+		return e && t ? e === t ? !0 : e && e.nodeType === 3 ? !1 : t && t.nodeType === 3 ? yr(e, t.parentNode) : "contains" in e ? e.contains(t) : e.compareDocumentPosition ? !!(e.compareDocumentPosition(t) & 16) : !1 : !1;
 	}
-	function yr(e) {
+	function br(e) {
 		e = e != null && e.ownerDocument != null && e.ownerDocument.defaultView != null ? e.ownerDocument.defaultView : window;
-		for (var t = Mt(e.document); t instanceof e.HTMLIFrameElement;) {
+		for (var t = jt(e.document); t instanceof e.HTMLIFrameElement;) {
 			try {
 				var n = typeof t.contentWindow.location.href == "string";
 			} catch {
@@ -1893,18 +1893,18 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 			}
 			if (n) e = t.contentWindow;
 			else break;
-			t = Mt(e.document);
+			t = jt(e.document);
 		}
 		return t;
 	}
-	function br(e) {
+	function xr(e) {
 		var t = e && e.nodeName && e.nodeName.toLowerCase();
 		return t && (t === "input" && (e.type === "text" || e.type === "search" || e.type === "tel" || e.type === "url" || e.type === "password") || t === "textarea" || e.contentEditable === "true");
 	}
-	var xr = an && "documentMode" in document && 11 >= document.documentMode, Sr = null, Cr = null, wr = null, Tr = !1;
-	function Er(e, t, n) {
+	var Sr = rn && "documentMode" in document && 11 >= document.documentMode, Cr = null, wr = null, Tr = null, Er = !1;
+	function Dr(e, t, n) {
 		var r = n.window === n ? n.document : n.nodeType === 9 ? n : n.ownerDocument;
-		Tr || Sr == null || Sr !== Mt(r) || (r = Sr, "selectionStart" in r && br(r) ? r = {
+		Er || Cr == null || Cr !== jt(r) || (r = Cr, "selectionStart" in r && xr(r) ? r = {
 			start: r.selectionStart,
 			end: r.selectionEnd
 		} : (r = (r.ownerDocument && r.ownerDocument.defaultView || window).getSelection(), r = {
@@ -1912,36 +1912,36 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 			anchorOffset: r.anchorOffset,
 			focusNode: r.focusNode,
 			focusOffset: r.focusOffset
-		}), wr && gr(wr, r) || (wr = r, r = Td(Cr, "onSelect"), 0 < r.length && (t = new _n("onSelect", "select", null, t, n), e.push({
+		}), Tr && gr(Tr, r) || (Tr = r, r = Td(wr, "onSelect"), 0 < r.length && (t = new gn("onSelect", "select", null, t, n), e.push({
 			event: t,
 			listeners: r
-		}), t.target = Sr)));
+		}), t.target = Cr)));
 	}
-	function Dr(e, t) {
+	function Or(e, t) {
 		var n = {};
 		return n[e.toLowerCase()] = t.toLowerCase(), n["Webkit" + e] = "webkit" + t, n["Moz" + e] = "moz" + t, n;
 	}
-	var Or = {
-		animationend: Dr("Animation", "AnimationEnd"),
-		animationiteration: Dr("Animation", "AnimationIteration"),
-		animationstart: Dr("Animation", "AnimationStart"),
-		transitionrun: Dr("Transition", "TransitionRun"),
-		transitionstart: Dr("Transition", "TransitionStart"),
-		transitioncancel: Dr("Transition", "TransitionCancel"),
-		transitionend: Dr("Transition", "TransitionEnd")
-	}, kr = {}, Ar = {};
-	an && (Ar = document.createElement("div").style, "AnimationEvent" in window || (delete Or.animationend.animation, delete Or.animationiteration.animation, delete Or.animationstart.animation), "TransitionEvent" in window || delete Or.transitionend.transition);
+	var kr = {
+		animationend: Or("Animation", "AnimationEnd"),
+		animationiteration: Or("Animation", "AnimationIteration"),
+		animationstart: Or("Animation", "AnimationStart"),
+		transitionrun: Or("Transition", "TransitionRun"),
+		transitionstart: Or("Transition", "TransitionStart"),
+		transitioncancel: Or("Transition", "TransitionCancel"),
+		transitionend: Or("Transition", "TransitionEnd")
+	}, K = {}, Ar = {};
+	rn && (Ar = document.createElement("div").style, "AnimationEvent" in window || (delete kr.animationend.animation, delete kr.animationiteration.animation, delete kr.animationstart.animation), "TransitionEvent" in window || delete kr.transitionend.transition);
 	function jr(e) {
-		if (kr[e]) return kr[e];
-		if (!Or[e]) return e;
-		var t = Or[e], n;
-		for (n in t) if (t.hasOwnProperty(n) && n in Ar) return kr[e] = t[n];
+		if (K[e]) return K[e];
+		if (!kr[e]) return e;
+		var t = kr[e], n;
+		for (n in t) if (t.hasOwnProperty(n) && n in Ar) return K[e] = t[n];
 		return e;
 	}
 	var Mr = jr("animationend"), Nr = jr("animationiteration"), Pr = jr("animationstart"), Fr = jr("transitionrun"), Ir = jr("transitionstart"), Lr = jr("transitioncancel"), Rr = jr("transitionend"), zr = /* @__PURE__ */ new Map(), Br = "abort auxClick beforeToggle cancel canPlay canPlayThrough click close contextMenu copy cut drag dragEnd dragEnter dragExit dragLeave dragOver dragStart drop durationChange emptied encrypted ended error gotPointerCapture input invalid keyDown keyPress keyUp load loadedData loadedMetadata loadStart lostPointerCapture mouseDown mouseMove mouseOut mouseOver mouseUp paste pause play playing pointerCancel pointerDown pointerMove pointerOut pointerOver pointerUp progress rateChange reset resize seeked seeking stalled submit suspend timeUpdate touchCancel touchEnd touchStart volumeChange scroll toggle touchMove waiting wheel".split(" ");
 	Br.push("scrollEnd");
 	function Vr(e, t) {
-		zr.set(e, t), vt(t, [e]);
+		zr.set(e, t), _t(t, [e]);
 	}
 	var Hr = typeof reportError == "function" ? reportError : function(e) {
 		if (typeof window == "object" && typeof window.ErrorEvent == "function") {
@@ -2020,13 +2020,13 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 			firstContext: t.firstContext
 		}), e;
 	}
-	function q(e, t, n, r, a, o) {
+	function ii(e, t, n, r, a, o) {
 		var s = 0;
 		if (r = e, typeof e == "function") ti(e) && (s = 1);
 		else if (typeof e == "string") s = Uf(e, n, F.current) ? 26 : e === "html" || e === "head" || e === "body" ? 27 : 5;
 		else a: switch (e) {
 			case ne: return e = ei(31, n, t, a), e.elementType = ne, e.lanes = o, e;
-			case y: return ii(n.children, a, o, t);
+			case y: return ai(n.children, a, o, t);
 			case b:
 				s = 8, a |= 24;
 				break;
@@ -2055,32 +2055,32 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 		}
 		return t = ei(s, n, t, a), t.elementType = e, t.type = r, t.lanes = o, t;
 	}
-	function ii(e, t, n, r) {
+	function ai(e, t, n, r) {
 		return e = ei(7, e, r, t), e.lanes = n, e;
 	}
-	function J(e, t, n) {
+	function oi(e, t, n) {
 		return e = ei(6, e, null, t), e.lanes = n, e;
 	}
-	function ai(e) {
+	function si(e) {
 		var t = ei(18, null, null, 0);
 		return t.stateNode = e, t;
 	}
-	function oi(e, t, n) {
+	function ci(e, t, n) {
 		return t = ei(4, e.children === null ? [] : e.children, e.key, t), t.lanes = n, t.stateNode = {
 			containerInfo: e.containerInfo,
 			pendingChildren: null,
 			implementation: e.implementation
 		}, t;
 	}
-	var si = /* @__PURE__ */ new WeakMap();
-	function ci(e, t) {
+	var li = /* @__PURE__ */ new WeakMap();
+	function ui(e, t) {
 		if (typeof e == "object" && e) {
-			var n = si.get(e);
+			var n = li.get(e);
 			return n === void 0 ? (t = {
 				value: e,
 				source: t,
 				stack: xe(t)
-			}, si.set(e, t), t) : n;
+			}, li.set(e, t), t) : n;
 		}
 		return {
 			value: e,
@@ -2088,39 +2088,39 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 			stack: xe(t)
 		};
 	}
-	var li = [], ui = 0, di = null, fi = 0, pi = [], mi = 0, hi = null, gi = 1, _i = "";
-	function vi(e, t) {
-		li[ui++] = fi, li[ui++] = di, di = e, fi = t;
+	var di = [], fi = 0, pi = null, mi = 0, hi = [], gi = 0, _i = null, vi = 1, yi = "";
+	function q(e, t) {
+		di[fi++] = mi, di[fi++] = pi, pi = e, mi = t;
 	}
-	function yi(e, t, n) {
-		pi[mi++] = gi, pi[mi++] = _i, pi[mi++] = hi, hi = e;
-		var r = gi;
-		e = _i;
+	function bi(e, t, n) {
+		hi[gi++] = vi, hi[gi++] = yi, hi[gi++] = _i, _i = e;
+		var r = vi;
+		e = yi;
 		var i = 32 - Ie(r) - 1;
 		r &= ~(1 << i), n += 1;
 		var a = 32 - Ie(t) + i;
 		if (30 < a) {
 			var o = i - i % 5;
-			a = (r & (1 << o) - 1).toString(32), r >>= o, i -= o, gi = 1 << 32 - Ie(t) + i | n << i | r, _i = a + e;
-		} else gi = 1 << a | n << i | r, _i = e;
+			a = (r & (1 << o) - 1).toString(32), r >>= o, i -= o, vi = 1 << 32 - Ie(t) + i | n << i | r, yi = a + e;
+		} else vi = 1 << a | n << i | r, yi = e;
 	}
-	function bi(e) {
-		e.return !== null && (vi(e, 1), yi(e, 1, 0));
+	function J(e) {
+		e.return !== null && (q(e, 1), bi(e, 1, 0));
 	}
 	function xi(e) {
-		for (; e === di;) di = li[--ui], li[ui] = null, fi = li[--ui], li[ui] = null;
-		for (; e === hi;) hi = pi[--mi], pi[mi] = null, _i = pi[--mi], pi[mi] = null, gi = pi[--mi], pi[mi] = null;
+		for (; e === pi;) pi = di[--fi], di[fi] = null, mi = di[--fi], di[fi] = null;
+		for (; e === _i;) _i = hi[--gi], hi[gi] = null, yi = hi[--gi], hi[gi] = null, vi = hi[--gi], hi[gi] = null;
 	}
 	function Si(e, t) {
-		pi[mi++] = gi, pi[mi++] = _i, pi[mi++] = hi, gi = t.id, _i = t.overflow, hi = e;
+		hi[gi++] = vi, hi[gi++] = yi, hi[gi++] = _i, vi = t.id, yi = t.overflow, _i = e;
 	}
 	var Ci = null, wi = null, Y = !1, Ti = null, Ei = !1, Di = Error(i(519));
 	function Oi(e) {
-		throw Pi(ci(Error(i(418, 1 < arguments.length && arguments[1] !== void 0 && arguments[1] ? "text" : "HTML", "")), e)), Di;
+		throw Pi(ui(Error(i(418, 1 < arguments.length && arguments[1] !== void 0 && arguments[1] ? "text" : "HTML", "")), e)), Di;
 	}
 	function ki(e) {
 		var t = e.stateNode, n = e.type, r = e.memoizedProps;
-		switch (t[it] = e, t[at] = r, n) {
+		switch (t[B] = e, t[at] = r, n) {
 			case "dialog":
 				$("cancel", t), $("close", t);
 				break;
@@ -2145,14 +2145,14 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 				$("toggle", t);
 				break;
 			case "input":
-				$("invalid", t), It(t, r.value, r.defaultValue, r.checked, r.defaultChecked, r.type, r.name, !0);
+				$("invalid", t), Ft(t, r.value, r.defaultValue, r.checked, r.defaultChecked, r.type, r.name, !0);
 				break;
 			case "select":
 				$("invalid", t);
 				break;
-			case "textarea": $("invalid", t), Bt(t, r.value, r.defaultValue, r.children);
+			case "textarea": $("invalid", t), zt(t, r.value, r.defaultValue, r.children);
 		}
-		n = r.children, typeof n != "string" && typeof n != "number" && typeof n != "bigint" || t.textContent === "" + n || !0 === r.suppressHydrationWarning || jd(t.textContent, n) ? (r.popover != null && ($("beforetoggle", t), $("toggle", t)), r.onScroll != null && $("scroll", t), r.onScrollEnd != null && $("scrollend", t), r.onClick != null && (t.onclick = Yt), t = !0) : t = !1, t || Oi(e, !0);
+		n = r.children, typeof n != "string" && typeof n != "number" && typeof n != "bigint" || t.textContent === "" + n || !0 === r.suppressHydrationWarning || jd(t.textContent, n) ? (r.popover != null && ($("beforetoggle", t), $("toggle", t)), r.onScroll != null && $("scroll", t), r.onScrollEnd != null && $("scrollend", t), r.onClick != null && (t.onclick = Jt), t = !0) : t = !1, t || Oi(e, !0);
 	}
 	function Ai(e) {
 		for (Ci = e.return; Ci;) switch (Ci.tag) {
@@ -2252,7 +2252,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 				if (s === null) throw Error(i(387));
 				if (s = s.memoizedProps, s !== null) {
 					var c = a.type;
-					G(a.pendingProps.value, s.value) || (e === null ? e = [c] : e.push(c));
+					hr(a.pendingProps.value, s.value) || (e === null ? e = [c] : e.push(c));
 				}
 			} else if (a === I.current) {
 				if (s = a.alternate, s === null) throw Error(i(387));
@@ -2264,7 +2264,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 	}
 	function Ui(e) {
 		for (e = e.firstContext; e !== null;) {
-			if (!G(e.context._currentValue, e.memoizedValue)) return !0;
+			if (!hr(e.context._currentValue, e.memoizedValue)) return !0;
 			e = e.next;
 		}
 		return !1;
@@ -2387,11 +2387,11 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 		return e = e.status, e === "fulfilled" || e === "rejected";
 	}
 	function _a(e, t, n) {
-		switch (n = e[n], n === void 0 ? e.push(t) : n !== t && (t.then(Yt, Yt), t = n), t.status) {
+		switch (n = e[n], n === void 0 ? e.push(t) : n !== t && (t.then(Jt, Jt), t = n), t.status) {
 			case "fulfilled": return t.value;
 			case "rejected": throw e = t.reason, xa(e), e;
 			default:
-				if (typeof t.status == "string") t.then(Yt, Yt);
+				if (typeof t.status == "string") t.then(Jt, Jt);
 				else {
 					if (e = Fl, e !== null && 100 < e.shellSuspendCounter) throw Error(i(482));
 					e = t, e.status = "pending", e.then(function(e) {
@@ -2467,27 +2467,27 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 			return e && t.alternate === null && (t.flags |= 67108866), t;
 		}
 		function c(e, t, n, r) {
-			return t === null || t.tag !== 6 ? (t = J(n, e.mode, r), t.return = e, t) : (t = a(t, n), t.return = e, t);
+			return t === null || t.tag !== 6 ? (t = oi(n, e.mode, r), t.return = e, t) : (t = a(t, n), t.return = e, t);
 		}
 		function l(e, t, n, r) {
 			var i = n.type;
-			return i === y ? d(e, t, n.props.children, r, n.key) : t !== null && (t.elementType === i || typeof i == "object" && i && i.$$typeof === E && va(i) === t.type) ? (t = a(t, n.props), Ta(t, n), t.return = e, t) : (t = q(n.type, n.key, n.props, null, e.mode, r), Ta(t, n), t.return = e, t);
+			return i === y ? d(e, t, n.props.children, r, n.key) : t !== null && (t.elementType === i || typeof i == "object" && i && i.$$typeof === E && va(i) === t.type) ? (t = a(t, n.props), Ta(t, n), t.return = e, t) : (t = ii(n.type, n.key, n.props, null, e.mode, r), Ta(t, n), t.return = e, t);
 		}
 		function u(e, t, n, r) {
-			return t === null || t.tag !== 4 || t.stateNode.containerInfo !== n.containerInfo || t.stateNode.implementation !== n.implementation ? (t = oi(n, e.mode, r), t.return = e, t) : (t = a(t, n.children || []), t.return = e, t);
+			return t === null || t.tag !== 4 || t.stateNode.containerInfo !== n.containerInfo || t.stateNode.implementation !== n.implementation ? (t = ci(n, e.mode, r), t.return = e, t) : (t = a(t, n.children || []), t.return = e, t);
 		}
 		function d(e, t, n, r, i) {
-			return t === null || t.tag !== 7 ? (t = ii(n, e.mode, r, i), t.return = e, t) : (t = a(t, n), t.return = e, t);
+			return t === null || t.tag !== 7 ? (t = ai(n, e.mode, r, i), t.return = e, t) : (t = a(t, n), t.return = e, t);
 		}
 		function f(e, t, n) {
-			if (typeof t == "string" && t !== "" || typeof t == "number" || typeof t == "bigint") return t = J("" + t, e.mode, n), t.return = e, t;
+			if (typeof t == "string" && t !== "" || typeof t == "number" || typeof t == "bigint") return t = oi("" + t, e.mode, n), t.return = e, t;
 			if (typeof t == "object" && t) {
 				switch (t.$$typeof) {
-					case _: return n = q(t.type, t.key, t.props, null, e.mode, n), Ta(n, t), n.return = e, n;
-					case v: return t = oi(t, e.mode, n), t.return = e, t;
+					case _: return n = ii(t.type, t.key, t.props, null, e.mode, n), Ta(n, t), n.return = e, n;
+					case v: return t = ci(t, e.mode, n), t.return = e, t;
 					case E: return t = va(t), f(e, t, n);
 				}
-				if (ae(t) || re(t)) return t = ii(t, e.mode, n, null), t.return = e, t;
+				if (ae(t) || re(t)) return t = ai(t, e.mode, n, null), t.return = e, t;
 				if (typeof t.then == "function") return f(e, wa(t), n);
 				if (t.$$typeof === ee) return f(e, Ki(e, t), n);
 				Ea(e, t);
@@ -2535,15 +2535,15 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 				}
 				e && d && _.alternate === null && t(i, d), a = o(_, a, h), u === null ? l = _ : u.sibling = _, u = _, d = g;
 			}
-			if (h === s.length) return n(i, d), Y && vi(i, h), l;
+			if (h === s.length) return n(i, d), Y && q(i, h), l;
 			if (d === null) {
 				for (; h < s.length; h++) d = f(i, s[h], c), d !== null && (a = o(d, a, h), u === null ? l = d : u.sibling = d, u = d);
-				return Y && vi(i, h), l;
+				return Y && q(i, h), l;
 			}
 			for (d = r(d); h < s.length; h++) g = m(d, i, h, s[h], c), g !== null && (e && g.alternate !== null && d.delete(g.key === null ? h : g.key), a = o(g, a, h), u === null ? l = g : u.sibling = g, u = g);
 			return e && d.forEach(function(e) {
 				return t(i, e);
-			}), Y && vi(i, h), l;
+			}), Y && q(i, h), l;
 		}
 		function g(a, s, c, l) {
 			if (c == null) throw Error(i(151));
@@ -2556,15 +2556,15 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 				}
 				e && h && y.alternate === null && t(a, h), s = o(y, s, g), d === null ? u = y : d.sibling = y, d = y, h = _;
 			}
-			if (v.done) return n(a, h), Y && vi(a, g), u;
+			if (v.done) return n(a, h), Y && q(a, g), u;
 			if (h === null) {
 				for (; !v.done; g++, v = c.next()) v = f(a, v.value, l), v !== null && (s = o(v, s, g), d === null ? u = v : d.sibling = v, d = v);
-				return Y && vi(a, g), u;
+				return Y && q(a, g), u;
 			}
 			for (h = r(h); !v.done; g++, v = c.next()) v = m(h, a, g, v.value, l), v !== null && (e && v.alternate !== null && h.delete(v.key === null ? g : v.key), s = o(v, s, g), d === null ? u = v : d.sibling = v, d = v);
 			return e && h.forEach(function(e) {
 				return t(a, e);
-			}), Y && vi(a, g), u;
+			}), Y && q(a, g), u;
 		}
 		function b(e, r, o, c) {
 			if (typeof o == "object" && o && o.type === y && o.key === null && (o = o.props.children), typeof o == "object" && o) {
@@ -2587,7 +2587,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 								} else t(e, r);
 								r = r.sibling;
 							}
-							o.type === y ? (c = ii(o.props.children, e.mode, c, o.key), c.return = e, e = c) : (c = q(o.type, o.key, o.props, null, e.mode, c), Ta(c, o), c.return = e, e = c);
+							o.type === y ? (c = ai(o.props.children, e.mode, c, o.key), c.return = e, e = c) : (c = ii(o.type, o.key, o.props, null, e.mode, c), Ta(c, o), c.return = e, e = c);
 						}
 						return s(e);
 					case v:
@@ -2603,7 +2603,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 								else t(e, r);
 								r = r.sibling;
 							}
-							c = oi(o, e.mode, c), c.return = e, e = c;
+							c = ci(o, e.mode, c), c.return = e, e = c;
 						}
 						return s(e);
 					case E: return o = va(o), b(e, r, o, c);
@@ -2617,7 +2617,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 				if (o.$$typeof === ee) return b(e, r, Ki(e, o), c);
 				Ea(e, o);
 			}
-			return typeof o == "string" && o !== "" || typeof o == "number" || typeof o == "bigint" ? (o = "" + o, r !== null && r.tag === 6 ? (n(e, r.sibling), c = a(r, o), c.return = e, e = c) : (n(e, r), c = J(o, e.mode, c), c.return = e, e = c), s(e)) : n(e, r);
+			return typeof o == "string" && o !== "" || typeof o == "number" || typeof o == "bigint" ? (o = "" + o, r !== null && r.tag === 6 ? (n(e, r.sibling), c = a(r, o), c.return = e, e = c) : (n(e, r), c = oi(o, e.mode, c), c.return = e, e = c), s(e)) : n(e, r);
 		}
 		return function(e, t, n, r) {
 			try {
@@ -2836,7 +2836,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 	}
 	function mo(e, t) {
 		if (t === null) return !1;
-		for (var n = 0; n < t.length && n < e.length; n++) if (!G(e[n], t[n])) return !1;
+		for (var n = 0; n < t.length && n < e.length; n++) if (!hr(e[n], t[n])) return !1;
 		return !0;
 	}
 	function ho(e, t, n, r, i, a) {
@@ -3006,7 +3006,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 				}, l === null ? (c = l = p, s = o) : l = l.next = p, X.lanes |= f, Ul |= f;
 				u = u.next;
 			} while (u !== null && u !== t);
-			if (l === null ? s = o : l.next = c, !G(o, e.memoizedState) && (Xs = !0, d && (n = ra, n !== null))) throw n;
+			if (l === null ? s = o : l.next = c, !hr(o, e.memoizedState) && (Xs = !0, d && (n = ra, n !== null))) throw n;
 			e.memoizedState = o, e.baseState = s, e.baseQueue = l, r.lastRenderedState = o;
 		}
 		return a === null && (r.lanes = 0), [e.memoizedState, r.dispatch];
@@ -3022,7 +3022,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 			do
 				o = e(o, s.action), s = s.next;
 			while (s !== a);
-			G(o, t.memoizedState) || (Xs = !0), t.memoizedState = o, t.baseQueue === null && (t.baseState = o), n.lastRenderedState = o;
+			hr(o, t.memoizedState) || (Xs = !0), t.memoizedState = o, t.baseQueue === null && (t.baseState = o), n.lastRenderedState = o;
 		}
 		return [o, r];
 	}
@@ -3032,7 +3032,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 			if (n === void 0) throw Error(i(407));
 			n = n();
 		} else n = t();
-		var s = !G((ro || a).memoizedState, n);
+		var s = !hr((ro || a).memoizedState, n);
 		if (s && (a.memoizedState = n, Xs = !0), a = a.queue, rs(Fo.bind(null, r, a, e), [e]), a.getSnapshot !== t || s || io !== null && io.memoizedState.tag & 1) {
 			if (r.flags |= 2048, Qo(9, { destroy: void 0 }, Po.bind(null, r, a, n, t), null), Fl === null) throw Error(i(349));
 			o || no & 127 || No(r, t, n);
@@ -3058,7 +3058,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 		e = e.value;
 		try {
 			var n = t();
-			return !G(e, n);
+			return !hr(e, n);
 		} catch {
 			return !0;
 		}
@@ -3332,7 +3332,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 		return n === void 0 || no & 1073741824 && !(Q & 261930) ? e.memoizedState = t : (e.memoizedState = n, e = fu(), X.lanes |= e, Ul |= e, n);
 	}
 	function ms(e, t, n, r) {
-		return G(n, t) ? n : Ha.current === null ? !(no & 42) || no & 1073741824 && !(Q & 261930) ? (Xs = !0, e.memoizedState = n) : (e = fu(), X.lanes |= e, Ul |= e, t) : (e = ps(e, n, r), G(e, t) || (Xs = !0), e);
+		return hr(n, t) ? n : Ha.current === null ? !(no & 42) || no & 1073741824 && !(Q & 261930) ? (Xs = !0, e.memoizedState = n) : (e = fu(), X.lanes |= e, Ul |= e, t) : (e = ps(e, n, r), hr(e, t) || (Xs = !0), e);
 	}
 	function hs(e, t, n, r, i) {
 		var a = j.p;
@@ -3448,7 +3448,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 			var a = e.alternate;
 			if (e.lanes === 0 && (a === null || a.lanes === 0) && (a = t.lastRenderedReducer, a !== null)) try {
 				var o = t.lastRenderedState, s = a(o, n);
-				if (i.hasEagerState = !0, i.eagerState = s, G(s, o)) return qr(e, t, i, 0), Fl === null && Kr(), !1;
+				if (i.hasEagerState = !0, i.eagerState = s, hr(s, o)) return qr(e, t, i, 0), Fl === null && Kr(), !1;
 			} catch {}
 			if (n = Jr(e, t, i, r), n !== null) return pu(n, e, r), As(n, t, r), !0;
 		}
@@ -3596,7 +3596,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 		useId: function() {
 			var e = So(), t = Fl.identifierPrefix;
 			if (Y) {
-				var n = _i, r = gi;
+				var n = yi, r = vi;
 				n = (r & ~(1 << 32 - Ie(r) - 1)).toString(32) + n, t = "_" + t + "R_" + n, n = co++, 0 < n && (t += "H" + n.toString(32)), t += "_";
 			} else n = fo++, t = "_" + t + "r_" + n.toString(32) + "_";
 			return e.memoizedState = t;
@@ -3804,10 +3804,10 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 			}
 			return Wu(e, r, a), Tu(), !1;
 		}
-		if (Y) return t = qa.current, t === null ? (r !== Di && (t = Error(i(423), { cause: r }), Pi(ci(t, n))), e = e.current.alternate, e.flags |= 65536, a &= -a, e.lanes |= a, r = ci(r, n), a = Gs(e.stateNode, r, a), Ia(e, a), Hl !== 4 && (Hl = 2)) : (!(t.flags & 65536) && (t.flags |= 256), t.flags |= 65536, t.lanes = a, r !== Di && (e = Error(i(422), { cause: r }), Pi(ci(e, n)))), !1;
+		if (Y) return t = qa.current, t === null ? (r !== Di && (t = Error(i(423), { cause: r }), Pi(ui(t, n))), e = e.current.alternate, e.flags |= 65536, a &= -a, e.lanes |= a, r = ui(r, n), a = Gs(e.stateNode, r, a), Ia(e, a), Hl !== 4 && (Hl = 2)) : (!(t.flags & 65536) && (t.flags |= 256), t.flags |= 65536, t.lanes = a, r !== Di && (e = Error(i(422), { cause: r }), Pi(ui(e, n)))), !1;
 		var o = Error(i(520), { cause: r });
-		if (o = ci(o, n), Jl === null ? Jl = [o] : Jl.push(o), Hl !== 4 && (Hl = 2), t === null) return !0;
-		r = ci(r, n), n = t;
+		if (o = ui(o, n), Jl === null ? Jl = [o] : Jl.push(o), Hl !== 4 && (Hl = 2), t === null) return !0;
+		r = ui(r, n), n = t;
 		do {
 			switch (n.tag) {
 				case 3: return n.flags |= 65536, e = a & -a, n.lanes |= e, e = Gs(n.stateNode, r, e), Ia(n, e), !1;
@@ -3828,12 +3828,12 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 			var o = {};
 			for (var s in r) s !== "ref" && (o[s] = r[s]);
 		} else o = r;
-		return Wi(t), r = ho(e, t, n, o, a, i), s = yo(), e !== null && !Xs ? (bo(e, t, i), Sc(e, t, i)) : (Y && s && bi(t), t.flags |= 1, Zs(e, t, r, i), t.child);
+		return Wi(t), r = ho(e, t, n, o, a, i), s = yo(), e !== null && !Xs ? (bo(e, t, i), Sc(e, t, i)) : (Y && s && J(t), t.flags |= 1, Zs(e, t, r, i), t.child);
 	}
 	function $s(e, t, n, r, i) {
 		if (e === null) {
 			var a = n.type;
-			return typeof a == "function" && !ti(a) && a.defaultProps === void 0 && n.compare === null ? (t.tag = 15, t.type = a, ec(e, t, a, r, i)) : (e = q(n.type, null, r, t, t.mode, i), e.ref = t.ref, e.return = t, t.child = e);
+			return typeof a == "function" && !ti(a) && a.defaultProps === void 0 && n.compare === null ? (t.tag = 15, t.type = a, ec(e, t, a, r, i)) : (e = ii(n.type, null, r, t, t.mode, i), e.ref = t.ref, e.return = t, t.child = e);
 		}
 		if (a = e.child, !Cc(e, i)) {
 			var o = a.memoizedProps;
@@ -3906,13 +3906,13 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 				if (r.mode === "hidden") return e = ic(t, r), t.lanes = 536870912, nc(null, e);
 				if (Xa(t), (e = wi) ? (e = rf(e, Ei), e = e !== null && e.data === "&" ? e : null, e !== null && (t.memoizedState = {
 					dehydrated: e,
-					treeContext: hi === null ? null : {
-						id: gi,
-						overflow: _i
+					treeContext: _i === null ? null : {
+						id: vi,
+						overflow: yi
 					},
 					retryLane: 536870912,
 					hydrationErrors: null
-				}, n = ai(e), n.return = t, t.child = n, Ci = t, wi = null)) : e = null, e === null) throw Oi(t);
+				}, n = si(e), n.return = t, t.child = n, Ci = t, wi = null)) : e = null, e === null) throw Oi(t);
 				return t.lanes = 536870912, null;
 			}
 			return ic(t, r);
@@ -3943,10 +3943,10 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 		}
 	}
 	function cc(e, t, n, r, i) {
-		return Wi(t), n = ho(e, t, n, r, void 0, i), r = yo(), e !== null && !Xs ? (bo(e, t, i), Sc(e, t, i)) : (Y && r && bi(t), t.flags |= 1, Zs(e, t, n, i), t.child);
+		return Wi(t), n = ho(e, t, n, r, void 0, i), r = yo(), e !== null && !Xs ? (bo(e, t, i), Sc(e, t, i)) : (Y && r && J(t), t.flags |= 1, Zs(e, t, n, i), t.child);
 	}
 	function lc(e, t, n, r, i, a) {
-		return Wi(t), t.updateQueue = null, n = _o(t, r, n, i), go(e), r = yo(), e !== null && !Xs ? (bo(e, t, a), Sc(e, t, a)) : (Y && r && bi(t), t.flags |= 1, Zs(e, t, n, a), t.child);
+		return Wi(t), t.updateQueue = null, n = _o(t, r, n, i), go(e), r = yo(), e !== null && !Xs ? (bo(e, t, a), Sc(e, t, a)) : (Y && r && J(t), t.flags |= 1, Zs(e, t, n, a), t.child);
 	}
 	function uc(e, t, n, r, i) {
 		if (Wi(t), t.stateNode === null) {
@@ -3993,27 +3993,27 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 			if (Y) {
 				if (a ? Ya(t) : Qa(t), (e = wi) ? (e = rf(e, Ei), e = e !== null && e.data !== "&" ? e : null, e !== null && (t.memoizedState = {
 					dehydrated: e,
-					treeContext: hi === null ? null : {
-						id: gi,
-						overflow: _i
+					treeContext: _i === null ? null : {
+						id: vi,
+						overflow: yi
 					},
 					retryLane: 536870912,
 					hydrationErrors: null
-				}, n = ai(e), n.return = t, t.child = n, Ci = t, wi = null)) : e = null, e === null) throw Oi(t);
+				}, n = si(e), n.return = t, t.child = n, Ci = t, wi = null)) : e = null, e === null) throw Oi(t);
 				return of(e) ? t.lanes = 32 : t.lanes = 536870912, null;
 			}
 			var c = r.children;
 			return r = r.fallback, a ? (Qa(t), a = t.mode, c = _c({
 				mode: "hidden",
 				children: c
-			}, a), r = ii(r, a, n, null), c.return = t, r.return = t, c.sibling = r, t.child = c, r = t.child, r.memoizedState = pc(n), r.childLanes = mc(e, s, n), t.memoizedState = fc, nc(null, r)) : (Ya(t), gc(t, c));
+			}, a), r = ai(r, a, n, null), c.return = t, r.return = t, c.sibling = r, t.child = c, r = t.child, r.memoizedState = pc(n), r.childLanes = mc(e, s, n), t.memoizedState = fc, nc(null, r)) : (Ya(t), gc(t, c));
 		}
 		var l = e.memoizedState;
 		if (l !== null && (c = l.dehydrated, c !== null)) {
 			if (o) t.flags & 256 ? (Ya(t), t.flags &= -257, t = vc(e, t, n)) : t.memoizedState === null ? (Qa(t), c = r.fallback, a = t.mode, r = _c({
 				mode: "visible",
 				children: r.children
-			}, a), c = ii(c, a, n, null), c.flags |= 2, r.return = t, c.return = t, r.sibling = c, t.child = r, Oa(t, e.child, null, n), r = t.child, r.memoizedState = pc(n), r.childLanes = mc(e, s, n), t.memoizedState = fc, t = nc(null, r)) : (Qa(t), t.child = e.child, t.flags |= 128, t = null);
+			}, a), c = ai(c, a, n, null), c.flags |= 2, r.return = t, c.return = t, r.sibling = c, t.child = r, Oa(t, e.child, null, n), r = t.child, r.memoizedState = pc(n), r.childLanes = mc(e, s, n), t.memoizedState = fc, t = nc(null, r)) : (Qa(t), t.child = e.child, t.flags |= 128, t = null);
 			else if (Ya(t), of(c)) {
 				if (s = c.nextSibling && c.nextSibling.dataset, s) var u = s.dgst;
 				s = u, r = Error(i(419)), r.stack = "", r.digest = s, Pi({
@@ -4030,7 +4030,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 		return a ? (Qa(t), c = r.fallback, a = t.mode, l = e.child, u = l.sibling, r = ni(l, {
 			mode: "hidden",
 			children: r.children
-		}), r.subtreeFlags = l.subtreeFlags & 65011712, u === null ? (c = ii(c, a, n, null), c.flags |= 2) : c = ni(u, c), c.return = t, r.return = t, r.sibling = c, t.child = r, nc(null, r), r = t.child, c = e.child.memoizedState, c === null ? c = pc(n) : (a = c.cachePool, a === null ? a = da() : (l = Zi._currentValue, a = a.parent === l ? a : {
+		}), r.subtreeFlags = l.subtreeFlags & 65011712, u === null ? (c = ai(c, a, n, null), c.flags |= 2) : c = ni(u, c), c.return = t, r.return = t, r.sibling = c, t.child = r, nc(null, r), r = t.child, c = e.child.memoizedState, c === null ? c = pc(n) : (a = c.cachePool, a === null ? a = da() : (l = Zi._currentValue, a = a.parent === l ? a : {
 			parent: l,
 			pool: l
 		}), c = {
@@ -4074,7 +4074,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 		var r = t.pendingProps, i = r.revealOrder, a = r.tail;
 		r = r.children;
 		var o = eo.current, s = (o & 2) != 0;
-		if (s ? (o = o & 1 | 2, t.flags |= 128) : o &= 1, P(eo, o), Zs(e, t, r, n), r = Y ? fi : 0, !s && e !== null && e.flags & 128) a: for (e = t.child; e !== null;) {
+		if (s ? (o = o & 1 | 2, t.flags |= 128) : o &= 1, P(eo, o), Zs(e, t, r, n), r = Y ? mi : 0, !s && e !== null && e.flags & 128) a: for (e = t.child; e !== null;) {
 			if (e.tag === 13) e.memoizedState !== null && yc(e, n, t);
 			else if (e.tag === 19) yc(e, n, t);
 			else if (e.child !== null) {
@@ -4167,7 +4167,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 			if (!Cc(e, n) && !(t.flags & 128)) return Xs = !1, wc(e, t, n);
 			Xs = !!(e.flags & 131072);
 		}
-		else Xs = !1, Y && t.flags & 1048576 && yi(t, fi, t.index);
+		else Xs = !1, Y && t.flags & 1048576 && bi(t, mi, t.index);
 		switch (t.lanes = 0, t.tag) {
 			case 16:
 				a: {
@@ -4205,7 +4205,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 						t = dc(e, t, r, n);
 						break a;
 					} else if (r !== a) {
-						a = ci(Error(i(424)), t), Pi(a), t = dc(e, t, r, n);
+						a = ui(Error(i(424)), t), Pi(a), t = dc(e, t, r, n);
 						break a;
 					} else {
 						switch (e = t.stateNode.containerInfo, e.nodeType) {
@@ -4226,7 +4226,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 					t = t.child;
 				}
 				return t;
-			case 26: return sc(e, t), e === null ? (n = kf(t.type, null, t.pendingProps, null)) ? t.memoizedState = n : Y || (n = t.type, e = t.pendingProps, r = Bd(ue.current).createElement(n), r[it] = t, r[at] = e, Pd(r, n, e), ht(r), t.stateNode = r) : t.memoizedState = kf(t.type, e.memoizedProps, t.pendingProps, e.memoizedState), null;
+			case 26: return sc(e, t), e === null ? (n = kf(t.type, null, t.pendingProps, null)) ? t.memoizedState = n : Y || (n = t.type, e = t.pendingProps, r = Bd(ue.current).createElement(n), r[B] = t, r[at] = e, Pd(r, n, e), U(r), t.stateNode = r) : t.memoizedState = kf(t.type, e.memoizedProps, t.pendingProps, e.memoizedState), null;
 			case 27: return pe(t), e === null && Y && (r = t.stateNode = ff(t.type, t.pendingProps, ue.current), Ci = t, Ei = !0, a = wi, Zd(t.type) ? (lf = a, wi = cf(r.firstChild)) : wi = a), Zs(e, t, t.pendingProps.children, n), sc(e, t), e === null && (t.flags |= 4194304), t.child;
 			case 5: return e === null && Y && ((a = r = wi) && (r = tf(r, t.type, t.pendingProps, Ei), r === null ? a = !1 : (t.stateNode = r, Ci = t, wi = cf(r.firstChild), Ei = !1, a = !0)), a || Oi(t)), pe(t), a = t.type, o = t.pendingProps, s = e === null ? null : e.memoizedProps, r = o.children, Ud(a, o) ? r = null : s !== null && Ud(a, s) && (t.flags |= 32), t.memoizedState !== null && (a = ho(e, t, vo, null, null, n), Qf._currentValue = a), sc(e, t), Zs(e, t, r, n), t.child;
 			case 6: return e === null && Y && ((e = n = wi) && (n = nf(n, t.pendingProps, Ei), n === null ? e = !1 : (t.stateNode = n, Ci = t, wi = null, e = !0)), e || Oi(t)), null;
@@ -4351,7 +4351,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 								default: o = typeof r.is == "string" ? s.createElement(a, { is: r.is }) : s.createElement(a);
 							}
 						}
-						o[it] = t, o[at] = r;
+						o[B] = t, o[at] = r;
 						a: for (s = t.child; s !== null;) {
 							if (s.tag === 5 || s.tag === 6) o.appendChild(s.stateNode);
 							else if (s.tag !== 4 && s.tag !== 27 && s.child !== null) {
@@ -4391,8 +4391,8 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 							case 27:
 							case 5: r = a.memoizedProps;
 						}
-						e[it] = t, e = !!(e.nodeValue === n || r !== null && !0 === r.suppressHydrationWarning || jd(e.nodeValue, n)), e || Oi(t, !0);
-					} else e = Bd(e).createTextNode(r), e[it] = t, t.stateNode = e;
+						e[B] = t, e = !!(e.nodeValue === n || r !== null && !0 === r.suppressHydrationWarning || jd(e.nodeValue, n)), e || Oi(t, !0);
+					} else e = Bd(e).createTextNode(r), e[B] = t, t.stateNode = e;
 				}
 				return jc(t), null;
 			case 31:
@@ -4401,7 +4401,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 						if (e === null) {
 							if (!r) throw Error(i(318));
 							if (e = t.memoizedState, e = e === null ? null : e.dehydrated, !e) throw Error(i(557));
-							e[it] = t;
+							e[B] = t;
 						} else Mi(), !(t.flags & 128) && (t.memoizedState = null), t.flags |= 4;
 						jc(t), e = !1;
 					} else n = Ni(), e !== null && e.memoizedState !== null && (e.memoizedState.hydrationErrors = n), e = !0;
@@ -4415,7 +4415,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 						if (e === null) {
 							if (!a) throw Error(i(318));
 							if (a = t.memoizedState, a = a === null ? null : a.dehydrated, !a) throw Error(i(317));
-							a[it] = t;
+							a[B] = t;
 						} else Mi(), !(t.flags & 128) && (t.memoizedState = null), t.flags |= 4;
 						jc(t), a = !1;
 					} else a = Ni(), e !== null && e.memoizedState !== null && (e.memoizedState.hydrationErrors = a), a = !0;
@@ -4431,7 +4431,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 					if (Hl !== 0 || e !== null && e.flags & 128) for (e = t.child; e !== null;) {
 						if (o = to(e), o !== null) {
 							for (t.flags |= 128, Ac(r, !1), e = o.updateQueue, t.updateQueue = e, kc(t, e), t.subtreeFlags = 0, e = n, n = t.child; n !== null;) ri(n, e), n = n.sibling;
-							return P(eo, eo.current & 1 | 2), Y && vi(t, r.treeForkCount), t.child;
+							return P(eo, eo.current & 1 | 2), Y && q(t, r.treeForkCount), t.child;
 						}
 						e = e.sibling;
 					}
@@ -4443,7 +4443,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 					} else 2 * Ee() - r.renderingStartTime > $l && n !== 536870912 && (t.flags |= 128, a = !0, Ac(r, !1), t.lanes = 4194304);
 					r.isBackwards ? (o.sibling = t.child, t.child = o) : (e = r.last, e === null ? t.child = o : e.sibling = o, r.last = o);
 				}
-				return r.tail === null ? (jc(t), null) : (e = r.tail, r.rendering = e, r.tail = e.sibling, r.renderingStartTime = Ee(), e.sibling = null, n = eo.current, P(eo, a ? n & 1 | 2 : n & 1), Y && vi(t, r.treeForkCount), e);
+				return r.tail === null ? (jc(t), null) : (e = r.tail, r.rendering = e, r.tail = e.sibling, r.renderingStartTime = Ee(), e.sibling = null, n = eo.current, P(eo, a ? n & 1 | 2 : n & 1), Y && q(t, r.treeForkCount), e);
 			case 22:
 			case 23: return $a(t), Ka(), r = t.memoizedState !== null, e === null ? r && (t.flags |= 8192) : e.memoizedState !== null !== r && (t.flags |= 8192), r ? n & 536870912 && !(t.flags & 128) && (jc(t), t.subtreeFlags & 6 && (t.flags |= 8192)) : jc(t), n = t.updateQueue, n !== null && kc(t, n.retryQueue), n = null, e !== null && e.memoizedState !== null && e.memoizedState.cachePool !== null && (n = e.memoizedState.cachePool.pool), r = null, t.memoizedState !== null && t.memoizedState.cachePool !== null && (r = t.memoizedState.cachePool.pool), r !== n && (t.flags |= 2048), e !== null && N(ca), null;
 			case 24: return n = null, e !== null && (n = e.memoizedState.cache), t.memoizedState.cache !== n && (t.flags |= 2048), zi(Zi), jc(t), null;
@@ -4656,7 +4656,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 	}
 	function Gc(e, t, n) {
 		var r = e.tag;
-		if (r === 5 || r === 6) e = e.stateNode, t ? (n.nodeType === 9 ? n.body : n.nodeName === "HTML" ? n.ownerDocument.body : n).insertBefore(e, t) : (t = n.nodeType === 9 ? n.body : n.nodeName === "HTML" ? n.ownerDocument.body : n, t.appendChild(e), n = n._reactRootContainer, n != null || t.onclick !== null || (t.onclick = Yt));
+		if (r === 5 || r === 6) e = e.stateNode, t ? (n.nodeType === 9 ? n.body : n.nodeName === "HTML" ? n.ownerDocument.body : n).insertBefore(e, t) : (t = n.nodeType === 9 ? n.body : n.nodeName === "HTML" ? n.ownerDocument.body : n, t.appendChild(e), n = n._reactRootContainer, n != null || t.onclick !== null || (t.onclick = Jt));
 		else if (r !== 4 && (r === 27 && Zd(e.type) && (n = e.stateNode, t = null), e = e.child, e !== null)) for (Gc(e, t, n), e = e.sibling; e !== null;) Gc(e, t, n), e = e.sibling;
 	}
 	function Kc(e, t, n) {
@@ -4668,14 +4668,14 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 		var t = e.stateNode, n = e.memoizedProps;
 		try {
 			for (var r = e.type, i = t.attributes; i.length;) t.removeAttributeNode(i[0]);
-			Pd(t, r, n), t[it] = e, t[at] = n;
+			Pd(t, r, n), t[B] = e, t[at] = n;
 		} catch (t) {
 			Uu(e, e.return, t);
 		}
 	}
 	var Jc = !1, Yc = !1, Xc = !1, Zc = typeof WeakSet == "function" ? WeakSet : Set, Qc = null;
 	function $c(e, t) {
-		if (e = e.containerInfo, Rd = sp, e = yr(e), br(e)) {
+		if (e = e.containerInfo, Rd = sp, e = br(e), xr(e)) {
 			if ("selectionStart" in e) var n = {
 				start: e.selectionStart,
 				end: e.selectionEnd
@@ -4975,7 +4975,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 							r = e.type, n = e.memoizedProps, a = a.ownerDocument || a;
 							b: switch (r) {
 								case "title":
-									o = a.getElementsByTagName("title")[0], (!o || o[dt] || o[it] || o.namespaceURI === "http://www.w3.org/2000/svg" || o.hasAttribute("itemprop")) && (o = a.createElement(r), a.head.insertBefore(o, a.querySelector("head > title"))), Pd(o, r, n), o[it] = e, ht(o), r = o;
+									o = a.getElementsByTagName("title")[0], (!o || o[dt] || o[B] || o.namespaceURI === "http://www.w3.org/2000/svg" || o.hasAttribute("itemprop")) && (o = a.createElement(r), a.head.insertBefore(o, a.querySelector("head > title"))), Pd(o, r, n), o[B] = e, U(o), r = o;
 									break a;
 								case "link":
 									var s = Vf("link", "href", a).get(r + (n.href || ""));
@@ -4998,7 +4998,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 									break;
 								default: throw Error(i(468, r));
 							}
-							o[it] = e, ht(o), r = o;
+							o[B] = e, U(o), r = o;
 						}
 						e.stateNode = r;
 					} else Hf(a, e.type, e.stateNode);
@@ -5013,7 +5013,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 				if (ul(t, e), pl(e), r & 512 && (Yc || n === null || Bc(n, n.return)), e.flags & 32) {
 					a = e.stateNode;
 					try {
-						Vt(a, "");
+						Bt(a, "");
 					} catch (t) {
 						Uu(e, e.return, t);
 					}
@@ -5128,7 +5128,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 						break;
 					case 5:
 						var o = n.stateNode;
-						n.flags & 32 && (Vt(o, ""), n.flags &= -33), Kc(e, Wc(e), o);
+						n.flags & 32 && (Bt(o, ""), n.flags &= -33), Kc(e, Wc(e), o);
 						break;
 					case 3:
 					case 4:
@@ -5538,7 +5538,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 				suspenseyImages: [],
 				waitingForImages: !0,
 				waitingForViewTransition: !1,
-				unsuspend: Yt
+				unsuspend: Jt
 			}, El(t, a, d);
 			var m = (a & 62914560) === a ? Zl - Ee() : (a & 4194048) === a ? Ql - Ee() : 0;
 			if (m = qf(d, m), m !== null) {
@@ -5555,7 +5555,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 				var i = n[r], a = i.getSnapshot;
 				i = i.value;
 				try {
-					if (!G(a(), i)) return !1;
+					if (!hr(a(), i)) return !1;
 				} catch {
 					return !1;
 				}
@@ -5602,7 +5602,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 		return Vl = t, Kr(), n;
 	}
 	function xu(e, t) {
-		X = null, A.H = js, t === fa || t === ma ? (t = ba(), Il = 3) : t === pa ? (t = ba(), Il = 4) : Il = t === Ys ? 8 : typeof t == "object" && t && typeof t.then == "function" ? 6 : 1, Ll = t, Z === null && (Hl = 1, Us(e, ci(t, e.current)));
+		X = null, A.H = js, t === fa || t === ma ? (t = ba(), Il = 3) : t === pa ? (t = ba(), Il = 4) : Il = t === Ys ? 8 : typeof t == "object" && t && typeof t.then == "function" ? 6 : 1, Ll = t, Z === null && (Hl = 1, Us(e, ui(t, e.current)));
 	}
 	function Su() {
 		var e = qa.current;
@@ -5755,12 +5755,12 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 		var i = t.return;
 		try {
 			if (Js(e, i, t, n, Q)) {
-				Hl = 1, Us(e, ci(n, e.current)), Z = null;
+				Hl = 1, Us(e, ui(n, e.current)), Z = null;
 				return;
 			}
 		} catch (t) {
 			if (i !== null) throw Z = i, t;
-			Hl = 1, Us(e, ci(n, e.current)), Z = null;
+			Hl = 1, Us(e, ui(n, e.current)), Z = null;
 			return;
 		}
 		t.flags & 32768 ? (Y || r === 1 ? e = !0 : zl || Q & 536870912 ? e = !1 : (Rl = e = !0, (r === 2 || r === 9 || r === 3 || r === 6) && (r = qa.current, r !== null && r.tag === 13 && (r.flags |= 16384))), Pu(t, e)) : Nu(t);
@@ -5834,9 +5834,9 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 				Pl |= 4;
 				try {
 					fl(t, e);
-					var a = zd, o = yr(e.containerInfo), s = a.focusedElem, c = a.selectionRange;
-					if (o !== s && s && s.ownerDocument && vr(s.ownerDocument.documentElement, s)) {
-						if (c !== null && br(s)) {
+					var a = zd, o = br(e.containerInfo), s = a.focusedElem, c = a.selectionRange;
+					if (o !== s && s && s.ownerDocument && yr(s.ownerDocument.documentElement, s)) {
+						if (c !== null && xr(s)) {
 							var l = c.start, u = c.end;
 							if (u === void 0 && (u = l), "selectionStart" in s) s.selectionStart = l, s.selectionEnd = Math.min(u, s.value.length);
 							else {
@@ -5844,7 +5844,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 								if (f.getSelection) {
 									var p = f.getSelection(), m = s.textContent.length, h = Math.min(c.start, m), g = c.end === void 0 ? h : Math.min(c.end, m);
 									!p.extend && h > g && (o = g, g = h, h = o);
-									var _ = K(s, h), v = K(s, g);
+									var _ = vr(s, h), v = vr(s, g);
 									if (_ && v && (p.rangeCount !== 1 || p.anchorNode !== _.node || p.anchorOffset !== _.offset || p.focusNode !== v.node || p.focusOffset !== v.offset)) {
 										var y = d.createRange();
 										y.setStart(_.node, _.offset), p.removeAllRanges(), h > g ? (p.addRange(y), p.extend(v.node, v.offset)) : (y.setEnd(v.node, v.offset), p.addRange(y));
@@ -5937,7 +5937,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 		}
 	}
 	function Hu(e, t, n) {
-		t = ci(n, t), t = Gs(e.stateNode, t, 2), e = Pa(e, t, 2), e !== null && (Ye(e, 2), nd(e));
+		t = ui(n, t), t = Gs(e.stateNode, t, 2), e = Pa(e, t, 2), e !== null && (Ye(e, 2), nd(e));
 	}
 	function Uu(e, t, n) {
 		if (e.tag === 3) Hu(e, e, n);
@@ -5948,7 +5948,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 			} else if (t.tag === 1) {
 				var r = t.stateNode;
 				if (typeof t.type.getDerivedStateFromError == "function" || typeof r.componentDidCatch == "function" && (tu === null || !tu.has(r))) {
-					e = ci(n, e), n = Ks(2), r = Pa(t, n, 2), r !== null && (qs(n, r, t, e), Ye(r, 2), nd(r));
+					e = ui(n, e), n = Ks(2), r = Pa(t, n, 2), r !== null && (qs(n, r, t, e), Ye(r, 2), nd(r));
 					break;
 				}
 			}
@@ -6082,7 +6082,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 		return td;
 	}
 	function dd(e) {
-		return e == null || typeof e == "symbol" || typeof e == "boolean" ? null : typeof e == "function" ? e : Jt("" + e);
+		return e == null || typeof e == "symbol" || typeof e == "boolean" ? null : typeof e == "function" ? e : qt("" + e);
 	}
 	function fd(e, t) {
 		var n = t.ownerDocument.createElement("input");
@@ -6092,7 +6092,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 		if (t === "submit" && n && n.stateNode === i) {
 			var a = dd((i[at] || null).action), o = r.submitter;
 			o && (t = (t = o[at] || null) ? dd(t.formAction) : o.getAttribute("formAction"), t !== null && (a = t, o = null));
-			var s = new _n("action", "action", null, r, i);
+			var s = new gn("action", "action", null, r, i);
 			e.push({
 				event: s,
 				listeners: [{
@@ -6124,12 +6124,12 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 		var hd = Br[md];
 		Vr(hd.toLowerCase(), "on" + (hd[0].toUpperCase() + hd.slice(1)));
 	}
-	Vr(Mr, "onAnimationEnd"), Vr(Nr, "onAnimationIteration"), Vr(Pr, "onAnimationStart"), Vr("dblclick", "onDoubleClick"), Vr("focusin", "onFocus"), Vr("focusout", "onBlur"), Vr(Fr, "onTransitionRun"), Vr(Ir, "onTransitionStart"), Vr(Lr, "onTransitionCancel"), Vr(Rr, "onTransitionEnd"), yt("onMouseEnter", ["mouseout", "mouseover"]), yt("onMouseLeave", ["mouseout", "mouseover"]), yt("onPointerEnter", ["pointerout", "pointerover"]), yt("onPointerLeave", ["pointerout", "pointerover"]), vt("onChange", "change click focusin focusout input keydown keyup selectionchange".split(" ")), vt("onSelect", "focusout contextmenu dragend focusin keydown keyup mousedown mouseup selectionchange".split(" ")), vt("onBeforeInput", [
+	Vr(Mr, "onAnimationEnd"), Vr(Nr, "onAnimationIteration"), Vr(Pr, "onAnimationStart"), Vr("dblclick", "onDoubleClick"), Vr("focusin", "onFocus"), Vr("focusout", "onBlur"), Vr(Fr, "onTransitionRun"), Vr(Ir, "onTransitionStart"), Vr(Lr, "onTransitionCancel"), Vr(Rr, "onTransitionEnd"), vt("onMouseEnter", ["mouseout", "mouseover"]), vt("onMouseLeave", ["mouseout", "mouseover"]), vt("onPointerEnter", ["pointerout", "pointerover"]), vt("onPointerLeave", ["pointerout", "pointerover"]), _t("onChange", "change click focusin focusout input keydown keyup selectionchange".split(" ")), _t("onSelect", "focusout contextmenu dragend focusin keydown keyup mousedown mouseup selectionchange".split(" ")), _t("onBeforeInput", [
 		"compositionend",
 		"keypress",
 		"textInput",
 		"paste"
-	]), vt("onCompositionEnd", "compositionend focusout keydown keypress keyup mousedown".split(" ")), vt("onCompositionStart", "compositionstart focusout keydown keypress keyup mousedown".split(" ")), vt("onCompositionUpdate", "compositionupdate focusout keydown keypress keyup mousedown".split(" "));
+	]), _t("onCompositionEnd", "compositionend focusout keydown keypress keyup mousedown".split(" ")), _t("onCompositionStart", "compositionstart focusout keydown keypress keyup mousedown".split(" ")), _t("onCompositionUpdate", "compositionupdate focusout keydown keypress keyup mousedown".split(" "));
 	var gd = "abort canplay canplaythrough durationchange emptied encrypted ended error loadeddata loadedmetadata loadstart pause play playing progress ratechange resize seeked seeking stalled suspend timeupdate volumechange waiting".split(" "), _d = new Set("beforetoggle cancel close invalid load scroll scrollend toggle".split(" ").concat(gd));
 	function vd(e, t) {
 		t = (t & 4) != 0;
@@ -6175,7 +6175,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 	var bd = "_reactListening" + Math.random().toString(36).slice(2);
 	function xd(e) {
 		if (!e[bd]) {
-			e[bd] = !0, gt.forEach(function(t) {
+			e[bd] = !0, ht.forEach(function(t) {
 				t !== "selectionchange" && (_d.has(t) || yd(t, !1, e), yd(t, !0, e));
 			});
 			var t = e.nodeType === 9 ? e : e.ownerDocument;
@@ -6192,7 +6192,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 				break;
 			default: i = up;
 		}
-		n = i.bind(null, t, n, e), i = void 0, !on || t !== "touchstart" && t !== "touchmove" && t !== "wheel" || (i = !0), r ? i === void 0 ? e.addEventListener(t, n, !0) : e.addEventListener(t, n, {
+		n = i.bind(null, t, n, e), i = void 0, !an || t !== "touchstart" && t !== "touchmove" && t !== "wheel" || (i = !0), r ? i === void 0 ? e.addEventListener(t, n, !0) : e.addEventListener(t, n, {
 			capture: !0,
 			passive: i
 		}) : i === void 0 ? e.addEventListener(t, n, !1) : e.addEventListener(t, n, { passive: i });
@@ -6221,27 +6221,27 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 			}
 			r = r.return;
 		}
-		nn(function() {
-			var r = a, i = Zt(n), s = [];
+		tn(function() {
+			var r = a, i = Xt(n), s = [];
 			a: {
 				var c = zr.get(e);
 				if (c !== void 0) {
-					var l = _n, u = e;
+					var l = gn, u = e;
 					switch (e) {
-						case "keypress": if (fn(n) === 0) break a;
+						case "keypress": if (dn(n) === 0) break a;
 						case "keydown":
 						case "keyup":
-							l = Fn;
+							l = Nn;
 							break;
 						case "focusin":
-							u = "focus", l = En;
+							u = "focus", l = Tn;
 							break;
 						case "focusout":
-							u = "blur", l = En;
+							u = "blur", l = Tn;
 							break;
 						case "beforeblur":
 						case "afterblur":
-							l = En;
+							l = Tn;
 							break;
 						case "click": if (n.button === 2) break a;
 						case "auxclick":
@@ -6252,7 +6252,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 						case "mouseout":
 						case "mouseover":
 						case "contextmenu":
-							l = wn;
+							l = Cn;
 							break;
 						case "drag":
 						case "dragend":
@@ -6262,33 +6262,33 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 						case "dragover":
 						case "dragstart":
 						case "drop":
-							l = Tn;
+							l = wn;
 							break;
 						case "touchcancel":
 						case "touchend":
 						case "touchmove":
 						case "touchstart":
-							l = Ln;
+							l = Fn;
 							break;
 						case Mr:
 						case Nr:
 						case Pr:
-							l = Dn;
+							l = En;
 							break;
 						case Rr:
-							l = Rn;
+							l = In;
 							break;
 						case "scroll":
 						case "scrollend":
-							l = yn;
+							l = vn;
 							break;
 						case "wheel":
-							l = zn;
+							l = Ln;
 							break;
 						case "copy":
 						case "cut":
 						case "paste":
-							l = On;
+							l = Dn;
 							break;
 						case "gotpointercapture":
 						case "lostpointercapture":
@@ -6298,16 +6298,16 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 						case "pointerout":
 						case "pointerover":
 						case "pointerup":
-							l = In;
+							l = Pn;
 							break;
 						case "toggle":
-						case "beforetoggle": l = Bn;
+						case "beforetoggle": l = Rn;
 					}
 					var d = (t & 4) != 0, f = !d && (e === "scroll" || e === "scrollend"), p = d ? c === null ? null : c + "Capture" : c;
 					d = [];
 					for (var m = r, h; m !== null;) {
 						var g = m;
-						if (h = g.stateNode, g = g.tag, g !== 5 && g !== 26 && g !== 27 || h === null || p === null || (g = rn(m, p), g != null && d.push(wd(m, g, h))), f) break;
+						if (h = g.stateNode, g = g.tag, g !== 5 && g !== 26 && g !== 27 || h === null || p === null || (g = nn(m, p), g != null && d.push(wd(m, g, h))), f) break;
 						m = m.return;
 					}
 					0 < d.length && (c = new l(c, u, null, n, i), s.push({
@@ -6318,9 +6318,9 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 			}
 			if (!(t & 7)) {
 				a: {
-					if (c = e === "mouseover" || e === "pointerover", l = e === "mouseout" || e === "pointerout", c && n !== Xt && (u = n.relatedTarget || n.fromElement) && (pt(u) || u[ot])) break a;
+					if (c = e === "mouseover" || e === "pointerover", l = e === "mouseout" || e === "pointerout", c && n !== Yt && (u = n.relatedTarget || n.fromElement) && (pt(u) || u[ot])) break a;
 					if ((l || c) && (c = i.window === i ? i : (c = i.ownerDocument) ? c.defaultView || c.parentWindow : window, l ? (u = n.relatedTarget || n.toElement, l = r, u = u ? pt(u) : null, u !== null && (f = o(u), d = u.tag, u !== f || d !== 5 && d !== 27 && d !== 6) && (u = null)) : (l = null, u = r), l !== u)) {
-						if (d = wn, g = "onMouseLeave", p = "onMouseEnter", m = "mouse", (e === "pointerout" || e === "pointerover") && (d = In, g = "onPointerLeave", p = "onPointerEnter", m = "pointer"), f = l == null ? c : V(l), h = u == null ? c : V(u), c = new d(g, m + "leave", l, n, i), c.target = f, c.relatedTarget = h, g = null, pt(i) === r && (d = new d(p, m + "enter", u, n, i), d.target = h, d.relatedTarget = f, g = d), f = g, l && u) b: {
+						if (d = Cn, g = "onMouseLeave", p = "onMouseEnter", m = "mouse", (e === "pointerout" || e === "pointerover") && (d = Pn, g = "onPointerLeave", p = "onPointerEnter", m = "pointer"), f = l == null ? c : V(l), h = u == null ? c : V(u), c = new d(g, m + "leave", l, n, i), c.target = f, c.relatedTarget = h, g = null, pt(i) === r && (d = new d(p, m + "enter", u, n, i), d.target = h, d.relatedTarget = f, g = d), f = g, l && u) b: {
 							for (d = Ed, p = l, m = u, h = 0, g = p; g; g = d(g)) h++;
 							g = 0;
 							for (var _ = m; _; _ = d(_)) g++;
@@ -6340,40 +6340,40 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 					}
 				}
 				a: {
-					if (c = r ? V(r) : window, l = c.nodeName && c.nodeName.toLowerCase(), l === "select" || l === "input" && c.type === "file") var v = ar;
-					else if ($n(c)) if (or) v = hr;
+					if (c = r ? V(r) : window, l = c.nodeName && c.nodeName.toLowerCase(), l === "select" || l === "input" && c.type === "file") var v = ir;
+					else if (Qn(c)) if (ar) v = pr;
 					else {
-						v = pr;
-						var y = fr;
+						v = dr;
+						var y = ur;
 					}
-					else l = c.nodeName, !l || l.toLowerCase() !== "input" || c.type !== "checkbox" && c.type !== "radio" ? r && Gt(r.elementType) && (v = ar) : v = mr;
+					else l = c.nodeName, !l || l.toLowerCase() !== "input" || c.type !== "checkbox" && c.type !== "radio" ? r && Wt(r.elementType) && (v = ir) : v = fr;
 					if (v &&= v(e, r)) {
-						er(s, v, n, i);
+						$n(s, v, n, i);
 						break a;
 					}
-					y && y(e, c, r), e === "focusout" && r && c.type === "number" && r.memoizedProps.value != null && Lt(c, "number", c.value);
+					y && y(e, c, r), e === "focusout" && r && c.type === "number" && r.memoizedProps.value != null && It(c, "number", c.value);
 				}
 				switch (y = r ? V(r) : window, e) {
 					case "focusin":
-						($n(y) || y.contentEditable === "true") && (Sr = y, Cr = r, wr = null);
+						(Qn(y) || y.contentEditable === "true") && (Cr = y, wr = r, Tr = null);
 						break;
 					case "focusout":
-						wr = Cr = Sr = null;
+						Tr = wr = Cr = null;
 						break;
 					case "mousedown":
-						Tr = !0;
+						Er = !0;
 						break;
 					case "contextmenu":
 					case "mouseup":
 					case "dragend":
-						Tr = !1, Er(s, n, i);
+						Er = !1, Dr(s, n, i);
 						break;
-					case "selectionchange": if (xr) break;
+					case "selectionchange": if (Sr) break;
 					case "keydown":
-					case "keyup": Er(s, n, i);
+					case "keyup": Dr(s, n, i);
 				}
 				var b;
-				if (Hn) b: {
+				if (Bn) b: {
 					switch (e) {
 						case "compositionstart":
 							var x = "onCompositionStart";
@@ -6387,11 +6387,11 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 					}
 					x = void 0;
 				}
-				else Yn ? Jn(e, n) && (x = "onCompositionEnd") : e === "keydown" && n.keyCode === 229 && (x = "onCompositionStart");
-				x && (Gn && n.locale !== "ko" && (Yn || x !== "onCompositionStart" ? x === "onCompositionEnd" && Yn && (b = dn()) : (cn = i, ln = "value" in cn ? cn.value : cn.textContent, Yn = !0)), y = Td(r, x), 0 < y.length && (x = new kn(x, e, null, n, i), s.push({
+				else Jn ? Kn(e, n) && (x = "onCompositionEnd") : e === "keydown" && n.keyCode === 229 && (x = "onCompositionStart");
+				x && (Un && n.locale !== "ko" && (Jn || x !== "onCompositionStart" ? x === "onCompositionEnd" && Jn && (b = un()) : (sn = i, cn = "value" in sn ? sn.value : sn.textContent, Jn = !0)), y = Td(r, x), 0 < y.length && (x = new On(x, e, null, n, i), s.push({
 					event: x,
 					listeners: y
-				}), b ? x.data = b : (b = U(n), b !== null && (x.data = b)))), (b = Wn ? Xn(e, n) : Zn(e, n)) && (x = Td(r, "onBeforeInput"), 0 < x.length && (y = new kn("onBeforeInput", "beforeinput", null, n, i), s.push({
+				}), b ? x.data = b : (b = qn(n), b !== null && (x.data = b)))), (b = Hn ? Yn(e, n) : Xn(e, n)) && (x = Td(r, "onBeforeInput"), 0 < x.length && (y = new On("onBeforeInput", "beforeinput", null, n, i), s.push({
 					event: y,
 					listeners: x
 				}), y.data = b)), pd(s, e, r, n, i);
@@ -6409,7 +6409,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 	function Td(e, t) {
 		for (var n = t + "Capture", r = []; e !== null;) {
 			var i = e, a = i.stateNode;
-			if (i = i.tag, i !== 5 && i !== 26 && i !== 27 || a === null || (i = rn(e, n), i != null && r.unshift(wd(e, i, a)), i = rn(e, t), i != null && r.push(wd(e, i, a))), e.tag === 3) return r;
+			if (i = i.tag, i !== 5 && i !== 26 && i !== 27 || a === null || (i = nn(e, n), i != null && r.unshift(wd(e, i, a)), i = nn(e, t), i != null && r.push(wd(e, i, a))), e.tag === 3) return r;
 			e = e.return;
 		}
 		return [];
@@ -6425,7 +6425,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 		for (var a = t._reactName, o = []; n !== null && n !== r;) {
 			var s = n, c = s.alternate, l = s.stateNode;
 			if (s = s.tag, c !== null && c === r) break;
-			s !== 5 && s !== 26 && s !== 27 || l === null || (c = l, i ? (l = rn(n, a), l != null && o.unshift(wd(n, l, c))) : i || (l = rn(n, a), l != null && o.push(wd(n, l, c)))), n = n.return;
+			s !== 5 && s !== 26 && s !== 27 || l === null || (c = l, i ? (l = nn(n, a), l != null && o.unshift(wd(n, l, c))) : i || (l = nn(n, a), l != null && o.push(wd(n, l, c)))), n = n.return;
 		}
 		o.length !== 0 && e.push({
 			event: t,
@@ -6442,26 +6442,26 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 	function Md(e, t, n, r, a, o) {
 		switch (n) {
 			case "children":
-				typeof r == "string" ? t === "body" || t === "textarea" && r === "" || Vt(e, r) : (typeof r == "number" || typeof r == "bigint") && t !== "body" && Vt(e, "" + r);
+				typeof r == "string" ? t === "body" || t === "textarea" && r === "" || Bt(e, r) : (typeof r == "number" || typeof r == "bigint") && t !== "body" && Bt(e, "" + r);
 				break;
 			case "className":
-				Tt(e, "class", r);
+				wt(e, "class", r);
 				break;
 			case "tabIndex":
-				Tt(e, "tabindex", r);
+				wt(e, "tabindex", r);
 				break;
 			case "dir":
 			case "role":
 			case "viewBox":
 			case "width":
 			case "height":
-				Tt(e, n, r);
+				wt(e, n, r);
 				break;
 			case "style":
-				Wt(e, r, o);
+				Ut(e, r, o);
 				break;
 			case "data": if (t !== "object") {
-				Tt(e, "data", r);
+				wt(e, "data", r);
 				break;
 			}
 			case "src":
@@ -6474,7 +6474,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 					e.removeAttribute(n);
 					break;
 				}
-				r = Jt("" + r), e.setAttribute(n, r);
+				r = qt("" + r), e.setAttribute(n, r);
 				break;
 			case "action":
 			case "formAction":
@@ -6486,10 +6486,10 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 					e.removeAttribute(n);
 					break;
 				}
-				r = Jt("" + r), e.setAttribute(n, r);
+				r = qt("" + r), e.setAttribute(n, r);
 				break;
 			case "onClick":
-				r != null && (e.onclick = Yt);
+				r != null && (e.onclick = Jt);
 				break;
 			case "onScroll":
 				r != null && $("scroll", e);
@@ -6524,7 +6524,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 					e.removeAttribute("xlink:href");
 					break;
 				}
-				n = Jt("" + r), e.setAttributeNS("http://www.w3.org/1999/xlink", "xlink:href", n);
+				n = qt("" + r), e.setAttributeNS("http://www.w3.org/1999/xlink", "xlink:href", n);
 				break;
 			case "contentEditable":
 			case "spellCheck":
@@ -6576,47 +6576,47 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 				r == null || typeof r == "function" || typeof r == "symbol" || isNaN(r) ? e.removeAttribute(n) : e.setAttribute(n, r);
 				break;
 			case "popover":
-				$("beforetoggle", e), $("toggle", e), wt(e, "popover", r);
+				$("beforetoggle", e), $("toggle", e), Ct(e, "popover", r);
 				break;
 			case "xlinkActuate":
-				Et(e, "http://www.w3.org/1999/xlink", "xlink:actuate", r);
+				Tt(e, "http://www.w3.org/1999/xlink", "xlink:actuate", r);
 				break;
 			case "xlinkArcrole":
-				Et(e, "http://www.w3.org/1999/xlink", "xlink:arcrole", r);
+				Tt(e, "http://www.w3.org/1999/xlink", "xlink:arcrole", r);
 				break;
 			case "xlinkRole":
-				Et(e, "http://www.w3.org/1999/xlink", "xlink:role", r);
+				Tt(e, "http://www.w3.org/1999/xlink", "xlink:role", r);
 				break;
 			case "xlinkShow":
-				Et(e, "http://www.w3.org/1999/xlink", "xlink:show", r);
+				Tt(e, "http://www.w3.org/1999/xlink", "xlink:show", r);
 				break;
 			case "xlinkTitle":
-				Et(e, "http://www.w3.org/1999/xlink", "xlink:title", r);
+				Tt(e, "http://www.w3.org/1999/xlink", "xlink:title", r);
 				break;
 			case "xlinkType":
-				Et(e, "http://www.w3.org/1999/xlink", "xlink:type", r);
+				Tt(e, "http://www.w3.org/1999/xlink", "xlink:type", r);
 				break;
 			case "xmlBase":
-				Et(e, "http://www.w3.org/XML/1998/namespace", "xml:base", r);
+				Tt(e, "http://www.w3.org/XML/1998/namespace", "xml:base", r);
 				break;
 			case "xmlLang":
-				Et(e, "http://www.w3.org/XML/1998/namespace", "xml:lang", r);
+				Tt(e, "http://www.w3.org/XML/1998/namespace", "xml:lang", r);
 				break;
 			case "xmlSpace":
-				Et(e, "http://www.w3.org/XML/1998/namespace", "xml:space", r);
+				Tt(e, "http://www.w3.org/XML/1998/namespace", "xml:space", r);
 				break;
 			case "is":
-				wt(e, "is", r);
+				Ct(e, "is", r);
 				break;
 			case "innerText":
 			case "textContent": break;
-			default: (!(2 < n.length) || n[0] !== "o" && n[0] !== "O" || n[1] !== "n" && n[1] !== "N") && (n = Kt.get(n) || n, wt(e, n, r));
+			default: (!(2 < n.length) || n[0] !== "o" && n[0] !== "O" || n[1] !== "n" && n[1] !== "N") && (n = Gt.get(n) || n, Ct(e, n, r));
 		}
 	}
 	function Nd(e, t, n, r, a, o) {
 		switch (n) {
 			case "style":
-				Wt(e, r, o);
+				Ut(e, r, o);
 				break;
 			case "dangerouslySetInnerHTML":
 				if (r != null) {
@@ -6628,7 +6628,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 				}
 				break;
 			case "children":
-				typeof r == "string" ? Vt(e, r) : (typeof r == "number" || typeof r == "bigint") && Vt(e, "" + r);
+				typeof r == "string" ? Bt(e, r) : (typeof r == "number" || typeof r == "bigint") && Bt(e, "" + r);
 				break;
 			case "onScroll":
 				r != null && $("scroll", e);
@@ -6637,7 +6637,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 				r != null && $("scrollend", e);
 				break;
 			case "onClick":
-				r != null && (e.onclick = Yt);
+				r != null && (e.onclick = Jt);
 				break;
 			case "suppressContentEditableWarning":
 			case "suppressHydrationWarning":
@@ -6645,12 +6645,12 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 			case "ref": break;
 			case "innerText":
 			case "textContent": break;
-			default: if (!_t.hasOwnProperty(n)) a: {
+			default: if (!gt.hasOwnProperty(n)) a: {
 				if (n[0] === "o" && n[1] === "n" && (a = n.endsWith("Capture"), t = n.slice(2, a ? n.length - 7 : void 0), o = e[at] || null, o = o == null ? null : o[n], typeof o == "function" && e.removeEventListener(t, o, a), typeof r == "function")) {
 					typeof o != "function" && o !== null && (n in e ? e[n] = null : e.hasAttribute(n) && e.removeAttribute(n)), e.addEventListener(t, r, a);
 					break a;
 				}
-				n in e ? e[n] = r : !0 === r ? e.setAttribute(n, "") : wt(e, n, r);
+				n in e ? e[n] = r : !0 === r ? e.setAttribute(n, "") : Ct(e, n, r);
 			}
 		}
 	}
@@ -6714,7 +6714,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 						default: Md(e, t, r, d, n, null);
 					}
 				}
-				It(e, o, c, l, u, s, a, !1);
+				Ft(e, o, c, l, u, s, a, !1);
 				return;
 			case "select":
 				for (a in $("invalid", e), r = s = o = null, n) if (n.hasOwnProperty(a) && (c = n[a], c != null)) switch (a) {
@@ -6727,7 +6727,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 					case "multiple": r = c;
 					default: Md(e, t, a, c, n, null);
 				}
-				t = o, n = s, e.multiple = !!r, t == null ? n != null && Rt(e, !!r, n, !0) : Rt(e, !!r, t, !1);
+				t = o, n = s, e.multiple = !!r, t == null ? n != null && Lt(e, !!r, n, !0) : Lt(e, !!r, t, !1);
 				return;
 			case "textarea":
 				for (s in $("invalid", e), o = a = r = null, n) if (n.hasOwnProperty(s) && (c = n[s], c != null)) switch (s) {
@@ -6745,7 +6745,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 						break;
 					default: Md(e, t, s, c, n, null);
 				}
-				Bt(e, r, a, o);
+				zt(e, r, a, o);
 				return;
 			case "option":
 				for (l in n) if (n.hasOwnProperty(l) && (r = n[l], r != null)) switch (l) {
@@ -6792,7 +6792,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 					default: Md(e, t, u, r, n, null);
 				}
 				return;
-			default: if (Gt(t)) {
+			default: if (Wt(t)) {
 				for (d in n) n.hasOwnProperty(d) && (r = n[d], r !== void 0 && Nd(e, t, d, r, n, void 0));
 				return;
 			}
@@ -6848,7 +6848,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 						default: m !== f && Md(e, t, p, m, r, f);
 					}
 				}
-				Ft(e, s, c, l, u, d, o, a);
+				Pt(e, s, c, l, u, d, o, a);
 				return;
 			case "select":
 				for (o in m = s = c = p = null, n) if (l = n[o], n.hasOwnProperty(o) && l != null) switch (o) {
@@ -6866,7 +6866,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 					case "multiple": s = o;
 					default: o !== l && Md(e, t, a, o, r, l);
 				}
-				t = c, n = s, r = m, p == null ? !!r != !!n && (t == null ? Rt(e, !!n, n ? [] : "", !1) : Rt(e, !!n, t, !0)) : Rt(e, !!n, p, !1);
+				t = c, n = s, r = m, p == null ? !!r != !!n && (t == null ? Lt(e, !!n, n ? [] : "", !1) : Lt(e, !!n, t, !0)) : Lt(e, !!n, p, !1);
 				return;
 			case "textarea":
 				for (c in m = p = null, n) if (a = n[c], n.hasOwnProperty(c) && a != null && !r.hasOwnProperty(c)) switch (c) {
@@ -6887,7 +6887,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 						break;
 					default: a !== o && Md(e, t, s, a, r, o);
 				}
-				zt(e, p, m);
+				Rt(e, p, m);
 				return;
 			case "option":
 				for (var h in n) if (p = n[h], n.hasOwnProperty(h) && p != null && !r.hasOwnProperty(h)) switch (h) {
@@ -6927,7 +6927,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 					default: Md(e, t, u, p, r, m);
 				}
 				return;
-			default: if (Gt(t)) {
+			default: if (Wt(t)) {
 				for (var _ in n) p = n[_], n.hasOwnProperty(_) && p !== void 0 && !r.hasOwnProperty(_) && Nd(e, t, _, void 0, r, p);
 				for (d in r) p = r[d], m = n[d], !r.hasOwnProperty(d) || p === m || p === void 0 && m === void 0 || Nd(e, t, d, p, r, m);
 				return;
@@ -7196,12 +7196,12 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 	function xf(e, t, n) {
 		var r = bf;
 		if (r && typeof t == "string" && t) {
-			var i = Pt(t);
+			var i = Nt(t);
 			i = "link[rel=\"" + e + "\"][href=\"" + i + "\"]", typeof n == "string" && (i += "[crossorigin=\"" + n + "\"]"), hf.has(i) || (hf.add(i), e = {
 				rel: e,
 				crossOrigin: n,
 				href: t
-			}, r.querySelector(i) === null && (t = r.createElement("link"), Pd(t, "link", e), ht(t), r.head.appendChild(t)));
+			}, r.querySelector(i) === null && (t = r.createElement("link"), Pd(t, "link", e), U(t), r.head.appendChild(t)));
 		}
 	}
 	function Sf(e) {
@@ -7214,8 +7214,8 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 		_f.L(e, t, n);
 		var r = bf;
 		if (r && e && t) {
-			var i = "link[rel=\"preload\"][as=\"" + Pt(t) + "\"]";
-			t === "image" && n && n.imageSrcSet ? (i += "[imagesrcset=\"" + Pt(n.imageSrcSet) + "\"]", typeof n.imageSizes == "string" && (i += "[imagesizes=\"" + Pt(n.imageSizes) + "\"]")) : i += "[href=\"" + Pt(e) + "\"]";
+			var i = "link[rel=\"preload\"][as=\"" + Nt(t) + "\"]";
+			t === "image" && n && n.imageSrcSet ? (i += "[imagesrcset=\"" + Nt(n.imageSrcSet) + "\"]", typeof n.imageSizes == "string" && (i += "[imagesizes=\"" + Nt(n.imageSizes) + "\"]")) : i += "[href=\"" + Nt(e) + "\"]";
 			var a = i;
 			switch (t) {
 				case "style":
@@ -7227,14 +7227,14 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 				rel: "preload",
 				href: t === "image" && n && n.imageSrcSet ? void 0 : e,
 				as: t
-			}, n), mf.set(a, e), r.querySelector(i) !== null || t === "style" && r.querySelector(jf(a)) || t === "script" && r.querySelector(Ff(a)) || (t = r.createElement("link"), Pd(t, "link", e), ht(t), r.head.appendChild(t)));
+			}, n), mf.set(a, e), r.querySelector(i) !== null || t === "style" && r.querySelector(jf(a)) || t === "script" && r.querySelector(Ff(a)) || (t = r.createElement("link"), Pd(t, "link", e), U(t), r.head.appendChild(t)));
 		}
 	}
 	function Tf(e, t) {
 		_f.m(e, t);
 		var n = bf;
 		if (n && e) {
-			var r = t && typeof t.as == "string" ? t.as : "script", i = "link[rel=\"modulepreload\"][as=\"" + Pt(r) + "\"][href=\"" + Pt(e) + "\"]", a = i;
+			var r = t && typeof t.as == "string" ? t.as : "script", i = "link[rel=\"modulepreload\"][as=\"" + Nt(r) + "\"][href=\"" + Nt(e) + "\"]", a = i;
 			switch (r) {
 				case "audioworklet":
 				case "paintworklet":
@@ -7255,7 +7255,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 					case "worker":
 					case "script": if (n.querySelector(Ff(a))) return;
 				}
-				r = n.createElement("link"), Pd(r, "link", e), ht(r), n.head.appendChild(r);
+				r = n.createElement("link"), Pd(r, "link", e), U(r), n.head.appendChild(r);
 			}
 		}
 	}
@@ -7279,7 +7279,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 						"data-precedence": t
 					}, n), (n = mf.get(a)) && Rf(e, n);
 					var c = o = r.createElement("link");
-					ht(c), Pd(c, "link", e), c._p = new Promise(function(e, t) {
+					U(c), Pd(c, "link", e), c._p = new Promise(function(e, t) {
 						c.onload = e, c.onerror = t;
 					}), c.addEventListener("load", function() {
 						s.loading |= 1;
@@ -7304,7 +7304,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 			a || (a = n.querySelector(Ff(i)), a || (e = h({
 				src: e,
 				async: !0
-			}, t), (t = mf.get(i)) && zf(e, t), a = n.createElement("script"), ht(a), Pd(a, "link", e), n.head.appendChild(a)), a = {
+			}, t), (t = mf.get(i)) && zf(e, t), a = n.createElement("script"), U(a), Pd(a, "link", e), n.head.appendChild(a)), a = {
 				type: "script",
 				instance: a,
 				count: 1,
@@ -7321,7 +7321,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 				src: e,
 				async: !0,
 				type: "module"
-			}, t), (t = mf.get(i)) && zf(e, t), a = n.createElement("script"), ht(a), Pd(a, "link", e), n.head.appendChild(a)), a = {
+			}, t), (t = mf.get(i)) && zf(e, t), a = n.createElement("script"), U(a), Pd(a, "link", e), n.head.appendChild(a)), a = {
 				type: "script",
 				instance: a,
 				count: 1,
@@ -7387,7 +7387,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 		}
 	}
 	function Af(e) {
-		return "href=\"" + Pt(e) + "\"";
+		return "href=\"" + Nt(e) + "\"";
 	}
 	function jf(e) {
 		return "link[rel=\"stylesheet\"][" + e + "]";
@@ -7403,10 +7403,10 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 			return r.loading |= 1;
 		}), t.addEventListener("error", function() {
 			return r.loading |= 2;
-		}), Pd(t, "link", n), ht(t), e.head.appendChild(t));
+		}), Pd(t, "link", n), U(t), e.head.appendChild(t));
 	}
 	function Pf(e) {
-		return "[src=\"" + Pt(e) + "\"]";
+		return "[src=\"" + Nt(e) + "\"]";
 	}
 	function Ff(e) {
 		return "script[async]" + e;
@@ -7414,25 +7414,25 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 	function If(e, t, n) {
 		if (t.count++, t.instance === null) switch (t.type) {
 			case "style":
-				var r = e.querySelector("style[data-href~=\"" + Pt(n.href) + "\"]");
-				if (r) return t.instance = r, ht(r), r;
+				var r = e.querySelector("style[data-href~=\"" + Nt(n.href) + "\"]");
+				if (r) return t.instance = r, U(r), r;
 				var a = h({}, n, {
 					"data-href": n.href,
 					"data-precedence": n.precedence,
 					href: null,
 					precedence: null
 				});
-				return r = (e.ownerDocument || e).createElement("style"), ht(r), Pd(r, "style", a), Lf(r, n.precedence, e), t.instance = r;
+				return r = (e.ownerDocument || e).createElement("style"), U(r), Pd(r, "style", a), Lf(r, n.precedence, e), t.instance = r;
 			case "stylesheet":
 				a = Af(n.href);
 				var o = e.querySelector(jf(a));
-				if (o) return t.state.loading |= 4, t.instance = o, ht(o), o;
-				r = Mf(n), (a = mf.get(a)) && Rf(r, a), o = (e.ownerDocument || e).createElement("link"), ht(o);
+				if (o) return t.state.loading |= 4, t.instance = o, U(o), o;
+				r = Mf(n), (a = mf.get(a)) && Rf(r, a), o = (e.ownerDocument || e).createElement("link"), U(o);
 				var s = o;
 				return s._p = new Promise(function(e, t) {
 					s.onload = e, s.onerror = t;
 				}), Pd(o, "link", r), t.state.loading |= 4, Lf(o, n.precedence, e), t.instance = o;
-			case "script": return o = Pf(n.src), (a = e.querySelector(Ff(o))) ? (t.instance = a, ht(a), a) : (r = n, (a = mf.get(o)) && (r = h({}, n), zf(r, a)), e = e.ownerDocument || e, a = e.createElement("script"), ht(a), Pd(a, "link", r), e.head.appendChild(a), t.instance = a);
+			case "script": return o = Pf(n.src), (a = e.querySelector(Ff(o))) ? (t.instance = a, U(a), a) : (r = n, (a = mf.get(o)) && (r = h({}, n), zf(r, a)), e = e.ownerDocument || e, a = e.createElement("script"), U(a), Pd(a, "link", r), e.head.appendChild(a), t.instance = a);
 			case "void": return null;
 			default: throw Error(i(443, t.type));
 		}
@@ -7462,7 +7462,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 		if (r.has(e)) return r;
 		for (r.set(e, null), n = n.getElementsByTagName(e), i = 0; i < n.length; i++) {
 			var a = n[i];
-			if (!(a[dt] || a[it] || e === "link" && a.getAttribute("rel") === "stylesheet") && a.namespaceURI !== "http://www.w3.org/2000/svg") {
+			if (!(a[dt] || a[B] || e === "link" && a.getAttribute("rel") === "stylesheet") && a.namespaceURI !== "http://www.w3.org/2000/svg") {
 				var o = a.getAttribute(t) || "";
 				o = e + o;
 				var s = r.get(o);
@@ -7500,10 +7500,10 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 			if (n.instance === null) {
 				var i = Af(r.href), a = t.querySelector(jf(i));
 				if (a) {
-					t = a._p, typeof t == "object" && t && typeof t.then == "function" && (e.count++, e = Jf.bind(e), t.then(e, e)), n.state.loading |= 4, n.instance = a, ht(a);
+					t = a._p, typeof t == "object" && t && typeof t.then == "function" && (e.count++, e = Jf.bind(e), t.then(e, e)), n.state.loading |= 4, n.instance = a, U(a);
 					return;
 				}
-				a = t.ownerDocument || t, r = Mf(r), (i = mf.get(i)) && Rf(r, i), a = a.createElement("link"), ht(a);
+				a = t.ownerDocument || t, r = Mf(r), (i = mf.get(i)) && Rf(r, i), a = a.createElement("link"), U(a);
 				var o = a;
 				o._p = new Promise(function(e, t) {
 					o.onload = e, o.onerror = t;
@@ -7662,7 +7662,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 		}
 	}
 	function dp(e) {
-		return e = Zt(e), pp(e);
+		return e = Xt(e), pp(e);
 	}
 	var fp = null;
 	function pp(e) {
@@ -7820,14 +7820,14 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 			if (n !== null) {
 				if (t = n.tag, t === 13) {
 					if (t = s(n), t !== null) {
-						e.blockedOn = t, B(e.priority, function() {
+						e.blockedOn = t, rt(e.priority, function() {
 							op(n);
 						});
 						return;
 					}
 				} else if (t === 31) {
 					if (t = c(n), t !== null) {
-						e.blockedOn = t, B(e.priority, function() {
+						e.blockedOn = t, rt(e.priority, function() {
 							op(n);
 						});
 						return;
@@ -7847,7 +7847,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 			if (n === null) {
 				n = e.nativeEvent;
 				var r = new n.constructor(n.type, n);
-				Xt = r, n.target.dispatchEvent(r), Xt = null;
+				Yt = r, n.target.dispatchEvent(r), Yt = null;
 			} else return t = mt(n), t !== null && ap(t), e.blockedOn = n, !1;
 			t.shift();
 		}
@@ -9633,6 +9633,20 @@ function Le(e) {
 		if (n !== "month") throw Error("月度项目实付快照仅用于月度复盘。");
 		f.monthlyProjectPaid = o(t.monthlyProjectPaid, "月度项目实付");
 	}
+	if (t.monthlyModules !== void 0) {
+		if (n !== "month") throw Error("月度模块快照仅用于月度复盘。");
+		f.monthlyModules = Re(t.monthlyModules, r, i);
+	}
+	if (t.monthlyModuleBaseline !== void 0) {
+		if (n !== "month" || a !== 10) throw Error("月度模块对比基准仅用于10号账期月报。");
+		let e = z(t.monthlyModuleBaseline), i = ke(new Date(Ae(r).getTime() - Ce)), o = Pe("month", i, 10);
+		if (e.start !== o.start || e.end !== i) throw Error("月度模块基准须为紧邻的上一账期。");
+		f.monthlyModuleBaseline = {
+			start: o.start,
+			end: i,
+			modules: Re(e.modules, o.start, i)
+		};
+	}
 	if (t.investments !== void 0) {
 		let e = z(t.investments), n = /* @__PURE__ */ new Set();
 		if (!Array.isArray(e.holdings)) throw Error("投资明细须为列表");
@@ -9710,15 +9724,94 @@ function Le(e) {
 	}
 	return f;
 }
-function Re(e, t) {
+function Re(e, t, n) {
+	let r = z(e), i = {};
+	if (!e || typeof e != "object" || Array.isArray(e) || Object.keys(r).some((e) => ![
+		"accounts",
+		"investments",
+		"projects",
+		"bills"
+	].includes(e))) throw Error("月度模块快照格式无效。");
+	for (let e of Object.keys(r)) {
+		let a = z(r[e]);
+		Ae(a.asOf);
+		let o = a.asOf, s = a.savedAt;
+		if (o < t || o > n || typeof s != "string" || !Number.isFinite(Date.parse(s))) throw Error("月度模块快照日期不属于该账期。");
+		let c = {
+			asOf: o,
+			savedAt: s,
+			note: typeof a.note == "string" ? a.note : ""
+		}, l = {
+			...Fe("week", o),
+			income: 0,
+			amounts: Object.fromEntries(I.map((e) => [e.id, 0])),
+			balances: {
+				cash: 0,
+				investments: 0,
+				otherAssets: 0,
+				debt: 0
+			}
+		};
+		if (e === "accounts") {
+			if (!Array.isArray(a.data)) throw Error("账户快照须为列表");
+			let e = L(a.data.map(z).filter((e) => e.included === !0).map((e) => Number(e.balance))), t = Le({
+				...l,
+				accounts: a.data,
+				balances: {
+					...l.balances,
+					cash: e
+				}
+			});
+			i.accounts = {
+				...c,
+				data: t.accounts
+			};
+		} else if (e === "investments") {
+			let e = z(a.data);
+			if (!Array.isArray(e.holdings)) throw Error("投资明细须为列表");
+			let t = L(e.holdings.map(z).map((t) => Number(t.value) * Number(t.currency === "USD" ? e.fxUsd : t.currency === "HKD" ? e.fxHkd : 1))), n = Le({
+				...l,
+				investments: e,
+				balances: {
+					...l.balances,
+					investments: t
+				}
+			});
+			i.investments = {
+				...c,
+				data: n.investments
+			};
+		} else {
+			let t = Ie({
+				...be({
+					projects: [],
+					bills: [],
+					assets: [],
+					debts: [],
+					holdings: 0
+				}),
+				[e]: a.data
+			});
+			e === "projects" ? i.projects = {
+				...c,
+				data: t.projects
+			} : i.bills = {
+				...c,
+				data: t.bills
+			};
+		}
+	}
+	return i;
+}
+function ze(e, t) {
 	return [...e.filter((e) => e.id !== t.id), t].sort((e, t) => t.end.localeCompare(e.end) || e.id.localeCompare(t.id));
 }
-function ze(e) {
+function Be(e) {
 	let t = z(e), n = Array.isArray(e) ? e : Array.isArray(t.records) ? t.records : t.type ? [t] : null;
 	if (!n) throw Error("请选择周期复盘 JSON 文件");
-	return n.reduce((e, t) => Re(e, Le(t)), []);
+	return n.reduce((e, t) => ze(e, Le(t)), []);
 }
-function Be(e, t) {
+function Ve(e, t) {
 	let n = L(I.filter((e) => e.flow === "expense").map((t) => e.amounts[t.id])), r = e.type === "week" ? C(t ?? e.focus?.projects ?? [], e.start, e.end).total : e.monthlyProjectPaid ?? 0, i = L([n, r]), a = L([
 		e.balances.cash,
 		e.balances.investments,
@@ -9735,10 +9828,10 @@ function Be(e, t) {
 		days: (Ae(e.end).getTime() - Ae(e.start).getTime()) / Ce + 1
 	};
 }
-function Ve(e) {
+function He(e) {
 	return e.filter((e) => e.type === "week").sort((e, t) => t.end.localeCompare(e.end) || t.savedAt.localeCompare(e.savedAt))[0];
 }
-function He(e = []) {
+function Ue(e = []) {
 	let t = e.filter((e) => {
 		if (e.included === !1 || e.includedInPersonal === !1 || e.liquid === !1) return !1;
 		let t = `${e.name} ${e.purpose}`;
@@ -9749,24 +9842,24 @@ function He(e = []) {
 		total: t.length ? L(t.map((e) => e.balance)) : null
 	};
 }
-function Ue(e, t) {
-	let n = He(e), r = He(t), i = n.total !== null && r.total !== null && n.rows.length === r.rows.length && n.rows.every((e) => r.rows.some((t) => t.id === e.id));
+function We(e, t) {
+	let n = Ue(e), r = Ue(t), i = n.total !== null && r.total !== null && n.rows.length === r.rows.length && n.rows.every((e) => r.rows.some((t) => t.id === e.id));
 	return {
 		...n,
 		delta: i ? L([n.total, -r.total]) : null
 	};
 }
-function We(e) {
+function Ge(e) {
 	return (e.ledger ?? e.incomeLedger)?.filter((e) => e.flow === "income");
 }
-function Ge(e, t) {
+function Ke(e, t) {
 	let n = /* @__PURE__ */ new Map();
 	for (let t of e.filter((e) => e.type === "week")) {
 		let e = n.get(t.start);
 		(!e || t.savedAt > e.savedAt || t.savedAt === e.savedAt && t.end > e.end) && n.set(t.start, t);
 	}
 	let r = [...n.values()].sort((e, t) => e.start.localeCompare(t.start)), i = r.map((e, n) => {
-		let i = Be(e, t), a = r[n - 1], o = a ? Be(a, t) : void 0, s = a && Me(e.start, a.start) === 7, c = s && o?.days === i.days;
+		let i = Ve(e, t), a = r[n - 1], o = a ? Ve(a, t) : void 0, s = a && Me(e.start, a.start) === 7, c = s && o?.days === i.days;
 		return {
 			record: e,
 			...i,
@@ -9787,7 +9880,7 @@ function Ge(e, t) {
 		let t = e.start > o.start ? e.start : o.start, n = e.end < o.end ? e.end : o.end;
 		if (e.start >= o.start && e.end <= o.end) s = L([s, e.income]), c += Me(n, t) + 1;
 		else {
-			let r = We(e);
+			let r = Ge(e);
 			r ? (s = L([s, ...r.filter((e) => e.date >= t && e.date <= n).map((e) => e.amount)]), c += Me(n, t) + 1) : l = !0;
 		}
 	}
@@ -9802,7 +9895,7 @@ function Ge(e, t) {
 		}
 	};
 }
-function Ke(e, t, n, r = []) {
+function qe(e, t, n, r = []) {
 	Ae(t), Ae(n);
 	let i = [];
 	for (let a = t; a <= n;) {
@@ -9825,7 +9918,7 @@ function Ke(e, t, n, r = []) {
 	}
 	return i;
 }
-function qe(e, t, n) {
+function Je(e, t, n) {
 	let r = (e) => typeof e == "number" ? R(e) : String(e || "未填写");
 	return [...e.flatMap((e) => {
 		let i = t.find((t) => t.id === e.id);
@@ -9834,22 +9927,22 @@ function qe(e, t, n) {
 		return e.name !== i.name && a.unshift(`名称 ${i.name} → ${e.name}`), a.length ? [`${e.name}：${a.join("，")}`] : [];
 	}), ...t.filter((t) => !e.some((e) => e.id === t.id)).map((e) => `${e.name}：已移出本期清单，处理状态待确认`)];
 }
-function Je(e, t, n) {
-	let r = Be(e, n), i = t ? Be(t, n) : null, a = e.focus, o = t?.focus, s = (e, t) => t === void 0 ? "无上期基准" : `较上期 ${Oe(L([e, -t]))}`, c = (t) => t ? (Ae(t).getTime() - Ae(e.end).getTime()) / Ce : null, l = (e) => L(e.map((e) => e.actualDate ? 0 : Math.max(0, L([e.target, -e.current])))), u = {
-		projects: a?.checks.projects && o?.checks.projects ? qe(a.projects, o.projects, [
+function Ye(e, t, n) {
+	let r = Ve(e, n), i = t ? Ve(t, n) : null, a = e.focus, o = t?.focus, s = (e, t) => t === void 0 ? "无上期基准" : `较上期 ${Oe(L([e, -t]))}`, c = (t) => t ? (Ae(t).getTime() - Ae(e.end).getTime()) / Ce : null, l = (e) => L(e.map((e) => e.actualDate ? 0 : Math.max(0, L([e.target, -e.current])))), u = {
+		projects: a?.checks.projects && o?.checks.projects ? Je(a.projects, o.projects, [
 			["target", "目标"],
 			["current", "实际"],
 			["dueDate", "预算日期"],
 			["actualDate", "实际日期"]
 		]) : [],
-		bills: a?.checks.bills && o?.checks.bills ? qe(a.bills, o.bills, [
+		bills: a?.checks.bills && o?.checks.bills ? Je(a.bills, o.bills, [
 			["amount", "登记金额"],
 			["date", "提醒日期"],
 			["kind", "类型"]
 		]) : [],
 		balance: a?.checks.balance && o?.checks.balance ? [
-			...qe(a.assets, o.assets, [["amount", "补录资产"]]),
-			...qe(a.debts, o.debts, [["amount", "负债余额"]]),
+			...Je(a.assets, o.assets, [["amount", "补录资产"]]),
+			...Je(a.debts, o.debts, [["amount", "负债余额"]]),
 			...a.holdings === o.holdings ? [] : [`持仓参考市值：${s(a.holdings, o.holdings)}（不直接视为投资收益）`]
 		] : []
 	}, d = (a?.projects ?? []).filter((e) => !e.actualDate && e.target > e.current && c(e.dueDate) !== null && c(e.dueDate) >= 0 && c(e.dueDate) <= 30).sort((e, t) => e.dueDate.localeCompare(t.dueDate)), f = (a?.projects ?? []).filter((e) => !e.actualDate && c(e.dueDate) !== null && c(e.dueDate) < 0), p = (a?.bills ?? []).filter((e) => !_e(e, e.date)), m = p.filter((e) => c(e.date) !== null && c(e.date) >= 0 && c(e.date) <= 7).sort((e, t) => e.date.localeCompare(t.date)), h = p.filter((e) => c(e.date) !== null && c(e.date) < 0), g = (e) => a ? a.checks[e] ? o?.checks[e] ? u[e].length ? `${u[e].length} 项变化` : "登记未变" : "首次基准" : "待核对" : "未提供", _ = (e) => a ? a.checks[e] ? o?.checks[e] ? "" : "暂无已核对的上期明细，仅建立本期基准。" : "带入的登记数据尚未核对，不能据此确认本期变化。" : "本期没有这项快照，不按 0 或没有变化处理。", v = I.filter((e) => e.flow === "expense").map((n) => ({
@@ -9862,7 +9955,7 @@ function Je(e, t, n) {
 			state: i ? i.days === r.days ? "本期对比" : `本期 ${r.days} 天 / 上期 ${i.days} 天` : "首次基准",
 			summary: `收入 ${R(r.income)}（${s(r.income, i?.income)}）；消费 ${R(r.spending)}（${s(r.spending, i?.spending)}）；结余 ${R(r.surplus)}。`,
 			details: b([
-				...(We(e) ?? []).map((e) => `${e.date} ${e.categoryId === "salary" ? "工资到账" : "其他收入"} ${R(e.amount)}${e.note ? `：${e.note}` : ""}`),
+				...(Ge(e) ?? []).map((e) => `${e.date} ${e.categoryId === "salary" ? "工资到账" : "其他收入"} ${R(e.amount)}${e.note ? `：${e.note}` : ""}`),
 				...v.slice(0, 2).map((e) => `${e.name} ${Oe(e.delta)}`),
 				i && i.days !== r.days ? `本期 ${r.days} 天 / 上期 ${i.days} 天；日均消费 ${R(r.spending / r.days)} / ${R(i.spending / i.days)}，总额不直接代表消费强度。` : ""
 			])
@@ -9914,8 +10007,8 @@ function Je(e, t, n) {
 		actions: S
 	};
 }
-function Ye(e, t, n) {
-	let r = t.filter((t) => t.type === e.type && (e.type !== "month" || (t.monthStartDay ?? 1) === (e.monthStartDay ?? 1)) && t.end < e.start).sort((e, t) => t.end.localeCompare(e.end))[0], i = Be(e, n), a = r ? Be(r, n) : null, o = I.map((t) => ({
+function Xe(e, t, n) {
+	let r = t.filter((t) => t.type === e.type && (e.type !== "month" || (t.monthStartDay ?? 1) === (e.monthStartDay ?? 1)) && t.end < e.start).sort((e, t) => t.end.localeCompare(e.end))[0], i = Ve(e, n), a = r ? Ve(r, n) : null, o = I.map((t) => ({
 		...t,
 		amount: e.amounts[t.id],
 		previous: r?.amounts[t.id] ?? null,
@@ -9925,7 +10018,7 @@ function Ye(e, t, n) {
 	e.ledger && u.push("收支来自保存时核对的日期明细快照，不含未标日期的月度余额；后续账本修改不自动改写本报告。");
 	let d = De(e, r);
 	e.accounts && u.push("账户余额按复盘时的快照比较；余额变化本身不等于消费，具体原因以本期变动说明和账单为准。账户计入范围变化须另行核对。"), u.push("预算中的应急&学习金合并展示；复盘仍区分应急净转入与学习实际消费，学习用途据备注判断。"), r ? (s || u.push("与上期之间有未覆盖日期；余额差值不等于本期变化，暂不做收支对账。"), i.days !== a.days && u.push(`本期${i.days}天，上期${a.days}天；比较总额时同时看日均支出。`)) : u.push("本期是首次基准，暂无上期变化；不会把缺失的上期当成 0。"), e.type === "month" && u.push(e.monthStartDay === 10 ? "月度账期为每月10日至下月9日；与自然月报告分别比较，10号只归新账期。" : "本报告沿用自然月口径，不与10号账期混合比较。"), e.end !== Pe(e.type, e.end, e.monthStartDay).limit && u.push("本周期尚未结束，报告是截至所选日期的阶段数据。");
-	let f = Je(e, r, n);
+	let f = Ye(e, r, n);
 	e.focus && u.push("关键事项为保存时的登记快照，不与账户或净资产重复相加；项目预留及提醒金额不记为本期消费。未核对的快照不作为已确认变化。");
 	let p = [];
 	i.surplus < 0 && p.push(`本期收支缺口${R(-i.surplus)}，结合发薪日与集中付款核对周转资金。`), l !== null && Math.abs(l) >= .01 && p.push(`净资产与收支之间有${Oe(l)}待解释变化，核对投资涨跌、汇率、账户遗漏及口径，不能直接当作投资收益。`), p.push(...f.actions);
@@ -9951,8 +10044,8 @@ function Ye(e, t, n) {
 		actions: p.slice(0, 3)
 	};
 }
-function Xe(e, t, n) {
-	let r = Ye(e, t, n), { previous: i, prior: a, totals: o, rows: s } = r, c = (e) => e.replace(/\|/g, "／").replace(/[\r\n]+/g, " ");
+function Ze(e, t, n) {
+	let r = Xe(e, t, n), { previous: i, prior: a, totals: o, rows: s } = r, c = (e) => e.replace(/\|/g, "／").replace(/[\r\n]+/g, " ");
 	return [
 		`# ${de[e.type]} · ${e.start} 至 ${e.end}`,
 		i ? `对比：${i.start} 至 ${i.end}` : "本期建立首次基准。",
@@ -10034,7 +10127,7 @@ function Xe(e, t, n) {
 		""
 	].join("\n");
 }
-function Ze(e, t, n, r = 1) {
+function Qe(e, t, n, r = 1) {
 	let { start: i } = Pe(t, n, r);
 	for (let a of t === "quarter" ? ["month", "week"] : ["week"]) {
 		let o = e.filter((e) => e.type === a && (a !== "month" || (e.monthStartDay ?? 1) === 1) && e.start >= i && e.end <= n).sort((e, t) => e.start.localeCompare(t.start)), s = i, c = o.length > 0;
@@ -10050,7 +10143,7 @@ function Ze(e, t, n, r = 1) {
 			investments: o[o.length - 1].investments,
 			goals: o[o.length - 1].goals,
 			...o.every((e) => e.ledger) ? { ledger: o.flatMap((e) => e.ledger) } : {},
-			...!o.every((e) => e.ledger) && o.every((e) => We(e)) ? { incomeLedger: o.flatMap((e) => We(e)) } : {},
+			...!o.every((e) => e.ledger) && o.every((e) => Ge(e)) ? { incomeLedger: o.flatMap((e) => Ge(e)) } : {},
 			summary: `由 ${o.length} 条无重叠、连续覆盖的${a === "week" ? "周" : "月"}记录汇总；期末余额及账户快照取最后一期，不累加。`
 		});
 	}
@@ -10058,7 +10151,7 @@ function Ze(e, t, n, r = 1) {
 }
 //#endregion
 //#region app/finance-review-focus.tsx
-function Qe({ focus: e, asOf: t, live: n, onChange: r, onRefresh: i, onRefreshProjects: a, onRefreshBills: o, onRefreshBalance: s, onOpen: c, onUseBalances: l, saveAction: u }) {
+function $e({ focus: e, asOf: t, live: n, onChange: r, onRefresh: i, onRefreshProjects: a, onRefreshBills: o, onRefreshBalance: s, onOpen: c, onUseBalances: l, saveAction: u }) {
 	let d = (e) => e.reduce((e, t) => e + Math.round(t.amount * 100), 0) / 100, f = e ? {
 		projects: `${e.projects.length} 项 · 缺口 ${R(e.projects.reduce((e, t) => e + (t.actualDate ? 0 : Math.max(0, Math.round((t.target - t.current) * 100))), 0) / 100)}`,
 		bills: `${t.slice(0, 7)} · 已缴 ${e.bills.filter((e) => _e(e, t)).length} 项 · 未标记缴费 ${e.bills.filter((e) => !_e(e, t)).length} 项`,
@@ -10276,7 +10369,7 @@ function Qe({ focus: e, asOf: t, live: n, onChange: r, onRefresh: i, onRefreshPr
 }
 //#endregion
 //#region app/review-investments.tsx
-function $e({ value: e, onChange: t, confirmed: n, onConfirm: r, onOpen: i, saveAction: a }) {
+function et({ value: e, onChange: t, confirmed: n, onConfirm: r, onOpen: i, saveAction: a }) {
 	let o = (e) => e.trim() === "" ? NaN : Number(e);
 	return /* @__PURE__ */ (0, b.jsxs)("section", {
 		className: "review-accounts",
@@ -10373,7 +10466,7 @@ function $e({ value: e, onChange: t, confirmed: n, onConfirm: r, onOpen: i, save
 		] }) : /* @__PURE__ */ (0, b.jsx)("p", { children: "旧报告未保存投资明细，需重新带入当前模块后核对。" })]
 	});
 }
-function et({ current: e, previous: t }) {
+function tt({ current: e, previous: t }) {
 	let n = he(e, t);
 	return n.length ? /* @__PURE__ */ (0, b.jsxs)("details", {
 		className: "review-method",
@@ -10408,7 +10501,7 @@ function et({ current: e, previous: t }) {
 }
 //#endregion
 //#region app/use-finance-today.ts
-function tt() {
+function nt() {
 	let [e, t] = (0, _.useState)(() => je());
 	return (0, _.useEffect)(() => {
 		let e = () => t(je()), n = window.setInterval(e, 6e4);
@@ -10419,7 +10512,7 @@ function tt() {
 }
 //#endregion
 //#region app/dated-ledger-model.ts
-var nt = [
+var rt = [
 	"rent",
 	"parents",
 	"learning",
@@ -10427,8 +10520,8 @@ var nt = [
 	"partner",
 	"small",
 	"daily"
-], B = (e) => Math.round(e * 100), rt = (e) => e.reduce((e, t) => e + B(t), 0) / 100;
-function it(e) {
+], it = (e) => Math.round(e * 100), B = (e) => e.reduce((e, t) => e + it(t), 0) / 100;
+function at(e) {
 	if (e === void 0) return [];
 	if (!Array.isArray(e)) throw Error("日期收支明细须为列表");
 	let t = /* @__PURE__ */ new Set();
@@ -10438,28 +10531,28 @@ function it(e) {
 		if (t.add(n.id), typeof n.date != "string" || !/^\d{4}-\d{2}-\d{2}$/.test(n.date) || !Number.isFinite(Date.parse(`${n.date}T00:00:00Z`)) || (/* @__PURE__ */ new Date(`${n.date}T00:00:00Z`)).toISOString().slice(0, 10) !== n.date) throw Error("请填写有效的收支日期");
 		if (!["income", "expense"].includes(String(n.flow)) || typeof n.categoryId != "string" || !n.categoryId) throw Error("收支类型或分类缺失");
 		if (n.flow === "income" && !["salary", "otherIncome"].includes(n.categoryId)) throw Error("收入仅记录工资或其他实际到账，不含股票浮盈");
-		if (typeof n.amount != "number" || !Number.isFinite(n.amount) || Math.abs(n.amount) > 0xe8d4a51000 || B(n.amount) === 0) throw Error("金额须为有效非零数，退款填负数");
+		if (typeof n.amount != "number" || !Number.isFinite(n.amount) || Math.abs(n.amount) > 0xe8d4a51000 || it(n.amount) === 0) throw Error("金额须为有效非零数，退款填负数");
 		return {
 			id: n.id,
 			date: n.date,
 			flow: n.flow,
 			categoryId: n.categoryId,
-			amount: B(n.amount) / 100,
+			amount: it(n.amount) / 100,
 			note: typeof n.note == "string" ? n.note : ""
 		};
 	});
 }
-function at(e, t, n) {
+function ot(e, t, n) {
 	if (t === "income") return n === "salary" ? e.salary : e.otherIncome;
 	let r = e.budgets.find((e) => e.id === n);
 	if (!r) throw Error("支出分类已不存在，请重新选择");
 	return r.actual;
 }
-function ot(e, t, n, r) {
-	return rt([at(e, n, r), ...t.filter((t) => t.date.startsWith(e.id + "-") && t.flow === n && t.categoryId === r).map((e) => -e.amount)]);
+function st(e, t, n, r) {
+	return B([ot(e, n, r), ...t.filter((t) => t.date.startsWith(e.id + "-") && t.flow === n && t.categoryId === r).map((e) => -e.amount)]);
 }
-function st(e, t, n, r, i = "new", a) {
-	let o = n ? it([n])[0] : null, s = r ? t.find((e) => e.id === r) : void 0;
+function ct(e, t, n, r, i = "new", a) {
+	let o = n ? at([n])[0] : null, s = r ? t.find((e) => e.id === r) : void 0;
 	if (r && !s) throw Error("原明细已不存在，请刷新后重试");
 	if (o && t.some((e) => e.id === o.id && e.id !== r)) throw Error("收支编号已存在");
 	if (!o && !s) throw Error("请选择收支明细");
@@ -10467,11 +10560,11 @@ function st(e, t, n, r, i = "new", a) {
 		if (!t) continue;
 		let n = e.find((e) => e.id === t.date.slice(0, 7));
 		if (!n) throw Error("请先添加该日期所属的月份");
-		at(n, t.flow, t.categoryId);
+		ot(n, t.flow, t.categoryId);
 	}
 	if (o && !s && i === "allocate") {
-		let n = ot(e.find((e) => e.id === o.date.slice(0, 7)), t, o.flow, o.categoryId);
-		if (Math.sign(n) !== Math.sign(o.amount) || Math.abs(B(o.amount)) > Math.abs(B(n))) throw Error("补录金额超出该分类未标日期金额；新发生的收支请选择新增实际");
+		let n = st(e.find((e) => e.id === o.date.slice(0, 7)), t, o.flow, o.categoryId);
+		if (Math.sign(n) !== Math.sign(o.amount) || Math.abs(it(o.amount)) > Math.abs(it(n))) throw Error("补录金额超出该分类未标日期金额；新发生的收支请选择新增实际");
 	}
 	let c = [...s ? [{
 		...s,
@@ -10482,11 +10575,11 @@ function st(e, t, n, r, i = "new", a) {
 			let t = c.filter((t) => t.date.slice(0, 7) === e.id);
 			return {
 				...e,
-				salary: rt([e.salary, ...t.filter((e) => e.flow === "income" && e.categoryId === "salary").map((e) => e.amount)]),
-				otherIncome: rt([e.otherIncome, ...t.filter((e) => e.flow === "income" && e.categoryId === "otherIncome").map((e) => e.amount)]),
+				salary: B([e.salary, ...t.filter((e) => e.flow === "income" && e.categoryId === "salary").map((e) => e.amount)]),
+				otherIncome: B([e.otherIncome, ...t.filter((e) => e.flow === "income" && e.categoryId === "otherIncome").map((e) => e.amount)]),
 				budgets: e.budgets.map((n) => ({
 					...n,
-					actual: rt([n.actual, ...t.filter((e) => e.flow === "expense" && e.categoryId === n.id).map((e) => e.amount)]),
+					actual: B([n.actual, ...t.filter((e) => e.flow === "expense" && e.categoryId === n.id).map((e) => e.amount)]),
 					...o?.flow === "expense" && o.date.slice(0, 7) === e.id && o.categoryId === n.id && a ? { group: a } : {}
 				}))
 			};
@@ -10494,20 +10587,20 @@ function st(e, t, n, r, i = "new", a) {
 		entries: [...t.filter((e) => e.id !== r), ...o ? [o] : []].sort((e, t) => e.date.localeCompare(t.date) || e.id.localeCompare(t.id))
 	};
 }
-function ct(e, t, n) {
+function lt(e, t, n) {
 	let r = new Set(n.filter((e) => e.flow === "income" && e.categoryId === "salary").map((e) => e.date.slice(0, 7)));
 	return e.map((e) => r.has(e.id) ? {
 		...e,
 		salary: t.find((t) => t.id === e.id)?.salary ?? e.salary
 	} : e);
 }
-function lt(e, t, n, r) {
+function ut(e, t, n, r) {
 	let i = t.filter((e) => e.date >= n && e.date <= r).map((t) => {
 		let n = e.find((e) => e.id === t.date.slice(0, 7))?.budgets.find((e) => e.id === t.categoryId), r = n?.group;
 		return {
 			...t,
 			name: t.flow === "income" ? t.categoryId === "salary" ? "工资到账" : "其他到账" : n?.name ?? "分类缺失",
-			group: t.flow === "income" ? "income" : nt.includes(r) ? r : "unassigned"
+			group: t.flow === "income" ? "income" : rt.includes(r) ? r : "unassigned"
 		};
 	});
 	return {
@@ -10531,37 +10624,37 @@ function lt(e, t, n, r) {
 		].map((n) => ({
 			month: e.id,
 			name: n.name,
-			amount: ot(e, t, n.flow, n.id)
+			amount: st(e, t, n.flow, n.id)
 		})).filter((e) => e.amount !== 0)),
 		unassigned: i.filter((e) => e.group === "unassigned"),
-		income: rt(i.filter((e) => e.group === "income").map((e) => e.amount)),
-		spending: rt(i.filter((e) => e.flow === "expense").map((e) => e.amount))
+		income: B(i.filter((e) => e.group === "income").map((e) => e.amount)),
+		spending: B(i.filter((e) => e.flow === "expense").map((e) => e.amount))
 	};
 }
-function ut(e, t) {
+function dt(e, t) {
 	if (t.some((e) => e.group === "unassigned")) throw Error("请先在支出模块确认明细的分类归属");
 	let n = { ...e.amounts };
-	for (let e of nt) n[e] = rt(t.filter((t) => t.group === e).map((e) => e.amount));
+	for (let e of rt) n[e] = B(t.filter((t) => t.group === e).map((e) => e.amount));
 	return {
 		...e,
-		income: rt(t.filter((e) => e.group === "income").map((e) => e.amount)),
+		income: B(t.filter((e) => e.group === "income").map((e) => e.amount)),
 		amounts: n,
 		expenseMonthSplit: void 0,
 		ledger: t.map((e) => ({ ...e })),
 		incomeLedger: void 0
 	};
 }
-function dt(e, t) {
+function ft(e, t) {
 	let n = t.filter((e) => e.flow === "income").map((e) => ({ ...e }));
 	return {
 		...e,
-		income: rt(n.map((e) => e.amount)),
+		income: B(n.map((e) => e.amount)),
 		incomeLedger: n
 	};
 }
 //#endregion
 //#region app/spending-detail-model.ts
-var ft = [
+var pt = [
 	{
 		id: "rent",
 		name: "房租"
@@ -10591,20 +10684,20 @@ var ft = [
 		name: "日常使用"
 	}
 ];
-function pt(e) {
-	return ft.some((t) => t.id === e.group) ? e.group : "unassigned";
+function mt(e) {
+	return pt.some((t) => t.id === e.group) ? e.group : "unassigned";
 }
-var mt = (e) => e.reduce((e, t) => e + Math.round(t * 100), 0) / 100;
-function V(e) {
-	let t = e.filter((e) => pt(e) === "learning" && e.actual !== 0);
+var V = (e) => e.reduce((e, t) => e + Math.round(t * 100), 0) / 100;
+function H(e) {
+	let t = e.filter((e) => mt(e) === "learning" && e.actual !== 0);
 	return {
 		rows: t,
-		total: mt(t.map((e) => e.actual)),
-		unassigned: mt(e.filter((e) => pt(e) === "unassigned").map((e) => e.actual)),
+		total: V(t.map((e) => e.actual)),
+		unassigned: V(e.filter((e) => mt(e) === "unassigned").map((e) => e.actual)),
 		missingNotes: t.filter((e) => !e.note?.trim()).length
 	};
 }
-var H = [
+var U = [
 	{
 		id: "lunch-dinner",
 		name: "午餐与晚餐",
@@ -10662,7 +10755,7 @@ var H = [
 	}
 ];
 function ht(e) {
-	let t = H.filter((t) => !e.some((e) => e.id === `detail-${t.id}` || e.name.trim() === t.name));
+	let t = U.filter((t) => !e.some((e) => e.id === `detail-${t.id}` || e.name.trim() === t.name));
 	return [...e, ...t.map((e) => ({
 		...e,
 		id: `detail-${e.id}`,
@@ -10683,7 +10776,7 @@ function gt(e) {
 //#endregion
 //#region app/dated-ledger-editor.tsx
 function _t({ flow: e, month: t, entries: n, onSave: r, onDelete: i, embedded: a = !1, range: o, onDirtyChange: s }) {
-	let c = tt(), l = e === "income" ? "收入" : "支出", u = e === "income" ? [{
+	let c = nt(), l = e === "income" ? "收入" : "支出", u = e === "income" ? [{
 		id: "salary",
 		name: "工资到账"
 	}, {
@@ -10692,9 +10785,9 @@ function _t({ flow: e, month: t, entries: n, onSave: r, onDelete: i, embedded: a
 	}] : t.budgets.filter((e) => !e.reviewPeriod);
 	function d(e) {
 		let n = t.budgets.find((t) => t.id === e);
-		return n ? pt(n) : "unassigned";
+		return n ? mt(n) : "unassigned";
 	}
-	let [f, p] = (0, _.useState)(), [m, h] = (0, _.useState)(o ? o.end.startsWith(t.id) ? o.end : o.start.startsWith(t.id) ? o.start : `${t.id}-01` : c.startsWith(t.id) ? c : ""), [g, v] = (0, _.useState)(u[0]?.id ?? ""), [y, x] = (0, _.useState)(() => d(u[0]?.id ?? "")), [S, ee] = (0, _.useState)(""), [C, te] = (0, _.useState)(""), [w, T] = (0, _.useState)(() => u[0] && ot(t, n, e, u[0].id) > 0 ? "allocate" : "new"), [E, ne] = (0, _.useState)(""), [D, O] = (0, _.useState)(), re = n.filter((n) => n.flow === e && n.date.startsWith(t.id + "-") && (!o || n.date >= o.start && n.date <= o.end)), ie = u.find((e) => e.id === g), k = ie ? ot(t, n, e, g) : 0, ae = new Date(Date.UTC(Number(t.id.slice(0, 4)), Number(t.id.slice(5)), 0)).toISOString().slice(0, 10), A = o && o.start > `${t.id}-01` ? o.start : `${t.id}-01`, j = [
+	let [f, p] = (0, _.useState)(), [m, h] = (0, _.useState)(o ? o.end.startsWith(t.id) ? o.end : o.start.startsWith(t.id) ? o.start : `${t.id}-01` : c.startsWith(t.id) ? c : ""), [g, v] = (0, _.useState)(u[0]?.id ?? ""), [y, x] = (0, _.useState)(() => d(u[0]?.id ?? "")), [S, ee] = (0, _.useState)(""), [C, te] = (0, _.useState)(""), [w, T] = (0, _.useState)(() => u[0] && st(t, n, e, u[0].id) > 0 ? "allocate" : "new"), [E, ne] = (0, _.useState)(""), [D, O] = (0, _.useState)(), re = n.filter((n) => n.flow === e && n.date.startsWith(t.id + "-") && (!o || n.date >= o.start && n.date <= o.end)), ie = u.find((e) => e.id === g), k = ie ? st(t, n, e, g) : 0, ae = new Date(Date.UTC(Number(t.id.slice(0, 4)), Number(t.id.slice(5)), 0)).toISOString().slice(0, 10), A = o && o.start > `${t.id}-01` ? o.start : `${t.id}-01`, j = [
 		ae,
 		c,
 		...o ? [o.end] : []
@@ -10762,7 +10855,7 @@ function _t({ flow: e, month: t, entries: n, onSave: r, onDelete: i, embedded: a
 								"aria-label": `${l}分类`,
 								value: g,
 								onChange: (r) => {
-									v(r.target.value), x(d(r.target.value)), T(ot(t, n, e, r.target.value) > 0 ? "allocate" : "new");
+									v(r.target.value), x(d(r.target.value)), T(st(t, n, e, r.target.value) > 0 ? "allocate" : "new");
 								},
 								children: u.map((e) => /* @__PURE__ */ (0, b.jsx)("option", {
 									value: e.id,
@@ -10779,7 +10872,7 @@ function _t({ flow: e, month: t, entries: n, onSave: r, onDelete: i, embedded: a
 								children: [/* @__PURE__ */ (0, b.jsx)("option", {
 									value: "unassigned",
 									children: "待确认"
-								}), ft.map((e) => /* @__PURE__ */ (0, b.jsx)("option", {
+								}), pt.map((e) => /* @__PURE__ */ (0, b.jsx)("option", {
 									value: e.id,
 									children: e.name
 								}, e.id))]
@@ -11591,9 +11684,240 @@ function Jt(e, t, n, r = (/* @__PURE__ */ new Date()).toISOString(), i = je()) {
 	};
 }
 //#endregion
+//#region app/monthly-module-model.ts
+var Yt = {
+	accounts: "账户余额",
+	investments: "投资持仓",
+	projects: "大花费项目",
+	bills: "账单订阅"
+}, Xt = Object.keys(Yt), Zt = (e) => e.reduce((e, t) => e + Math.round(t * 100), 0) / 100;
+function Qt(e, t) {
+	let n = {
+		accounts: [],
+		investments: [],
+		projects: [],
+		bills: []
+	}, r = [...t].sort((e, t) => e.savedAt.localeCompare(t.savedAt)), i = /* @__PURE__ */ new Map(), a = (e) => {
+		if (e.type !== "week") return;
+		let t = `${e.id}:${e.end}`, n = i.get(t);
+		(!n || e.savedAt >= n.savedAt) && i.set(t, e);
+	};
+	for (let e of r) {
+		if (e.module || !e.reviewId.startsWith("week:")) continue;
+		let t = e.after.financeReviews?.find((t) => t.id === e.reviewId && t.end === e.asOf);
+		t && a({
+			...t,
+			savedAt: e.savedAt
+		});
+	}
+	e.forEach(a);
+	let o = (e, t) => t === "accounts" ? e.accounts : t === "investments" ? e.investments : e.focus?.checks[t] ? e.focus[t] : void 0;
+	for (let e of i.values()) {
+		let t = It(e, r).draft;
+		for (let r of Xt) {
+			let i = o(t, r);
+			i !== void 0 && n[r].push({
+				asOf: e.end,
+				savedAt: e.savedAt,
+				data: structuredClone(i),
+				note: r === "projects" || r === "bills" ? t.focus?.notes[r] ?? "" : ""
+			});
+		}
+	}
+	for (let e of r) {
+		if (!e.published || !e.module || !Xt.includes(e.module) || !e.moduleDraft || !e.reviewId.startsWith("week:")) continue;
+		let t = e.module, r = e.moduleDraft, i = t === "accounts" ? r.accounts : t === "investments" ? r.investments : r.focus?.[t];
+		i !== void 0 && n[t].push({
+			asOf: e.asOf,
+			savedAt: e.savedAt,
+			data: structuredClone(i),
+			note: t === "projects" || t === "bills" ? r.focus?.notes?.[t] ?? "" : ""
+		});
+	}
+	for (let e of Xt) {
+		let t = /* @__PURE__ */ new Map();
+		for (let r of n[e].sort((e, t) => e.asOf.localeCompare(t.asOf) || e.savedAt.localeCompare(t.savedAt))) t.set(r.asOf, r);
+		n[e] = [...t.values()];
+	}
+	return n;
+}
+function $t(e, t, n, r) {
+	let i = Qt(e, t);
+	return Object.fromEntries(Xt.flatMap((e) => {
+		let t = i[e].filter((e) => e.asOf >= n && e.asOf <= r), a = t.at(-1);
+		if (!a) return [];
+		let o = t.filter((e) => e.note.trim()).map((e) => `${e.asOf}：${e.note}`).join("\n");
+		return [[e, {
+			...a,
+			note: o
+		}]];
+	}));
+}
+function en(e, t, n) {
+	let r = n < t.end ? n : t.end, i = Object.values(e.payments ?? {}).filter((e) => e && e >= t.start && e <= r).sort(), a = Object.entries(e.payments ?? {}).some(([e, n]) => !n && e >= t.start.slice(0, 7) && e <= r.slice(0, 7)), o = e.date >= t.start && e.date <= r;
+	return {
+		paid: i.length > 0,
+		unknown: !i.length && a,
+		pending: o && !i.length && !a,
+		text: i.length ? `已缴 · ${i.join("、")}` : a ? "已标缴费，实缴日期待补" : o ? "到期未标缴费" : "账期内无缴费记录"
+	};
+}
+function tn(e, t, n) {
+	if (e === "accounts") return (t.accounts?.data ?? []).map((e) => ({
+		id: e.id,
+		name: e.name,
+		value: e.balance,
+		fields: {
+			类型: e.type,
+			用途: e.purpose,
+			计入个人现金: e.included ? "是" : "否"
+		},
+		note: e.note
+	}));
+	if (e === "investments") {
+		let e = t.investments?.data;
+		return (e?.holdings ?? []).map((t) => ({
+			id: t.id,
+			name: t.name,
+			value: pe(t, e),
+			fields: {
+				市场: t.market,
+				币种: t.currency,
+				原币成本: String(t.cost),
+				原币期末: String(t.value),
+				折算汇率: String(t.currency === "USD" ? e.fxUsd : t.currency === "HKD" ? e.fxHkd : 1)
+			},
+			note: t.note ?? ""
+		}));
+	}
+	return e === "projects" ? (t.projects?.data ?? []).map((e) => ({
+		id: e.id,
+		name: e.name,
+		value: e.current,
+		fields: {
+			目标: R(e.target),
+			预算日期: e.dueDate || "未填",
+			实际日期: e.actualDate || "未填",
+			已计入支出账本: e.includedInLedger ? "是" : "否"
+		},
+		note: ""
+	})) : (t.bills?.data ?? []).map((e) => ({
+		id: e.id,
+		name: e.name,
+		value: e.amount,
+		fields: {
+			类型: e.kind,
+			提醒日期: e.date || "未填",
+			本账期缴费: en(e, n, t.bills.asOf).text
+		},
+		note: ""
+	}));
+}
+function nn(e, t, n) {
+	if (e === "accounts") return [{
+		label: "个人现金合计",
+		value: t.accounts ? Zt(t.accounts.data.filter((e) => e.included).map((e) => e.balance)) : null,
+		unit: "money"
+	}];
+	if (e === "investments") return [{
+		label: "持仓折人民币合计",
+		value: t.investments ? Zt(tn(e, t, n).map((e) => e.value)) : null,
+		unit: "money"
+	}];
+	if (e === "projects") return [
+		{
+			label: "项目目标合计",
+			value: t.projects ? Zt(t.projects.data.map((e) => e.target)) : null,
+			unit: "money"
+		},
+		{
+			label: "登记实际合计",
+			value: t.projects ? Zt(t.projects.data.map((e) => e.current)) : null,
+			unit: "money"
+		},
+		{
+			label: "账期实付补计",
+			value: t.projects ? C(t.projects.data, n.start, t.projects.asOf).total : null,
+			unit: "money"
+		}
+	];
+	let r = t.bills?.data.map((e) => en(e, n, t.bills.asOf));
+	return [
+		{
+			label: "登记金额合计",
+			value: t.bills ? Zt(t.bills.data.map((e) => e.amount)) : null,
+			unit: "money"
+		},
+		{
+			label: "账期已缴项目",
+			value: r ? r.filter((e) => e.paid).length : null,
+			unit: "count"
+		},
+		{
+			label: "到期未标缴费",
+			value: r ? r.filter((e) => e.pending).length : null,
+			unit: "count"
+		},
+		{
+			label: "缴费日期待补",
+			value: r ? r.filter((e) => e.unknown).length : null,
+			unit: "count"
+		}
+	];
+}
+function rn(e, t, n, r) {
+	return Xt.map((i) => {
+		let a = e[i], o = t[i], s = tn(i, e, n), c = tn(i, t, r), l = [...new Set([...s.map((e) => e.id), ...c.map((e) => e.id)])].map((e) => {
+			let t = s.find((t) => t.id === e), n = c.find((t) => t.id === e), r = t && n ? Object.entries(t.fields).filter(([e, t]) => n.fields[e] !== t).map(([e, t]) => `${e}：${n.fields[e]} → ${t}`) : t ? Object.entries(t.fields).map(([e, t]) => `${e}：${t}`) : [];
+			t && n && t.name !== n.name && r.unshift(`名称：${n.name} → ${t.name}`);
+			let i = !!(t && n && (t.value !== n.value || r.length || t.note !== n.note)), l = a ? o ? t ? n ? i ? "有变化" : "无变化" : "新增登记" : "移出清单" : "无上期记录" : "本期未记录";
+			return {
+				id: e,
+				name: t?.name ?? n.name,
+				current: t?.value ?? null,
+				previous: n?.value ?? null,
+				delta: t && n ? Zt([t.value, -n.value]) : null,
+				status: l,
+				changes: r,
+				note: t?.note ?? ""
+			};
+		}), u = nn(i, t, r);
+		return {
+			scope: i,
+			title: Yt[i],
+			current: a,
+			previous: o,
+			rows: l,
+			metrics: nn(i, e, n).map((e, t) => ({
+				...e,
+				previous: u[t].value,
+				delta: e.value === null || u[t].value === null ? null : Zt([e.value, -u[t].value])
+			})),
+			changed: l.filter((e) => e.status === "有变化").length,
+			added: l.filter((e) => e.status === "新增登记").length,
+			removed: l.filter((e) => e.status === "移出清单").length
+		};
+	});
+}
+function an(e, t, n, r) {
+	let i = (e, t = "money") => e === null ? "未记录" : t === "count" ? `${e} 项` : R(e);
+	return rn(e, t, n, r).map((e) => [
+		`## ${e.title}变化`,
+		`本期截至 ${e.current?.asOf ?? "未记录"}；上期截至 ${e.previous?.asOf ?? "未记录"}。`,
+		...e.metrics.map((e) => `- ${e.label}：本期 ${i(e.value, e.unit)}；上期 ${i(e.previous, e.unit)}；变化 ${e.delta === null ? "无基准" : i(e.delta, e.unit)}`),
+		...e.rows.flatMap((e) => [
+			`- ${e.name}（${e.status}）：本期 ${i(e.current)}；上期 ${i(e.previous)}；金额变化 ${e.delta === null ? "无基准" : i(e.delta)}`,
+			...e.changes.map((e) => `  - ${e}`),
+			...e.note ? [`  - 本期说明：${e.note}`] : []
+		]),
+		...e.current?.note ? ["本账期变化说明：", e.current.note] : [],
+		...e.previous?.note ? ["上账期变化说明：", e.previous.note] : []
+	].join("\n")).join("\n\n");
+}
+//#endregion
 //#region app/accounting-review-model.ts
-var Yt = (e) => e.reduce((e, t) => e + Math.round(t * 100), 0) / 100;
-function Xt(e, t = []) {
+var on = (e) => e.reduce((e, t) => e + Math.round(t * 100), 0) / 100;
+function sn(e, t = []) {
 	t = [...t].sort((e, t) => e.savedAt.localeCompare(t.savedAt));
 	let n = /* @__PURE__ */ new Map();
 	for (let r of [...e].filter((e) => e.type === "week").sort((e, t) => e.savedAt.localeCompare(t.savedAt))) {
@@ -11622,7 +11946,7 @@ function Xt(e, t = []) {
 	return [...n.values()].map((e) => {
 		let n = (n) => {
 			let r = n === "income" ? "income" : "spending", i = t.filter((t) => t.published && t.reviewId === `week:${e.start}` && t.asOf === e.end && (!t.module || t.module === r) && (!t.revisedModule || t.revisedModule === r)).at(-1)?.after, a = n === "income" ? e.incomeLedger ?? e.ledger : e.ledger;
-			return !i?.monthlyRecords || !i.datedEntries ? (a ?? []).filter((e) => e.flow === n) : lt(i.monthlyRecords, i.datedEntries, e.start, e.end).rows.filter((e) => e.flow === n);
+			return !i?.monthlyRecords || !i.datedEntries ? (a ?? []).filter((e) => e.flow === n) : ut(i.monthlyRecords, i.datedEntries, e.start, e.end).rows.filter((e) => e.flow === n);
 		}, r = n("income");
 		return {
 			...e,
@@ -11631,38 +11955,47 @@ function Xt(e, t = []) {
 		};
 	}).sort((e, t) => e.start.localeCompare(t.start));
 }
-function Zt(e, t, n, r) {
+function cn(e, t, n, r) {
 	let i = t === "income" ? e.income : e.amounts[t];
 	if (i == null) return null;
 	if (e.start >= n && e.end <= r) return i;
 	if (t === "investment" || t === "emergency") return e.end >= n && e.end <= r ? i : 0;
 	let a = (t === "income" ? e.incomeLedger ?? e.ledger ?? [] : e.ledger ?? []).filter((e) => t === "income" ? e.flow === "income" : e.flow === "expense" && e.group === t);
-	if (Yt(a.map((e) => e.amount)) === i) return Yt(a.filter((e) => e.date >= n && e.date <= r).map((e) => e.amount));
+	if (on(a.map((e) => e.amount)) === i) return on(a.filter((e) => e.date >= n && e.date <= r).map((e) => e.amount));
 	if (t !== "income" && (e.start < n && n.endsWith("-10") && e.end <= r || e.end > r && r.endsWith("-09") && e.start >= n)) {
 		let r = e.expenseMonthSplit?.[t];
-		if (r !== void 0) return F(e.start) === n.slice(0, 7) ? r : Yt([i, -r]);
+		if (r !== void 0) return F(e.start) === n.slice(0, 7) ? r : on([i, -r]);
 	}
 	return i === 0 ? 0 : null;
 }
-function Qt(e, t, n, r, i = []) {
-	let a = ue(n), o = r < a.end ? r : a.end, s = Xt(e, t).filter((e) => e.start <= o && e.end >= a.start), c = [], l = (e) => {
-		let t = s.map((t) => Zt(t, e, a.start, o));
-		return !s.length || t.some((e) => e === null) ? (c.push(e === "income" ? "收入" : I.find((t) => t.id === e).name), null) : Yt(t);
-	}, u = l("income"), d = Object.fromEntries(I.map((e) => [e.id, l(e.id)])), f = I.filter((e) => e.flow === "expense").map((e) => d[e.id]), p = f.some((e) => e === null) ? null : Yt(f), m = C(i, a.start, o).total, h = p === null ? null : Yt([p, m]), g = u === null || h === null ? null : Yt([u, -h]), _ = 0, v = 0, y = [];
+function ln(e, t, n, r, i = []) {
+	let a = ue(n), o = r < a.end ? r : a.end, s = sn(e, t).filter((e) => e.start <= o && e.end >= a.start), c = [], l = (e) => {
+		let t = s.map((t) => cn(t, e, a.start, o));
+		return !s.length || t.some((e) => e === null) ? (c.push(e === "income" ? "收入" : I.find((t) => t.id === e).name), null) : on(t);
+	}, u = l("income"), d = Object.fromEntries(I.map((e) => [e.id, l(e.id)])), f = I.filter((e) => e.flow === "expense").map((e) => d[e.id]), p = f.some((e) => e === null) ? null : on(f), m = C(i, a.start, o).total, h = p === null ? null : on([p, m]), g = u === null || h === null ? null : on([u, -h]), _ = 0, v = 0, y = [];
 	for (let e = a.start; e <= o; e = new Date(Date.parse(e) + 864e5).toISOString().slice(0, 10)) v++, s.some((t) => t.start <= e && t.end >= e) ? _++ : y.push(e);
-	let b = [...s].filter((e) => e.end <= o).at(-1), x = v > 0 && _ === v && !c.length, S;
-	return x && b && Object.values(b.balances).every((e) => e !== null) && (S = Le({
-		...Fe("month", o, 10),
-		income: u,
-		amounts: d,
-		balances: b.balances,
-		accounts: b.accounts,
-		investments: b.investments,
-		goals: b.goals,
-		summary: `由 ${s.length} 周记录自动汇总；${a.start} 至 ${o}，已覆盖 ${_}/${v} 天；余额截至 ${b.end}。`,
-		notes: Object.fromEntries(I.map((e) => [e.id, s.filter((t) => t.notes[e.id]).map((t) => `${t.start}：${t.notes[e.id]}`).join("；")])),
-		monthlyProjectPaid: m
-	})), {
+	let b = [...s].filter((e) => e.end <= o).at(-1), x = $t(e, t, a.start, o), S = v > 0 && _ === v && !c.length, ee;
+	if (S && b && Object.values(b.balances).every((e) => e !== null)) {
+		let r = ue(le(n, -1));
+		ee = Le({
+			...Fe("month", o, 10),
+			income: u,
+			amounts: d,
+			balances: b.balances,
+			accounts: b.accounts,
+			investments: b.investments,
+			goals: b.goals,
+			summary: `由 ${s.length} 周记录自动汇总；${a.start} 至 ${o}，已覆盖 ${_}/${v} 天；余额截至 ${b.end}。`,
+			notes: Object.fromEntries(I.map((e) => [e.id, s.filter((t) => t.notes[e.id]).map((t) => `${t.start}：${t.notes[e.id]}`).join("；")])),
+			monthlyProjectPaid: m,
+			monthlyModules: x,
+			monthlyModuleBaseline: {
+				...r,
+				modules: $t(e, t, r.start, r.end)
+			}
+		});
+	}
+	return {
 		month: n,
 		start: a.start,
 		end: o,
@@ -11678,15 +12011,137 @@ function Qt(e, t, n, r, i = []) {
 		days: v,
 		gaps: y,
 		missing: c,
-		complete: x,
-		report: S,
-		closing: b
+		complete: S,
+		report: ee,
+		closing: b,
+		modules: x
 	};
 }
 //#endregion
+//#region app/monthly-module-comparison.tsx
+var un = {
+	accounts: "计入个人现金的账户合计；余额变化不等于收支结余。",
+	investments: "按各期保存的汇率折人民币；市值变化包含投入、市场与汇率变化，不等于投资收益。",
+	projects: "登记实际是项目清单金额；账期实付补计仅含付款日期落在账期内、且未计入支出账本的项目。",
+	bills: "登记金额不是实际支出；缴费按实缴日期归入10号账期，未填实缴日期不推定已缴月份。"
+}, dn = {
+	accounts: "账户余额",
+	investments: "持仓市值",
+	projects: "登记实际",
+	bills: "登记金额"
+}, fn = (e, t = "money") => e === null ? "未记录" : t === "count" ? `${e} 项` : R(e), pn = (e, t = "money") => e === null ? "无基准" : `${e > 0 ? "+" : ""}${fn(e, t)}`;
+function mn({ current: e, previous: t, currentRange: n, previousRange: r }) {
+	return /* @__PURE__ */ (0, b.jsx)("div", {
+		className: "monthly-review monthly-modules",
+		"aria-label": "月度模块变化对比",
+		children: rn(e, t, n, r).map((e) => /* @__PURE__ */ (0, b.jsxs)("section", {
+			className: `monthly-module-block monthly-module-${e.scope}`,
+			"aria-label": `月度${e.title}对比`,
+			children: [
+				/* @__PURE__ */ (0, b.jsxs)("header", { children: [/* @__PURE__ */ (0, b.jsxs)("h3", { children: [e.title, "变化"] }), /* @__PURE__ */ (0, b.jsx)("span", { children: e.current ? e.previous ? `更新 ${e.changed} · 新增 ${e.added} · 移出 ${e.removed}` : "无上期记录" : "本期未记录" })] }),
+				/* @__PURE__ */ (0, b.jsxs)("div", {
+					className: "monthly-module-dates",
+					children: [/* @__PURE__ */ (0, b.jsxs)("span", { children: ["本期截至：", e.current?.asOf ?? "未记录"] }), /* @__PURE__ */ (0, b.jsxs)("span", { children: ["上期截至：", e.previous?.asOf ?? "未记录"] })]
+				}),
+				/* @__PURE__ */ (0, b.jsx)("p", {
+					className: "review-caption",
+					children: un[e.scope]
+				}),
+				(!e.current || !e.previous) && /* @__PURE__ */ (0, b.jsx)("p", {
+					className: "review-caption",
+					children: "缺少该账期的已保存快照，不将空缺视为零，也不以当前模块数据替代历史。"
+				}),
+				/* @__PURE__ */ (0, b.jsx)("div", {
+					className: "table-wrap",
+					children: /* @__PURE__ */ (0, b.jsxs)("table", {
+						className: "review-table",
+						children: [/* @__PURE__ */ (0, b.jsx)("thead", { children: /* @__PURE__ */ (0, b.jsxs)("tr", { children: [
+							/* @__PURE__ */ (0, b.jsx)("th", { children: "汇总" }),
+							/* @__PURE__ */ (0, b.jsx)("th", { children: "本期" }),
+							/* @__PURE__ */ (0, b.jsx)("th", { children: "上期" }),
+							/* @__PURE__ */ (0, b.jsx)("th", { children: "变化" })
+						] }) }), /* @__PURE__ */ (0, b.jsx)("tbody", { children: e.metrics.map((e) => /* @__PURE__ */ (0, b.jsxs)("tr", {
+							className: "monthly-review-total",
+							children: [
+								/* @__PURE__ */ (0, b.jsx)("th", {
+									scope: "row",
+									children: e.label
+								}),
+								/* @__PURE__ */ (0, b.jsx)("td", { children: fn(e.value, e.unit) }),
+								/* @__PURE__ */ (0, b.jsx)("td", { children: fn(e.previous, e.unit) }),
+								/* @__PURE__ */ (0, b.jsx)("td", { children: pn(e.delta, e.unit) })
+							]
+						}, e.label)) })]
+					})
+				}),
+				e.rows.length > 0 ? /* @__PURE__ */ (0, b.jsxs)("details", {
+					className: "review-method",
+					open: !0,
+					children: [/* @__PURE__ */ (0, b.jsxs)("summary", { children: [
+						dn[e.scope],
+						"明细 · ",
+						e.rows.length,
+						" 项"
+					] }), /* @__PURE__ */ (0, b.jsx)("div", {
+						className: "table-wrap",
+						children: /* @__PURE__ */ (0, b.jsxs)("table", {
+							className: "review-table",
+							children: [/* @__PURE__ */ (0, b.jsx)("thead", { children: /* @__PURE__ */ (0, b.jsxs)("tr", { children: [
+								/* @__PURE__ */ (0, b.jsx)("th", { children: "项目" }),
+								/* @__PURE__ */ (0, b.jsx)("th", { children: "本期" }),
+								/* @__PURE__ */ (0, b.jsx)("th", { children: "上期" }),
+								/* @__PURE__ */ (0, b.jsx)("th", { children: "金额变化" })
+							] }) }), /* @__PURE__ */ (0, b.jsx)("tbody", { children: e.rows.map((t) => /* @__PURE__ */ (0, b.jsxs)(_.Fragment, { children: [/* @__PURE__ */ (0, b.jsxs)("tr", { children: [
+								/* @__PURE__ */ (0, b.jsxs)("th", {
+									scope: "row",
+									children: [t.name, /* @__PURE__ */ (0, b.jsx)("small", {
+										className: `monthly-module-state ${t.status === "无变化" ? "unchanged" : ""}`,
+										children: t.status
+									})]
+								}),
+								/* @__PURE__ */ (0, b.jsx)("td", { children: t.current === null ? e.current ? "未在清单" : "未记录" : R(t.current) }),
+								/* @__PURE__ */ (0, b.jsx)("td", { children: t.previous === null ? e.previous ? "未在清单" : "未记录" : R(t.previous) }),
+								/* @__PURE__ */ (0, b.jsx)("td", { children: pn(t.delta) })
+							] }), (t.changes.length > 0 || t.note) && /* @__PURE__ */ (0, b.jsx)("tr", {
+								className: "monthly-module-detail",
+								children: /* @__PURE__ */ (0, b.jsxs)("td", {
+									colSpan: 4,
+									children: [t.changes.length > 0 && /* @__PURE__ */ (0, b.jsx)("ul", { children: t.changes.map((e, t) => /* @__PURE__ */ (0, b.jsx)("li", { children: e }, t)) }), t.note && /* @__PURE__ */ (0, b.jsxs)("p", { children: ["本期说明：", t.note] })]
+								})
+							})] }, t.id)) })]
+						})
+					})]
+				}) : e.current && /* @__PURE__ */ (0, b.jsx)("p", {
+					className: "review-caption",
+					children: "该次保存的清单为空。"
+				}),
+				(e.added > 0 || e.removed > 0) && /* @__PURE__ */ (0, b.jsx)("p", {
+					className: "review-caption",
+					children: "新增、移出仅表示清单变化，不推定开户、销户、买卖或付款。"
+				}),
+				e.current?.note && /* @__PURE__ */ (0, b.jsxs)("details", {
+					className: "review-method",
+					open: !0,
+					children: [/* @__PURE__ */ (0, b.jsx)("summary", { children: "本账期变化说明" }), /* @__PURE__ */ (0, b.jsx)("p", {
+						className: "monthly-module-notes",
+						children: e.current.note
+					})]
+				}),
+				e.previous?.note && /* @__PURE__ */ (0, b.jsxs)("details", {
+					className: "review-method",
+					children: [/* @__PURE__ */ (0, b.jsx)("summary", { children: "上账期变化说明" }), /* @__PURE__ */ (0, b.jsx)("p", {
+						className: "monthly-module-notes",
+						children: e.previous.note
+					})]
+				})
+			]
+		}, e.scope))
+	});
+}
+//#endregion
 //#region app/monthly-review-panel.tsx
-function $t({ records: e, updates: t, today: n, projects: r, onSave: i }) {
-	let [a, o] = (0, _.useState)(() => F(n)), s = Qt(e, t, a, n, r), c = Qt(e, t, le(a, -1), n, r), l = (e) => e === null ? "待补齐" : R(e), u = (e, t) => e === null || t === null || !s.complete || !c.complete ? "暂不比较" : `${e - t > 0 ? "+" : ""}${R(Math.round((e - t) * 100) / 100)}`;
+function hn({ records: e, updates: t, today: n, projects: r, onSave: i }) {
+	let [a, o] = (0, _.useState)(() => F(n)), s = ln(e, t, a, n, r), c = ln(e, t, le(a, -1), n, r), l = (e) => e === null ? "待补齐" : R(e), u = (e, t) => e === null || t === null || !s.complete || !c.complete ? "暂不比较" : `${e - t > 0 ? "+" : ""}${R(Math.round((e - t) * 100) / 100)}`;
 	return /* @__PURE__ */ (0, b.jsxs)("section", {
 		"aria-label": "自动月度复盘",
 		className: "monthly-review",
@@ -11830,6 +12285,12 @@ function $t({ records: e, updates: t, today: n, projects: r, onSave: i }) {
 					] }, e.id)) })]
 				})
 			}),
+			/* @__PURE__ */ (0, b.jsx)(mn, {
+				current: s.modules,
+				previous: c.modules,
+				currentRange: s,
+				previousRange: c
+			}),
 			/* @__PURE__ */ (0, b.jsx)("h3", { children: "本账期周复盘" }),
 			s.weeks.length ? s.weeks.map((e) => /* @__PURE__ */ (0, b.jsxs)("details", {
 				className: "review-method",
@@ -11873,13 +12334,13 @@ function $t({ records: e, updates: t, today: n, projects: r, onSave: i }) {
 }
 //#endregion
 //#region app/finance-review-panel.tsx
-function en(e, t, n) {
+function gn(e, t, n) {
 	let r = URL.createObjectURL(new Blob([t], { type: n })), i = document.createElement("a");
 	i.href = r, i.download = e, i.click(), window.setTimeout(() => URL.revokeObjectURL(r), 1e3);
 }
-var tn = (e) => e.trim() === "" ? null : Number(e), nn = (e) => e === null ? "无基准" : `${e > 0 ? "+" : ""}${R(e)}`;
-function rn({ records: e, weeklyNotes: t = {}, onSaveNote: n, plan: r, accounts: i, investments: a, goals: o, dashboardAsOf: s, sourceSignature: c, moduleSignatures: l, moduleUpdates: u, onSaveModule: d, focusSource: f, ledgerMonths: p, datedEntries: m, onSaveIncome: h, onDeleteIncome: g, onOpenModule: v, onExportBackup: y, backupReady: x, backupStatus: S, onChange: ee }) {
-	let C = tt();
+var _n = (e) => e.trim() === "" ? null : Number(e), vn = (e) => e === null ? "无基准" : `${e > 0 ? "+" : ""}${R(e)}`;
+function yn({ records: e, weeklyNotes: t = {}, onSaveNote: n, plan: r, accounts: i, investments: a, goals: o, dashboardAsOf: s, sourceSignature: c, moduleSignatures: l, moduleUpdates: u, onSaveModule: d, focusSource: f, ledgerMonths: p, datedEntries: m, onSaveIncome: h, onDeleteIncome: g, onOpenModule: v, onExportBackup: y, backupReady: x, backupStatus: S, onChange: ee }) {
+	let C = nt();
 	function te(n, r = je(), s = 10) {
 		let c = e.filter((e) => e.accounts && e.end <= r).sort((e, t) => t.end.localeCompare(e.end))[0], d = {
 			...Fe(n, r, s),
@@ -11894,78 +12355,82 @@ function rn({ records: e, weeklyNotes: t = {}, onSaveNote: n, plan: r, accounts:
 			debt: f.debts.reduce((e, t) => e + t.amount, 0)
 		}, Lt(Ee(d, i, c?.accounts), u, l);
 	}
-	let [w, T] = (0, _.useState)(() => te()), [E, ne] = (0, _.useState)(null), [D, O] = (0, _.useState)([]), [re, ie] = (0, _.useState)(!0), [k, ae] = (0, _.useState)(!1), [A, j] = (0, _.useState)(!1), [M, oe] = (0, _.useState)(""), [se, ce] = (0, _.useState)(!1), [N, P] = (0, _.useState)(!1), [le, ue] = (0, _.useState)(""), [pe, he] = (0, _.useState)(!1), [ge, _e] = (0, _.useState)(""), [ve, ye] = (0, _.useState)(0), [Ce, we] = (0, _.useState)(!1), [L, De] = (0, _.useState)(!0), [Oe, ke] = (0, _.useState)(!1), [Ae, Me] = (0, _.useState)(c), [Ne, z] = (0, _.useState)(l), Ie = Wt(Ae, c), Be = `需重新核对：${Ie.map((e) => Ot[e]).join("、")}。未保存的输入仍保留。`, [He, Ue] = (0, _.useState)(e.length ? "report" : "entry"), [Ge, qe] = (0, _.useState)(e[0]?.id ?? ""), [Je, nt] = (0, _.useState)(""), [B, rt] = (0, _.useState)(r.mode), it = (0, _.useRef)(null), at = (0, _.useRef)(null), ot = (0, _.useRef)(null), st = (0, _.useRef)(null), [ct, ft] = (0, _.useState)(null), [pt, mt] = (0, _.useState)(null), V = e.find((e) => e.id === Ge) ?? e[0], H = V ? Ye(V, e, f.projects) : null, ht = u.findLastIndex((e) => e.reviewId === V?.id && !e.module), gt = u.some((e, t) => t > ht && e.reviewId === V?.id && !!e.module), vt = [
+	let [w, T] = (0, _.useState)(() => te()), [E, ne] = (0, _.useState)(null), [D, O] = (0, _.useState)([]), [re, ie] = (0, _.useState)(!0), [k, ae] = (0, _.useState)(!1), [A, j] = (0, _.useState)(!1), [M, oe] = (0, _.useState)(""), [se, ce] = (0, _.useState)(!1), [N, P] = (0, _.useState)(!1), [le, ue] = (0, _.useState)(""), [pe, he] = (0, _.useState)(!1), [ge, _e] = (0, _.useState)(""), [ve, ye] = (0, _.useState)(0), [Ce, we] = (0, _.useState)(!1), [L, De] = (0, _.useState)(!0), [Oe, ke] = (0, _.useState)(!1), [Ae, Me] = (0, _.useState)(c), [Ne, z] = (0, _.useState)(l), Ie = Wt(Ae, c), Re = `需重新核对：${Ie.map((e) => Ot[e]).join("、")}。未保存的输入仍保留。`, [Ve, Ue] = (0, _.useState)(e.length ? "report" : "entry"), [We, Ke] = (0, _.useState)(e[0]?.id ?? ""), [Je, Ye] = (0, _.useState)(""), [rt, it] = (0, _.useState)(r.mode), B = (0, _.useRef)(null), at = (0, _.useRef)(null), ot = (0, _.useRef)(null), st = (0, _.useRef)(null), [ct, lt] = (0, _.useState)(null), [pt, mt] = (0, _.useState)(null), V = e.find((e) => e.id === We) ?? e[0], H = V ? Xe(V, e, f.projects) : null, U = V?.monthlyModuleBaseline ?? (H?.previous ? {
+		start: H.previous.start,
+		end: H.previous.end,
+		modules: H.previous.monthlyModules ?? {}
+	} : void 0), ht = u.findLastIndex((e) => e.reviewId === V?.id && !e.module), gt = u.some((e, t) => t > ht && e.reviewId === V?.id && !!e.module), vt = [
 		s ?? "",
-		Ve(e)?.end ?? "",
+		He(e)?.end ?? "",
 		...u.filter((e) => e.published).map((e) => e.asOf)
-	].sort().at(-1), yt = w.type === "week" && w.end <= C && w.end >= vt, xt = E?.type === "week" && (w.end < vt || E.start < Pe("week", C).start) && w.end === E.end && w.start === E.start, St = yt && L && !xt, wt = (yt || xt) && !Pt(Ne.spending, l.spending, w.start, w.end), Tt = wt ? Nt(l.spending, w.start, w.end) ?? [] : [], Et = yt && !E ? o.map((e) => Ct(e, o, i).mode === "manual" ? w.goals?.find((t) => t.id === e.id) ?? e : e) : w.goals, Dt = re && w.end === C, kt = lt(p, m, w.start, w.end), Rt = JSON.stringify(kt), zt = !!w.ledger || k, Bt = kt.rows.filter((e) => e.flow === "income"), Vt = JSON.stringify(Bt), Kt = zt || se || !!w.incomeLedger, qt = p.filter((e) => e.id >= w.start.slice(0, 7) && e.id <= w.end.slice(0, 7)), Jt = qt.find((e) => e.id === ge) ?? qt.at(-1), Yt = Pe("month", w.end, 10), Xt = lt(p, m, Yt.start, Yt.end), Zt = Ke(Xt.rows, Yt.start, Yt.end, f.projects), Qt = Zt.reduce((e, t) => e + Math.round(t.spending * 100), 0) / 100;
-	se && !k && le !== Vt && (ue(Vt), P(!1), T((e) => dt(e, Bt))), k && Rt !== M && (oe(Rt), j(!1), kt.unassigned.length || T((e) => ut(e, kt.rows))), Dt && (!w.focus || !xe(w.focus, f)) && (T((e) => ({
+	].sort().at(-1), yt = w.type === "week" && w.end <= C && w.end >= vt, xt = E?.type === "week" && (w.end < vt || E.start < Pe("week", C).start) && w.end === E.end && w.start === E.start, St = yt && L && !xt, wt = (yt || xt) && !Pt(Ne.spending, l.spending, w.start, w.end), Tt = wt ? Nt(l.spending, w.start, w.end) ?? [] : [], Et = yt && !E ? o.map((e) => Ct(e, o, i).mode === "manual" ? w.goals?.find((t) => t.id === e.id) ?? e : e) : w.goals, Dt = re && w.end === C, kt = ut(p, m, w.start, w.end), Rt = JSON.stringify(kt), zt = !!w.ledger || k, Bt = kt.rows.filter((e) => e.flow === "income"), Vt = JSON.stringify(Bt), Kt = zt || se || !!w.incomeLedger, qt = p.filter((e) => e.id >= w.start.slice(0, 7) && e.id <= w.end.slice(0, 7)), Jt = qt.find((e) => e.id === ge) ?? qt.at(-1), Yt = Pe("month", w.end, 10), Xt = ut(p, m, Yt.start, Yt.end), Zt = qe(Xt.rows, Yt.start, Yt.end, f.projects), Qt = Zt.reduce((e, t) => e + Math.round(t.spending * 100), 0) / 100;
+	se && !k && le !== Vt && (ue(Vt), P(!1), T((e) => ft(e, Bt))), k && Rt !== M && (oe(Rt), j(!1), kt.unassigned.length || T((e) => dt(e, kt.rows))), Dt && (!w.focus || !xe(w.focus, f)) && (T((e) => ({
 		...e,
 		focus: Se(e.focus, f)
-	})), rn([
+	})), $t([
 		"projects",
 		"bills",
 		"balance"
 	]));
-	function rn(e) {
+	function $t(e) {
 		Me((t) => Gt(t, c, e)), z((t) => ({
 			...t,
 			...Object.fromEntries(e.map((e) => [e, l[e]]))
 		}));
 	}
-	let on = pe || w.income !== null || Object.values(w.amounts).some((e) => e !== null) || Object.values(w.balances).some((e) => e !== null) || !!(w.summary || w.overallChange) || Object.values(w.notes).some(Boolean) || Object.values(w.focus?.checks ?? {}).some(Boolean) || Object.values(w.focus?.notes ?? {}).some(Boolean);
+	let en = pe || w.income !== null || Object.values(w.amounts).some((e) => e !== null) || Object.values(w.balances).some((e) => e !== null) || !!(w.summary || w.overallChange) || Object.values(w.notes).some(Boolean) || Object.values(w.focus?.checks ?? {}).some(Boolean) || Object.values(w.focus?.notes ?? {}).some(Boolean);
 	(0, _.useEffect)(() => {
 		pt ? at.current?.showModal() : at.current?.close();
 	}, [pt]), (0, _.useEffect)(() => {
 		ct ? ot.current?.showModal() : ot.current?.close();
 	}, [ct]);
-	function sn(e, t) {
+	function tn(e, t) {
 		let n = e instanceof Error ? e.message : "操作失败，请重试。";
-		nt(n), st.current = t ?? null, ft({
+		Ye(n), st.current = t ?? null, lt({
 			title: "未保存，请检查",
 			message: n,
 			hasField: !!t
 		});
 	}
-	function cn() {
+	function nn() {
 		let e = st.current;
-		if (st.current = null, ot.current?.close(), ft(null), e?.isConnected) {
+		if (st.current = null, ot.current?.close(), lt(null), e?.isConnected) {
 			for (let t = e.parentElement; t; t = t.parentElement) t instanceof HTMLDetailsElement && (t.open = !0);
 			e.scrollIntoView({ block: "center" }), e.focus({ preventScroll: !0 });
 		}
 	}
-	function ln(e) {
+	function rn(e) {
 		try {
 			e();
 		} catch (e) {
-			sn(e);
+			tn(e);
 		}
 	}
-	function un(e, t, n) {
+	function on(e, t, n) {
 		e ? mt({
 			message: t,
 			action: n
-		}) : ln(n);
+		}) : rn(n);
 	}
-	function dn() {
+	function sn() {
 		ce(!1), P(!1), he(!1), _e(""), ye((e) => e + 1);
 	}
-	function fn(t = w.type, n = w.end, r = t === w.type && t === "month" ? w.monthStartDay ?? 1 : 10) {
-		un(on, "切换会清空当前未保存的输入，是否继续？", () => {
+	function cn(t = w.type, n = w.end, r = t === w.type && t === "month" ? w.monthStartDay ?? 1 : 10) {
+		on(en, "切换会清空当前未保存的输入，是否继续？", () => {
 			let i = t === "week" && n !== C ? e.find((e) => e.type === "week" && e.end === n) : void 0;
 			if (i) {
-				Dn(i);
+				kn(i);
 				return;
 			}
-			T(te(t, n, r)), ne(null), Me(c), ke(!1), z(l), dn(), ae(!1), j(!1), ie(n === C), we(!1), Ue("entry"), nt("");
+			T(te(t, n, r)), ne(null), Me(c), ke(!1), z(l), sn(), ae(!1), j(!1), ie(n === C), we(!1), Ue("entry"), Ye("");
 		});
 	}
-	function pn() {
+	function ln() {
 		try {
 			if (pe) throw Error("收入录入尚未保存，请先点击保存收入或取消修改。");
 			if (se && !k && !N) throw Error("请先核对本期工资和其他收入。");
 			if (k && (kt.unassigned.length || !A)) throw Error("请先确认日期收支分类完整，并核对本期全部收支。");
-			if (St && Ie.length) throw Error(Be);
+			if (St && Ie.length) throw Error(Re);
 			if (St && wt) throw Error("请先在支出表下核对本周账本差异，再更新看板。");
 			let t = [...w.accounts && !Ce ? ["账户余额"] : [], ...St ? [
 				!Oe && "投资账户",
@@ -11975,16 +12440,16 @@ function rn({ records: e, weeklyNotes: t = {}, onSaveNote: n, plan: r, accounts:
 			].filter(Boolean) : []];
 			if (t.length) throw Error(`以下模块尚未确认：${t.join("、")}。可分别点击该模块的“保存并更新”，或勾选核对后全部保存。`);
 			let n = w.type === "month" ? w.budget ?? {
-				mode: B,
-				amounts: Object.fromEntries(r.rows.map((e) => [e.id, e[B]]))
+				mode: rt,
+				amounts: Object.fromEntries(r.rows.map((e) => [e.id, e[rt]]))
 			} : void 0, i = Le({
 				...w,
 				goals: Et,
 				budget: n,
 				savedAt: (/* @__PURE__ */ new Date()).toISOString()
 			});
-			un(e.some((e) => e.id === i.id), "该周期已有记录，是否用本次数据更新？", () => {
-				let t = ee(Re(e, i), {
+			on(e.some((e) => e.id === i.id), "该周期已有记录，是否用本次数据更新？", () => {
+				let t = ee(ze(e, i), {
 					record: i,
 					publish: St || xt,
 					sourceSignature: Ae,
@@ -11993,18 +12458,18 @@ function rn({ records: e, weeklyNotes: t = {}, onSaveNote: n, plan: r, accounts:
 						spending: Ne.spending
 					} } : {}
 				});
-				qe(i.id), Ue("report"), T(structuredClone(t.record ?? i)), E && ne(t.record ?? i), St && Me(t.sourceSignature), (St || xt) && t.moduleSignatures && z(t.moduleSignatures), dn(), ae(!1), j(!1), ie(!1);
+				Ke(i.id), Ue("report"), T(structuredClone(t.record ?? i)), E && ne(t.record ?? i), St && Me(t.sourceSignature), (St || xt) && t.moduleSignatures && z(t.moduleSignatures), sn(), ae(!1), j(!1), ie(!1);
 				let n = xt ? `${i.start} 至 ${i.end} 的修订已保存，关联账本与趋势已更新。后来各期的期末余额不变。` : St ? "本期收支、账户、投资及其他模块已更新，更新前后的历史已保存到本机。跨电脑使用前请确认云端保存成功。" : "历史报告已保存到本机，当前看板未覆盖。跨电脑使用前请确认云端保存成功。";
-				nt(n), ft({
+				Ye(n), lt({
 					title: St || xt ? "保存并更新完毕" : "历史报告保存完毕",
 					message: n
 				});
 			});
 		} catch (e) {
-			sn(e);
+			tn(e);
 		}
 	}
-	function mn(t) {
+	function un(t) {
 		try {
 			if (xt && E) {
 				if (t === "income" && pe) throw Error("请先保存本周的收入明细。");
@@ -12013,7 +12478,7 @@ function rn({ records: e, weeklyNotes: t = {}, onSaveNote: n, plan: r, accounts:
 				let r = Le({
 					...n,
 					savedAt: (/* @__PURE__ */ new Date()).toISOString()
-				}), i = ee(Re(e, r), {
+				}), i = ee(ze(e, r), {
 					record: r,
 					publish: !0,
 					sourceSignature: Ae,
@@ -12028,7 +12493,7 @@ function rn({ records: e, weeklyNotes: t = {}, onSaveNote: n, plan: r, accounts:
 					spending: i.moduleSignatures.spending
 				}));
 				let a = `${w.start} 至 ${w.end} 的${Ot[t]}已修订，其他输入未提交。`;
-				nt(a), ft({
+				Ye(a), lt({
 					title: "保存并更新完毕",
 					message: a
 				});
@@ -12048,69 +12513,69 @@ function rn({ records: e, weeklyNotes: t = {}, onSaveNote: n, plan: r, accounts:
 			let r = Ht.filter((e) => e === t);
 			(t === "accounts" || t === "spending") && !Ie.includes("goals") && r.push("goals"), Me((e) => Gt(e, n.sourceSignature, r)), t === "accounts" && we(!0), t === "investments" && ke(!0), t === "income" && P(!0);
 			let i = `${Ot[t]}已写回对应模块并保存到本机，更新前后历史已保留。其他未保存输入保持不变；跨电脑使用请确认云同步成功。`;
-			nt(i), ft({
+			Ye(i), lt({
 				title: "保存并更新完毕",
 				message: i
 			});
 		} catch (e) {
-			sn(e);
+			tn(e);
 		}
 	}
-	function hn() {
-		ln(() => {
+	function dn() {
+		rn(() => {
 			n(w.start, w.overallChange ?? ""), E && ne({
 				...E,
 				overallChange: w.overallChange?.trim() ? w.overallChange : void 0
 			});
 			let e = `${w.start} 这一周的说明已保存到本机。其他输入未提交；跨电脑使用前请确认云同步成功。`;
-			nt(e), ft({
+			Ye(e), lt({
 				title: "保存并更新完毕",
 				message: e
 			});
 		});
 	}
-	function gn(e) {
+	function fn(e) {
 		let t = e.currentTarget.dataset.reviewSave, n = e.currentTarget.closest("[data-review-module]")?.querySelector("input:invalid:not([type=\"checkbox\"]),select:invalid,textarea:invalid");
 		if (n) {
-			sn(/* @__PURE__ */ Error(`${n.getAttribute("aria-label") || n.labels?.[0]?.textContent || Ot[t]}：${n.validationMessage}`), n);
+			tn(/* @__PURE__ */ Error(`${n.getAttribute("aria-label") || n.labels?.[0]?.textContent || Ot[t]}：${n.validationMessage}`), n);
 			return;
 		}
-		mn(t);
+		un(t);
 	}
-	function _n(e) {
+	function pn(e) {
 		return w.type === "week" ? /* @__PURE__ */ (0, b.jsxs)("button", {
 			type: "button",
 			className: "primary-button",
 			disabled: !yt && !xt,
 			"data-review-save": e,
-			onClick: gn,
+			onClick: fn,
 			children: ["保存并更新", Ot[e]]
 		}) : null;
 	}
-	async function vn(t) {
+	async function yn(t) {
 		try {
-			let n = ze(JSON.parse(await t.text())), r = n.filter((t) => e.some((e) => e.id === t.id));
-			un(r.length > 0, `有 ${r.length} 个相同周期，是否更新这些记录？`, () => {
-				ee(n.reduce(Re, e)), qe(n[0]?.id ?? Ge), Ue("report"), nt(`已导入 ${n.length} 条复盘；跨电脑使用前请保存完整版本到云端。`);
+			let n = Be(JSON.parse(await t.text())), r = n.filter((t) => e.some((e) => e.id === t.id));
+			on(r.length > 0, `有 ${r.length} 个相同周期，是否更新这些记录？`, () => {
+				ee(n.reduce(ze, e)), Ke(n[0]?.id ?? We), Ue("report"), Ye(`已导入 ${n.length} 条复盘；跨电脑使用前请保存完整版本到云端。`);
 			});
 		} catch (e) {
-			nt(e instanceof Error ? e.message : "导入失败");
+			Ye(e instanceof Error ? e.message : "导入失败");
 		} finally {
-			it.current && (it.current.value = "");
+			B.current && (B.current.value = "");
 		}
 	}
-	function yn() {
+	function xn() {
 		try {
 			if (w.type === "week") return;
-			let t = Ze(e, w.type, w.end, w.monthStartDay ?? 1);
-			un(on, "汇总将替换当前输入，是否继续？", () => {
-				T(t), dn(), ae(!1), j(!1), ie(!1), we(!1), nt("已汇总连续覆盖的记录，请核对后保存。");
+			let t = Qe(e, w.type, w.end, w.monthStartDay ?? 1);
+			on(en, "汇总将替换当前输入，是否继续？", () => {
+				T(t), sn(), ae(!1), j(!1), ie(!1), we(!1), Ye("已汇总连续覆盖的记录，请核对后保存。");
 			});
 		} catch (e) {
-			nt(e instanceof Error ? e.message : "汇总失败");
+			Ye(e instanceof Error ? e.message : "汇总失败");
 		}
 	}
-	function bn(e, t) {
+	function Sn(e, t) {
 		let n = (w.accounts ?? []).map((n) => n.id === e ? {
 			...n,
 			...t
@@ -12124,24 +12589,24 @@ function rn({ records: e, weeklyNotes: t = {}, onSaveNote: n, plan: r, accounts:
 			}
 		}), we(!1);
 	}
-	function xn() {
-		if (xt) return nt("历史修订使用原周账户余额，不带入本周账户。");
-		un(!!w.accounts, "重新带入会替换复盘中的账户余额与说明，是否继续？", () => {
-			T(Ee(w, i, w.accounts ?? te(w.type, w.end).accounts)), rn(["accounts"]), we(!1);
+	function Cn() {
+		if (xt) return Ye("历史修订使用原周账户余额，不带入本周账户。");
+		on(!!w.accounts, "重新带入会替换复盘中的账户余额与说明，是否继续？", () => {
+			T(Ee(w, i, w.accounts ?? te(w.type, w.end).accounts)), $t(["accounts"]), we(!1);
 		});
 	}
-	function Sn() {
+	function wn() {
 		let e = te(w.type, w.end, w.monthStartDay ?? 1);
 		e.accounts = e.accounts?.map((e) => ({
 			...e,
 			balance: null
-		})), e.balances.cash = null, en("finance-review-template.json", JSON.stringify(e, null, 2), "application/json");
+		})), e.balances.cash = null, gn("finance-review-template.json", JSON.stringify(e, null, 2), "application/json");
 	}
-	function Cn(e) {
-		if (xt) return nt("历史修订使用原周关键事项，不带入本周清单。");
+	function Tn(e) {
+		if (xt) return Ye("历史修订使用原周关键事项，不带入本周清单。");
 		if (!w.focus) return;
 		let t = JSON.stringify(w.focus[e]) !== JSON.stringify(f[e]), n = e === "projects" ? "用当前大花费项目替换本期项目清单？未保存的金额、预算日期、实际日期和记账标记会被替换，变化说明保留。" : "用当前账单与提醒替换本期账单清单？未保存的账单金额和日期会被替换，变化说明保留。";
-		un(!Dt || t || w.focus.checks[e], n, () => {
+		on(!Dt || t || w.focus.checks[e], n, () => {
 			T((t) => t.focus ? {
 				...t,
 				focus: {
@@ -12152,12 +12617,12 @@ function rn({ records: e, weeklyNotes: t = {}, onSaveNote: n, plan: r, accounts:
 						[e]: !1
 					}
 				}
-			} : t), rn([e]), nt(`已刷新 ${f[e].length} 项${Ot[e]}，变化说明已保留，待核对。`);
+			} : t), $t([e]), Ye(`已刷新 ${f[e].length} 项${Ot[e]}，变化说明已保留，待核对。`);
 		});
 	}
-	function wn() {
-		if (xt) return nt("历史修订使用原周关键事项，不带入本周清单。");
-		un(!Dt || Object.values(w.focus?.checks ?? {}).some(Boolean), "刷新会带入当前模块数据并重新核对，变化说明保留。历史复盘请确认这些数据属于该截至日。", () => {
+	function En() {
+		if (xt) return Ye("历史修订使用原周关键事项，不带入本周清单。");
+		on(!Dt || Object.values(w.focus?.checks ?? {}).some(Boolean), "刷新会带入当前模块数据并重新核对，变化说明保留。历史复盘请确认这些数据属于该截至日。", () => {
 			let e = be(f);
 			e.notes = { ...w.focus?.notes }, w.investments && (e.holdings = me(w.investments));
 			let t = (e) => e.reduce((e, t) => e + Math.round(t.amount * 100), 0) / 100;
@@ -12169,18 +12634,18 @@ function rn({ records: e, weeklyNotes: t = {}, onSaveNote: n, plan: r, accounts:
 					otherAssets: t(e.assets),
 					debt: t(e.debts)
 				}
-			}), rn([
+			}), $t([
 				"projects",
 				"bills",
 				"balance"
 			]);
 		});
 	}
-	function Tn() {
-		if (xt) return nt("历史修订使用原周资产负债，不带入本周余额。");
+	function Dn() {
+		if (xt) return Ye("历史修订使用原周资产负债，不带入本周余额。");
 		if (!w.focus) return;
 		let { assets: e, debts: t } = f, n = JSON.stringify([w.focus.assets, w.focus.debts]) !== JSON.stringify([e, t]);
-		un(!Dt || n || w.focus.checks.balance, "用当前资产负债表替换本期补录资产和负债明细？未保存的金额会被替换，变化说明和其他模块保留。", () => {
+		on(!Dt || n || w.focus.checks.balance, "用当前资产负债表替换本期补录资产和负债明细？未保存的金额会被替换，变化说明和其他模块保留。", () => {
 			let n = (e) => e.reduce((e, t) => e + Math.round(t.amount * 100), 0) / 100;
 			T((r) => r.focus ? {
 				...r,
@@ -12199,11 +12664,11 @@ function rn({ records: e, weeklyNotes: t = {}, onSaveNote: n, plan: r, accounts:
 					otherAssets: n(e),
 					debt: n(t)
 				}
-			} : r), rn(["balance"]), nt(`已刷新 ${e.length} 项补录资产、${t.length} 项负债及合计，待核对。`);
+			} : r), $t(["balance"]), Ye(`已刷新 ${e.length} 项补录资产、${t.length} 项负债及合计，待核对。`);
 		});
 	}
-	function En() {
-		un(!0, "将重新带入当前账户、投资、项目、账单、资产负债及目标余额，并重置核对。已填收支不变，是否继续？", () => {
+	function On() {
+		on(!0, "将重新带入当前账户、投资、项目、账单、资产负债及目标余额，并重置核对。已填收支不变，是否继续？", () => {
 			let e = te(w.type, w.end, w.monthStartDay ?? 1);
 			T({
 				...w,
@@ -12215,8 +12680,8 @@ function rn({ records: e, weeklyNotes: t = {}, onSaveNote: n, plan: r, accounts:
 			}), Me(c), ie(!1), we(!1), ke(!1), z(l);
 		});
 	}
-	function Dn(e) {
-		qe(e.id), De(!0);
+	function kn(e) {
+		Ke(e.id), De(!0);
 		let t = u.findLast((t) => t.published && !t.module && t.reviewId === e.id && t.after.financeReviews?.some((t) => t.id === e.id && t.savedAt === e.savedAt))?.after;
 		ne(e.type === "week" ? e : null);
 		let n = structuredClone(e), r = Object.fromEntries(Object.keys(Ot).map((e) => [e, t ? Mt(t, e) : ""]));
@@ -12231,10 +12696,10 @@ function rn({ records: e, weeklyNotes: t = {}, onSaveNote: n, plan: r, accounts:
 				...a
 			}, O(o);
 		}
-		T(n), dn(), ie(!1), ae(!1), j(!1), we(!!n.accounts), ke(!!n.investments), Me(t ? Ut(t) : ""), z(r), Ue("entry"), nt("");
+		T(n), sn(), ie(!1), ae(!1), j(!1), we(!!n.accounts), ke(!!n.investments), Me(t ? Ut(t) : ""), z(r), Ue("entry"), Ye("");
 	}
-	function On() {
-		un(!0, `${Be} 仅用当前看板替换上述模块的复盘明细，是否继续？`, () => {
+	function An() {
+		on(!0, `${Re} 仅用当前看板替换上述模块的复盘明细，是否继续？`, () => {
 			let e = (e) => Ie.includes(e), t = {
 				...w,
 				balances: { ...w.balances }
@@ -12245,10 +12710,10 @@ function rn({ records: e, weeklyNotes: t = {}, onSaveNote: n, plan: r, accounts:
 				...r,
 				checks: { ...r.checks },
 				holdings: t.investments ? me(t.investments) : r.holdings
-			}, e("projects") && (t.focus.projects = n.projects, t.focus.checks.projects = !1), e("bills") && (t.focus.bills = n.bills, t.focus.checks.bills = !1), e("balance") && (t.focus.assets = n.assets, t.focus.debts = n.debts, t.focus.checks.balance = !1, t.balances.otherAssets = n.assets.reduce((e, t) => e + Math.round(t.amount * 100), 0) / 100, t.balances.debt = n.debts.reduce((e, t) => e + Math.round(t.amount * 100), 0) / 100), T(t), ie(!1), rn(Ie), nt("已带入变化的模块，请核对后保存。其他模块的输入已保留。");
+			}, e("projects") && (t.focus.projects = n.projects, t.focus.checks.projects = !1), e("bills") && (t.focus.bills = n.bills, t.focus.checks.bills = !1), e("balance") && (t.focus.assets = n.assets, t.focus.debts = n.debts, t.focus.checks.balance = !1, t.balances.otherAssets = n.assets.reduce((e, t) => e + Math.round(t.amount * 100), 0) / 100, t.balances.debt = n.debts.reduce((e, t) => e + Math.round(t.amount * 100), 0) / 100), T(t), ie(!1), $t(Ie), Ye("已带入变化的模块，请核对后保存。其他模块的输入已保留。");
 		});
 	}
-	function kn(e) {
+	function W(e) {
 		let t = me(e);
 		ke(!1), ie(!1), T({
 			...w,
@@ -12267,10 +12732,10 @@ function rn({ records: e, weeklyNotes: t = {}, onSaveNote: n, plan: r, accounts:
 			} : void 0
 		});
 	}
-	function An() {
+	function jn() {
 		if (!w.focus) return;
 		let e = w.focus;
-		un(w.balances.otherAssets !== null || w.balances.debt !== null, "将以快照中的补录资产、负债合计替换这两项本期余额，现金和证券账户总资产不变。", () => {
+		on(w.balances.otherAssets !== null || w.balances.debt !== null, "将以快照中的补录资产、负债合计替换这两项本期余额，现金和证券账户总资产不变。", () => {
 			let t = (e) => e.reduce((e, t) => e + Math.round(t.amount * 100), 0) / 100;
 			T({
 				...w,
@@ -12282,32 +12747,32 @@ function rn({ records: e, weeklyNotes: t = {}, onSaveNote: n, plan: r, accounts:
 			});
 		});
 	}
-	function jn() {
-		if (p.some((e) => e.budgets.some((e) => e.reviewPeriod && e.actual !== 0 && e.reviewPeriod.start <= w.end && e.reviewPeriod.end >= w.start))) {
-			nt("本期已有未标具体日期的周复盘汇总。请修订原复盘或补齐日期后核对，不能用仅有日期的明细覆盖这些金额。");
-			return;
-		}
-		un(w.income !== null || I.some((e) => e.flow === "expense" && w.amounts[e.id] !== null), "将替换本期收入和消费金额，投资与应急划拨、事项说明保持不变。是否继续？", () => {
-			T(ut(w, kt.rows)), ce(!1), ae(!0), oe(Rt), j(!1), nt("已按日期带入收支，请核对本期完整性后保存。");
-		});
-	}
 	function Mn() {
-		un(w.income !== null, "以本期带日期的工资和其他到账替换收入合计，支出、划拨及说明不变。是否继续？", () => {
-			T(dt(w, Bt)), ce(!0), ue(Vt), P(!1);
-		});
-	}
-	function Nn(e, t, n) {
-		if (h(e, t, n), xt) {
-			Pn();
+		if (p.some((e) => e.budgets.some((e) => e.reviewPeriod && e.actual !== 0 && e.reviewPeriod.start <= w.end && e.reviewPeriod.end >= w.start))) {
+			Ye("本期已有未标具体日期的周复盘汇总。请修订原复盘或补齐日期后核对，不能用仅有日期的明细覆盖这些金额。");
 			return;
 		}
-		!zt && (se || !w.incomeLedger && (w.income === null || w.income === 0)) && (ce(!0), ue(""), P(!1)), nt("收入已保存到账本。未联动的手填金额或历史快照保留；需更新时请带入本期收入。");
+		on(w.income !== null || I.some((e) => e.flow === "expense" && w.amounts[e.id] !== null), "将替换本期收入和消费金额，投资与应急划拨、事项说明保持不变。是否继续？", () => {
+			T(dt(w, kt.rows)), ce(!1), ae(!0), oe(Rt), j(!1), Ye("已按日期带入收支，请核对本期完整性后保存。");
+		});
 	}
-	function Pn() {
+	function Nn() {
+		on(w.income !== null, "以本期带日期的工资和其他到账替换收入合计，支出、划拨及说明不变。是否继续？", () => {
+			T(ft(w, Bt)), ce(!0), ue(Vt), P(!1);
+		});
+	}
+	function Pn(e, t, n) {
+		if (h(e, t, n), xt) {
+			Fn();
+			return;
+		}
+		!zt && (se || !w.incomeLedger && (w.income === null || w.income === 0)) && (ce(!0), ue(""), P(!1)), Ye("收入已保存到账本。未联动的手填金额或历史快照保留；需更新时请带入本期收入。");
+	}
+	function Fn() {
 		T((e) => ({
 			...e,
 			ledger: void 0
-		})), ae(!1), ce(!0), ue(""), P(!1), nt("原周收入明细已更新，请核对收入合计后提交。其他分类不变。");
+		})), ae(!1), ce(!0), ue(""), P(!1), Ye("原周收入明细已更新，请核对收入合计后提交。其他分类不变。");
 	}
 	return /* @__PURE__ */ (0, b.jsxs)("div", {
 		className: "finance-review",
@@ -12318,7 +12783,7 @@ function rn({ records: e, weeklyNotes: t = {}, onSaveNote: n, plan: r, accounts:
 				"aria-labelledby": "review-result-title",
 				"aria-describedby": "review-result-message",
 				onCancel: (e) => {
-					e.preventDefault(), cn();
+					e.preventDefault(), nn();
 				},
 				children: [
 					/* @__PURE__ */ (0, b.jsx)("h3", {
@@ -12335,15 +12800,15 @@ function rn({ records: e, weeklyNotes: t = {}, onSaveNote: n, plan: r, accounts:
 							type: "button",
 							className: "primary-button",
 							autoFocus: !0,
-							onClick: cn,
+							onClick: nn,
 							children: ct?.hasField ? "前往检查" : "知道了"
 						})
 					}),
-					St && Ie.length > 0 && ct?.message === Be && /* @__PURE__ */ (0, b.jsx)("button", {
+					St && Ie.length > 0 && ct?.message === Re && /* @__PURE__ */ (0, b.jsx)("button", {
 						type: "button",
 						className: "secondary-button",
 						onClick: () => {
-							cn(), On();
+							nn(), An();
 						},
 						children: "只带入变化的模块"
 					})
@@ -12375,7 +12840,7 @@ function rn({ records: e, weeklyNotes: t = {}, onSaveNote: n, plan: r, accounts:
 							className: "primary-button",
 							onClick: () => {
 								let e = pt?.action;
-								mt(null), e && ln(e);
+								mt(null), e && rn(e);
 							},
 							children: "确认"
 						})]
@@ -12390,22 +12855,22 @@ function rn({ records: e, weeklyNotes: t = {}, onSaveNote: n, plan: r, accounts:
 					children: [
 						/* @__PURE__ */ (0, b.jsx)("button", {
 							type: "button",
-							className: He === "entry" ? "active" : "",
-							"aria-pressed": He === "entry",
+							className: Ve === "entry" ? "active" : "",
+							"aria-pressed": Ve === "entry",
 							onClick: () => Ue("entry"),
 							children: "更新数据"
 						}),
 						/* @__PURE__ */ (0, b.jsx)("button", {
 							type: "button",
-							className: He === "report" ? "active" : "",
-							"aria-pressed": He === "report",
+							className: Ve === "report" ? "active" : "",
+							"aria-pressed": Ve === "report",
 							onClick: () => Ue("report"),
 							children: "前后对比"
 						}),
 						/* @__PURE__ */ (0, b.jsx)("button", {
 							type: "button",
-							className: He === "monthly" ? "active" : "",
-							"aria-pressed": He === "monthly",
+							className: Ve === "monthly" ? "active" : "",
+							"aria-pressed": Ve === "monthly",
 							onClick: () => Ue("monthly"),
 							children: "月度复盘"
 						})
@@ -12416,20 +12881,20 @@ function rn({ records: e, weeklyNotes: t = {}, onSaveNote: n, plan: r, accounts:
 						/* @__PURE__ */ (0, b.jsx)("button", {
 							className: "secondary-button",
 							type: "button",
-							onClick: Sn,
+							onClick: wn,
 							children: "下载模板"
 						}),
 						/* @__PURE__ */ (0, b.jsx)("button", {
 							className: "secondary-button",
 							type: "button",
-							onClick: () => it.current?.click(),
+							onClick: () => B.current?.click(),
 							children: "导入复盘"
 						}),
 						/* @__PURE__ */ (0, b.jsx)("button", {
 							className: "secondary-button",
 							type: "button",
 							disabled: !e.length,
-							onClick: () => en("finance-reviews.json", JSON.stringify({
+							onClick: () => gn("finance-reviews.json", JSON.stringify({
 								app: "personal-finance-review",
 								version: 1,
 								records: e
@@ -12438,13 +12903,13 @@ function rn({ records: e, weeklyNotes: t = {}, onSaveNote: n, plan: r, accounts:
 						}),
 						/* @__PURE__ */ (0, b.jsx)("input", {
 							className: "visually-hidden",
-							ref: it,
+							ref: B,
 							type: "file",
 							accept: ".json,application/json",
 							"aria-label": "导入周期复盘文件",
 							onChange: (e) => {
 								let t = e.target.files?.[0];
-								t && vn(t);
+								t && yn(t);
 							}
 						})
 					]
@@ -12455,35 +12920,35 @@ function rn({ records: e, weeklyNotes: t = {}, onSaveNote: n, plan: r, accounts:
 				role: "status",
 				children: Je
 			}),
-			He === "monthly" && /* @__PURE__ */ (0, b.jsx)($t, {
+			Ve === "monthly" && /* @__PURE__ */ (0, b.jsx)(hn, {
 				records: e,
 				updates: u,
 				today: C,
 				projects: f.projects,
 				onSave: (t) => {
-					un(e.some((e) => e.id === t.id), "该账期已有月度报告，是否按最新周复盘更新？旧版本将保留在历史中。", () => {
-						ee(Re(e, t), {
+					on(e.some((e) => e.id === t.id), "该账期已有月度报告，是否按最新周复盘更新？旧版本将保留在历史中。", () => {
+						ee(ze(e, t), {
 							record: t,
 							publish: !1,
 							sourceSignature: c
-						}), qe(t.id), nt("月度复盘已保存，未重复写入账本，周复盘与历史版本保留。"), ft({
+						}), Ke(t.id), Ye("月度复盘已保存，未重复写入账本，周复盘与历史版本保留。"), lt({
 							title: "保存并更新完毕",
 							message: "月度复盘已按10号账期汇总保存，没有重复记账。"
 						});
 					});
 				}
 			}),
-			He === "entry" && /* @__PURE__ */ (0, b.jsxs)("form", {
+			Ve === "entry" && /* @__PURE__ */ (0, b.jsxs)("form", {
 				noValidate: !0,
 				onSubmit: (e) => {
 					e.preventDefault();
 					let t = e.currentTarget.querySelector("input:invalid,select:invalid,textarea:invalid");
 					if (t) {
 						let e = t.getAttribute("aria-label") || t.labels?.[0]?.textContent?.trim() || "复盘字段";
-						sn(/* @__PURE__ */ Error(`${e}：${t.type === "checkbox" ? "请勾选确认。" : t.validationMessage}`), t);
+						tn(/* @__PURE__ */ Error(`${e}：${t.type === "checkbox" ? "请勾选确认。" : t.validationMessage}`), t);
 						return;
 					}
-					pn();
+					ln();
 				},
 				children: [
 					/* @__PURE__ */ (0, b.jsx)("div", {
@@ -12496,24 +12961,24 @@ function rn({ records: e, weeklyNotes: t = {}, onSaveNote: n, plan: r, accounts:
 						] }), /* @__PURE__ */ (0, b.jsx)("button", {
 							type: "button",
 							className: "secondary-button",
-							onClick: () => fn("week", C),
+							onClick: () => cn("week", C),
 							children: "退出修订，返回本周"
 						})] }) : /* @__PURE__ */ (0, b.jsxs)(b.Fragment, { children: [/* @__PURE__ */ (0, b.jsxs)("span", { children: ["当前看板截至：", s || "尚未整期更新"] }), /* @__PURE__ */ (0, b.jsx)("button", {
 							type: "button",
 							className: "secondary-button",
-							onClick: En,
+							onClick: On,
 							children: "重新带入当前模块"
 						})] })
 					}),
 					St && Ie.length > 0 && /* @__PURE__ */ (0, b.jsxs)("div", {
 						role: "alert",
 						children: [
-							Be,
+							Re,
 							" ",
 							/* @__PURE__ */ (0, b.jsx)("button", {
 								type: "button",
 								className: "secondary-button",
-								onClick: On,
+								onClick: An,
 								children: "只带入变化的模块"
 							})
 						]
@@ -12526,7 +12991,7 @@ function rn({ records: e, weeklyNotes: t = {}, onSaveNote: n, plan: r, accounts:
 								children: [/* @__PURE__ */ (0, b.jsx)("span", { children: "复盘周期" }), /* @__PURE__ */ (0, b.jsx)("select", {
 									disabled: !!E,
 									value: w.type,
-									onChange: (e) => e.target.value === "month" ? Ue("monthly") : fn(e.target.value),
+									onChange: (e) => e.target.value === "month" ? Ue("monthly") : cn(e.target.value),
 									children: Object.entries(de).map(([e, t]) => /* @__PURE__ */ (0, b.jsx)("option", {
 										value: e,
 										children: t
@@ -12541,7 +13006,7 @@ function rn({ records: e, weeklyNotes: t = {}, onSaveNote: n, plan: r, accounts:
 									readOnly: !!E,
 									value: w.end,
 									onInput: (e) => {
-										!E && e.currentTarget.validity.valid && e.currentTarget.value && e.currentTarget.value !== w.end && fn(w.type, e.currentTarget.value);
+										!E && e.currentTarget.validity.valid && e.currentTarget.value && e.currentTarget.value !== w.end && cn(w.type, e.currentTarget.value);
 									}
 								})]
 							}),
@@ -12556,7 +13021,7 @@ function rn({ records: e, weeklyNotes: t = {}, onSaveNote: n, plan: r, accounts:
 									value: w.income ?? "",
 									onChange: (e) => T({
 										...w,
-										income: tn(e.target.value)
+										income: _n(e.target.value)
 									})
 								})]
 							})
@@ -12590,7 +13055,7 @@ function rn({ records: e, weeklyNotes: t = {}, onSaveNote: n, plan: r, accounts:
 							children: [/* @__PURE__ */ (0, b.jsx)("button", {
 								type: "button",
 								className: "primary-button",
-								onClick: hn,
+								onClick: dn,
 								children: "保存并更新说明"
 							}), /* @__PURE__ */ (0, b.jsx)("button", {
 								type: "button",
@@ -12605,7 +13070,7 @@ function rn({ records: e, weeklyNotes: t = {}, onSaveNote: n, plan: r, accounts:
 						children: [/* @__PURE__ */ (0, b.jsx)("span", { children: "月度起算日" }), /* @__PURE__ */ (0, b.jsxs)("select", {
 							"aria-label": "月度起算日",
 							value: w.monthStartDay ?? 1,
-							onChange: (e) => fn(w.type, w.end, Number(e.target.value)),
+							onChange: (e) => cn(w.type, w.end, Number(e.target.value)),
 							children: [/* @__PURE__ */ (0, b.jsx)("option", {
 								value: "10",
 								children: "每月10日至下月9日"
@@ -12638,7 +13103,7 @@ function rn({ records: e, weeklyNotes: t = {}, onSaveNote: n, plan: r, accounts:
 									value: Jt?.id ?? "",
 									onChange: (e) => {
 										let t = e.target.value;
-										un(pe, "切换月份会放弃尚未保存的收入输入，是否继续？", () => {
+										on(pe, "切换月份会放弃尚未保存的收入输入，是否继续？", () => {
 											_e(t), he(!1);
 										});
 									},
@@ -12657,9 +13122,9 @@ function rn({ records: e, weeklyNotes: t = {}, onSaveNote: n, plan: r, accounts:
 								flow: "income",
 								month: Jt,
 								entries: m,
-								onSave: Nn,
+								onSave: Pn,
 								onDelete: (e) => {
-									g(e), xt && Pn();
+									g(e), xt && Fn();
 								},
 								onDirtyChange: he
 							}, `${w.start}:${w.end}:${Jt.id}:${ve}`) : /* @__PURE__ */ (0, b.jsxs)("p", { children: ["该日期尚无月份账本。", /* @__PURE__ */ (0, b.jsx)("button", {
@@ -12684,7 +13149,7 @@ function rn({ records: e, weeklyNotes: t = {}, onSaveNote: n, plan: r, accounts:
 										type: "button",
 										className: "secondary-button",
 										disabled: zt || se,
-										onClick: Mn,
+										onClick: Nn,
 										children: "带入本期收入"
 									}), !zt && (se || w.incomeLedger) && /* @__PURE__ */ (0, b.jsx)("button", {
 										type: "button",
@@ -12710,7 +13175,7 @@ function rn({ records: e, weeklyNotes: t = {}, onSaveNote: n, plan: r, accounts:
 							}),
 							/* @__PURE__ */ (0, b.jsx)("div", {
 								className: "data-actions",
-								children: _n("income")
+								children: pn("income")
 							})
 						]
 					}),
@@ -12761,7 +13226,7 @@ function rn({ records: e, weeklyNotes: t = {}, onSaveNote: n, plan: r, accounts:
 										/* @__PURE__ */ (0, b.jsx)("td", { children: e.count ? R(e.other) : "未登记" }),
 										/* @__PURE__ */ (0, b.jsx)("td", { children: e.count ? R(e.spending) : "未登记" }),
 										/* @__PURE__ */ (0, b.jsx)("td", { children: e.count ? R(e.surplus) : "未登记" }),
-										/* @__PURE__ */ (0, b.jsx)("td", { children: e.surplusDelta === null ? "无同天数基准" : nn(e.surplusDelta) })
+										/* @__PURE__ */ (0, b.jsx)("td", { children: e.surplusDelta === null ? "无同天数基准" : vn(e.surplusDelta) })
 									] }, e.start)) })]
 								})
 							}),
@@ -12828,7 +13293,7 @@ function rn({ records: e, weeklyNotes: t = {}, onSaveNote: n, plan: r, accounts:
 									children: "负数表示已标日期净额高于月度净额，需核对退款或月度金额；未确认到账的工资规划也不计入本期。"
 								})
 							] }),
-							/* @__PURE__ */ (0, b.jsx)(an, { rows: kt.rows }),
+							/* @__PURE__ */ (0, b.jsx)(bn, { rows: kt.rows }),
 							/* @__PURE__ */ (0, b.jsxs)("div", {
 								className: "review-toolbar",
 								children: [/* @__PURE__ */ (0, b.jsx)("span", {
@@ -12840,7 +13305,7 @@ function rn({ records: e, weeklyNotes: t = {}, onSaveNote: n, plan: r, accounts:
 										type: "button",
 										className: "secondary-button",
 										disabled: k || kt.unassigned.length > 0,
-										onClick: jn,
+										onClick: Mn,
 										children: "带入并联动本期收支"
 									}), zt && /* @__PURE__ */ (0, b.jsx)("button", {
 										type: "button",
@@ -12869,9 +13334,9 @@ function rn({ records: e, weeklyNotes: t = {}, onSaveNote: n, plan: r, accounts:
 					w.type === "month" && /* @__PURE__ */ (0, b.jsxs)("label", {
 						className: "field",
 						children: [/* @__PURE__ */ (0, b.jsx)("span", { children: "月预算口径" }), /* @__PURE__ */ (0, b.jsxs)("select", {
-							value: w.budget?.mode ?? B,
+							value: w.budget?.mode ?? rt,
 							onChange: (e) => {
-								rt(e.target.value), T({
+								it(e.target.value), T({
 									...w,
 									budget: void 0
 								});
@@ -12904,7 +13369,7 @@ function rn({ records: e, weeklyNotes: t = {}, onSaveNote: n, plan: r, accounts:
 										onChange: (e) => {
 											if (!e.target.value) return;
 											let t = D[Number(e.target.value)];
-											un(!0, "仅替换这张表的金额和备注，提交前不会改账。", () => {
+											on(!0, "仅替换这张表的金额和备注，提交前不会改账。", () => {
 												T((e) => ({
 													...e,
 													amounts: { ...t.amounts },
@@ -12958,7 +13423,7 @@ function rn({ records: e, weeklyNotes: t = {}, onSaveNote: n, plan: r, accounts:
 												} : {},
 												amounts: {
 													...w.amounts,
-													[e.id]: tn(t.target.value)
+													[e.id]: _n(t.target.value)
 												}
 											})
 										}) }),
@@ -13013,7 +13478,7 @@ function rn({ records: e, weeklyNotes: t = {}, onSaveNote: n, plan: r, accounts:
 											z((e) => ({
 												...e,
 												spending: l.spending
-											})), nt("已核对本周账本，请保存支出。");
+											})), Ye("已核对本周账本，请保存支出。");
 										},
 										children: "已核对，保留本次修订"
 									})
@@ -13069,19 +13534,19 @@ function rn({ records: e, weeklyNotes: t = {}, onSaveNote: n, plan: r, accounts:
 							}),
 							/* @__PURE__ */ (0, b.jsx)("div", {
 								className: "data-actions",
-								children: _n("spending")
+								children: pn("spending")
 							})
 						]
 					}),
-					/* @__PURE__ */ (0, b.jsx)($e, {
+					/* @__PURE__ */ (0, b.jsx)(et, {
 						value: w.investments,
-						onChange: kn,
+						onChange: W,
 						confirmed: Oe,
 						onConfirm: ke,
 						onOpen: () => v("investment"),
-						saveAction: _n("investments")
+						saveAction: pn("investments")
 					}),
-					/* @__PURE__ */ (0, b.jsx)(Qe, {
+					/* @__PURE__ */ (0, b.jsx)($e, {
 						focus: w.focus,
 						asOf: w.end,
 						live: Dt,
@@ -13098,13 +13563,13 @@ function rn({ records: e, weeklyNotes: t = {}, onSaveNote: n, plan: r, accounts:
 								}
 							});
 						},
-						onRefresh: wn,
-						onRefreshProjects: () => Cn("projects"),
-						onRefreshBills: () => Cn("bills"),
-						onRefreshBalance: Tn,
+						onRefresh: En,
+						onRefreshProjects: () => Tn("projects"),
+						onRefreshBills: () => Tn("bills"),
+						onRefreshBalance: Dn,
 						onOpen: v,
-						onUseBalances: An,
-						saveAction: (e) => _n(e)
+						onUseBalances: jn,
+						saveAction: (e) => pn(e)
 					}),
 					/* @__PURE__ */ (0, b.jsxs)("section", {
 						"aria-labelledby": "review-accounts-title",
@@ -13119,7 +13584,7 @@ function rn({ records: e, weeklyNotes: t = {}, onSaveNote: n, plan: r, accounts:
 								className: "secondary-button",
 								type: "button",
 								disabled: !i.length,
-								onClick: xn,
+								onClick: Cn,
 								children: "带入账户管理余额"
 							})]
 						}), w.accounts ? /* @__PURE__ */ (0, b.jsxs)(b.Fragment, { children: [
@@ -13158,19 +13623,19 @@ function rn({ records: e, weeklyNotes: t = {}, onSaveNote: n, plan: r, accounts:
 												required: !0,
 												"aria-label": `${e.name}复盘期末余额`,
 												value: e.balance ?? "",
-												onChange: (t) => bn(e.id, { balance: tn(t.target.value) })
+												onChange: (t) => Sn(e.id, { balance: _n(t.target.value) })
 											}) }),
 											/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)("input", {
 												type: "checkbox",
 												"aria-label": `${e.name}计入个人现金`,
 												checked: e.included,
-												onChange: (t) => bn(e.id, { included: t.target.checked })
+												onChange: (t) => Sn(e.id, { included: t.target.checked })
 											}) }),
 											/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)("input", {
 												type: "text",
 												"aria-label": `${e.name}本期变动说明`,
 												value: e.note,
-												onChange: (t) => bn(e.id, { note: t.target.value })
+												onChange: (t) => Sn(e.id, { note: t.target.value })
 											}) })
 										] }, e.id)) }),
 										/* @__PURE__ */ (0, b.jsx)("tfoot", { children: /* @__PURE__ */ (0, b.jsxs)("tr", { children: [/* @__PURE__ */ (0, b.jsx)("th", { children: "个人现金合计" }), /* @__PURE__ */ (0, b.jsx)("td", {
@@ -13186,7 +13651,7 @@ function rn({ records: e, weeklyNotes: t = {}, onSaveNote: n, plan: r, accounts:
 									type: "checkbox",
 									checked: Ce,
 									onChange: (e) => we(e.target.checked)
-								}), "已核对本期期末账户余额"] }), _n("accounts")]
+								}), "已核对本期期末账户余额"] }), pn("accounts")]
 							})
 						] }) : /* @__PURE__ */ (0, b.jsx)("p", {
 							className: "review-caption",
@@ -13235,7 +13700,7 @@ function rn({ records: e, weeklyNotes: t = {}, onSaveNote: n, plan: r, accounts:
 							}),
 							/* @__PURE__ */ (0, b.jsx)("div", {
 								className: "data-actions",
-								children: _n("goals")
+								children: pn("goals")
 							})
 						]
 					}),
@@ -13256,7 +13721,7 @@ function rn({ records: e, weeklyNotes: t = {}, onSaveNote: n, plan: r, accounts:
 									...w,
 									balances: {
 										...w.balances,
-										[e]: tn(t.target.value)
+										[e]: _n(t.target.value)
 									}
 								})
 							})]
@@ -13319,7 +13784,7 @@ function rn({ records: e, weeklyNotes: t = {}, onSaveNote: n, plan: r, accounts:
 									w.type !== "week" && /* @__PURE__ */ (0, b.jsx)("button", {
 										className: "secondary-button",
 										type: "button",
-										onClick: yn,
+										onClick: xn,
 										children: "从已有记录汇总"
 									})
 								]
@@ -13333,7 +13798,7 @@ function rn({ records: e, weeklyNotes: t = {}, onSaveNote: n, plan: r, accounts:
 				role: "status",
 				children: S
 			}),
-			He === "report" && (!V || !H ? /* @__PURE__ */ (0, b.jsx)("p", { children: "尚无复盘记录。" }) : /* @__PURE__ */ (0, b.jsxs)("section", {
+			Ve === "report" && (!V || !H ? /* @__PURE__ */ (0, b.jsx)("p", { children: "尚无复盘记录。" }) : /* @__PURE__ */ (0, b.jsxs)("section", {
 				"aria-label": "周期对比报告",
 				children: [
 					gt && /* @__PURE__ */ (0, b.jsx)("p", {
@@ -13348,7 +13813,7 @@ function rn({ records: e, weeklyNotes: t = {}, onSaveNote: n, plan: r, accounts:
 							children: [/* @__PURE__ */ (0, b.jsx)("span", { children: "报告期间" }), /* @__PURE__ */ (0, b.jsx)("select", {
 								"aria-label": "报告期间",
 								value: V.id,
-								onChange: (e) => qe(e.target.value),
+								onChange: (e) => Ke(e.target.value),
 								children: e.map((e) => /* @__PURE__ */ (0, b.jsxs)("option", {
 									value: e.id,
 									children: [
@@ -13366,13 +13831,13 @@ function rn({ records: e, weeklyNotes: t = {}, onSaveNote: n, plan: r, accounts:
 								/* @__PURE__ */ (0, b.jsx)("button", {
 									className: "secondary-button",
 									type: "button",
-									onClick: () => un(on, "修订会替换当前未保存的输入，是否继续？", () => Dn(V)),
+									onClick: () => on(en, "修订会替换当前未保存的输入，是否继续？", () => kn(V)),
 									children: "修订本期"
 								}),
 								/* @__PURE__ */ (0, b.jsx)("button", {
 									className: "secondary-button",
 									type: "button",
-									onClick: () => en(`finance-${V.type}-${V.start}.md`, Xe(V, e, f.projects), "text/markdown;charset=utf-8"),
+									onClick: () => gn(`finance-${V.type}-${V.start}.md`, [Ze(V, e, f.projects), V.monthlyModules ? an(V.monthlyModules, U?.modules ?? {}, V, U ?? V) : ""].filter(Boolean).join("\n\n"), "text/markdown;charset=utf-8"),
 									children: "下载报告"
 								}),
 								/* @__PURE__ */ (0, b.jsx)("button", {
@@ -13387,7 +13852,7 @@ function rn({ records: e, weeklyNotes: t = {}, onSaveNote: n, plan: r, accounts:
 					}),
 					/* @__PURE__ */ (0, b.jsx)("p", {
 						className: "review-caption",
-						children: H.previous ? `对比上期：${H.previous.start} 至 ${H.previous.end}` : "首次基准，暂无上期对比"
+						children: H.previous ? `对比上期：${H.previous.start} 至 ${H.previous.end}` : U ? "收支暂无已存上期月报；模块按保存时的上账期快照比较。" : "首次基准，暂无上期对比"
 					}),
 					V.type === "week" && V.overallChange && /* @__PURE__ */ (0, b.jsxs)("section", {
 						"aria-label": "整体变化说明情况",
@@ -13406,7 +13871,7 @@ function rn({ records: e, weeklyNotes: t = {}, onSaveNote: n, plan: r, accounts:
 					V.incomeLedger && /* @__PURE__ */ (0, b.jsxs)(b.Fragment, { children: [/* @__PURE__ */ (0, b.jsx)("p", {
 						className: "review-caption",
 						children: "收入来源：保存时的到账明细快照"
-					}), /* @__PURE__ */ (0, b.jsx)(an, { rows: V.incomeLedger })] }),
+					}), /* @__PURE__ */ (0, b.jsx)(bn, { rows: V.incomeLedger })] }),
 					V.ledger && /* @__PURE__ */ (0, b.jsxs)(b.Fragment, { children: [/* @__PURE__ */ (0, b.jsxs)("p", {
 						className: "review-caption",
 						children: [
@@ -13414,18 +13879,18 @@ function rn({ records: e, weeklyNotes: t = {}, onSaveNote: n, plan: r, accounts:
 							V.ledger.length,
 							" 笔"
 						]
-					}), /* @__PURE__ */ (0, b.jsx)(an, { rows: V.ledger })] }),
+					}), /* @__PURE__ */ (0, b.jsx)(bn, { rows: V.ledger })] }),
 					/* @__PURE__ */ (0, b.jsxs)("div", {
 						className: "review-metrics",
 						children: [
 							/* @__PURE__ */ (0, b.jsxs)("div", { children: [
 								/* @__PURE__ */ (0, b.jsx)("span", { children: "本期收入" }),
 								/* @__PURE__ */ (0, b.jsx)("strong", { children: R(H.totals.income) }),
-								We(V) && /* @__PURE__ */ (0, b.jsxs)("small", { children: [
+								Ge(V) && /* @__PURE__ */ (0, b.jsxs)("small", { children: [
 									"工资 ",
-									R(We(V).filter((e) => e.categoryId === "salary").reduce((e, t) => e + Math.round(t.amount * 100), 0) / 100),
+									R(Ge(V).filter((e) => e.categoryId === "salary").reduce((e, t) => e + Math.round(t.amount * 100), 0) / 100),
 									" · 其他 ",
-									R(We(V).filter((e) => e.categoryId === "otherIncome").reduce((e, t) => e + Math.round(t.amount * 100), 0) / 100)
+									R(Ge(V).filter((e) => e.categoryId === "otherIncome").reduce((e, t) => e + Math.round(t.amount * 100), 0) / 100)
 								] })
 							] }),
 							/* @__PURE__ */ (0, b.jsxs)("div", { children: [
@@ -13437,15 +13902,20 @@ function rn({ records: e, weeklyNotes: t = {}, onSaveNote: n, plan: r, accounts:
 							/* @__PURE__ */ (0, b.jsxs)("div", { children: [
 								/* @__PURE__ */ (0, b.jsx)("span", { children: "期末净资产" }),
 								/* @__PURE__ */ (0, b.jsx)("strong", { children: R(H.totals.netWorth) }),
-								/* @__PURE__ */ (0, b.jsxs)("small", { children: ["较上期余额 ", nn(H.netWorthDelta)] })
+								/* @__PURE__ */ (0, b.jsxs)("small", { children: ["较上期余额 ", vn(H.netWorthDelta)] })
 							] })
 						]
 					}),
-					/* @__PURE__ */ (0, b.jsx)(et, {
+					V.monthlyModules ? /* @__PURE__ */ (0, b.jsx)(mn, {
+						current: V.monthlyModules,
+						previous: U?.modules ?? {},
+						currentRange: V,
+						previousRange: U ?? V
+					}) : /* @__PURE__ */ (0, b.jsx)(tt, {
 						current: V,
 						previous: H.previous
 					}),
-					/* @__PURE__ */ (0, b.jsxs)("section", {
+					!V.monthlyModules && /* @__PURE__ */ (0, b.jsxs)("section", {
 						className: "review-highlights",
 						"aria-label": "本期关键变化",
 						children: [/* @__PURE__ */ (0, b.jsx)("h3", { children: "本期关键变化" }), H.highlights.map((e) => /* @__PURE__ */ (0, b.jsxs)("details", {
@@ -13480,13 +13950,13 @@ function rn({ records: e, weeklyNotes: t = {}, onSaveNote: n, plan: r, accounts:
 									}),
 									/* @__PURE__ */ (0, b.jsx)("td", { children: R(e.amount) }),
 									/* @__PURE__ */ (0, b.jsx)("td", { children: e.previous === null ? "无基准" : R(e.previous) }),
-									/* @__PURE__ */ (0, b.jsx)("td", { children: nn(e.delta) }),
+									/* @__PURE__ */ (0, b.jsx)("td", { children: vn(e.delta) }),
 									/* @__PURE__ */ (0, b.jsx)("td", { children: e.note || "未填写" })
 								] }, e.id)) })]
 							})
 						})]
 					}),
-					H.accountRows.length > 0 && /* @__PURE__ */ (0, b.jsxs)("details", {
+					!V.monthlyModules && H.accountRows.length > 0 && /* @__PURE__ */ (0, b.jsxs)("details", {
 						className: "review-method",
 						"aria-label": "账户余额对比",
 						children: [/* @__PURE__ */ (0, b.jsx)("summary", { children: "账户余额对比" }), /* @__PURE__ */ (0, b.jsx)("div", {
@@ -13507,7 +13977,7 @@ function rn({ records: e, weeklyNotes: t = {}, onSaveNote: n, plan: r, accounts:
 									}),
 									/* @__PURE__ */ (0, b.jsx)("td", { children: e.current === null ? "未记录" : R(e.current) }),
 									/* @__PURE__ */ (0, b.jsx)("td", { children: e.previous === null ? "无基准" : R(e.previous) }),
-									/* @__PURE__ */ (0, b.jsx)("td", { children: nn(e.delta) }),
+									/* @__PURE__ */ (0, b.jsx)("td", { children: vn(e.delta) }),
 									/* @__PURE__ */ (0, b.jsx)("td", { children: e.included === null ? "未记录" : e.included ? "是" : "否" }),
 									/* @__PURE__ */ (0, b.jsxs)("td", { children: [e.note || "未填写", /* @__PURE__ */ (0, b.jsx)("small", { children: e.status })] })
 								] }, e.id)) })]
@@ -13571,7 +14041,7 @@ function rn({ records: e, weeklyNotes: t = {}, onSaveNote: n, plan: r, accounts:
 		]
 	});
 }
-function an({ rows: e }) {
+function bn({ rows: e }) {
 	return /* @__PURE__ */ (0, b.jsxs)("details", {
 		className: "review-method",
 		children: [/* @__PURE__ */ (0, b.jsxs)("summary", { children: [
@@ -13603,7 +14073,7 @@ function an({ rows: e }) {
 }
 //#endregion
 //#region app/weekly-ledger-view.tsx
-function on({ records: e, flow: t, projects: n }) {
+function xn({ records: e, flow: t, projects: n }) {
 	let r = e.filter((e) => e.type === "week").sort((e, t) => e.start.localeCompare(t.start));
 	return /* @__PURE__ */ (0, b.jsxs)("details", {
 		className: "review-method",
@@ -13619,7 +14089,7 @@ function on({ records: e, flow: t, projects: n }) {
 					/* @__PURE__ */ (0, b.jsx)("th", { children: "收支结余" }),
 					/* @__PURE__ */ (0, b.jsx)("th", { children: "口径" })
 				] }) }), /* @__PURE__ */ (0, b.jsx)("tbody", { children: r.map((e, i) => {
-					let a = Be(e, n), o = r[i - 1], s = o ? Be(o, n) : null, c = t === "income" ? a.income : a.spending, l = s ? c - (t === "income" ? s.income : s.spending) : null;
+					let a = Ve(e, n), o = r[i - 1], s = o ? Ve(o, n) : null, c = t === "income" ? a.income : a.spending, l = s ? c - (t === "income" ? s.income : s.spending) : null;
 					return /* @__PURE__ */ (0, b.jsxs)("tr", { children: [
 						/* @__PURE__ */ (0, b.jsxs)("th", { children: [
 							e.start,
@@ -13646,8 +14116,8 @@ function on({ records: e, flow: t, projects: n }) {
 }
 //#endregion
 //#region app/review-overview.tsx
-function sn({ records: e, accounts: t, projects: n, onOpen: r }) {
-	let i = Ve(e), a = i ? Ye(i, e, n) : null, o = Ge(e, n), s = Ue(t ?? i?.accounts ?? [], a?.previous?.accounts), c = (e) => e === null ? "首次基准" : `较上期 ${e > 0 ? "+" : ""}${R(e)}`, l = a && i ? [
+function Sn({ records: e, accounts: t, projects: n, onOpen: r }) {
+	let i = He(e), a = i ? Xe(i, e, n) : null, o = Ke(e, n), s = We(t ?? i?.accounts ?? [], a?.previous?.accounts), c = (e) => e === null ? "首次基准" : `较上期 ${e > 0 ? "+" : ""}${R(e)}`, l = a && i ? [
 		{
 			title: "本周收入",
 			value: a.totals.income,
@@ -13770,7 +14240,7 @@ function sn({ records: e, accounts: t, projects: n, onOpen: r }) {
 }
 //#endregion
 //#region app/review-activity-model.ts
-function cn(e, t = []) {
+function Cn(e, t = []) {
 	let n = e.filter((e) => e.type === "week").map((e) => ({
 		start: e.start,
 		end: e.end,
@@ -13782,7 +14252,7 @@ function cn(e, t = []) {
 	}));
 	for (let e of t) {
 		if (!e.published || e.module !== "spending" || !e.reviewId.startsWith("week:") || !e.moduleDraft?.amounts) continue;
-		let t = e.reviewId.slice(5), r = lt(e.after.monthlyRecords ?? [], e.after.datedEntries ?? [], t, e.asOf).rows;
+		let t = e.reviewId.slice(5), r = ut(e.after.monthlyRecords ?? [], e.after.datedEntries ?? [], t, e.asOf).rows;
 		n.push({
 			start: t,
 			end: e.asOf,
@@ -13797,7 +14267,7 @@ function cn(e, t = []) {
 	for (let e of n.sort((e, t) => e.savedAt.localeCompare(t.savedAt))) r.set(e.start, e);
 	return [...r.values()].sort((e, t) => t.start.localeCompare(e.start));
 }
-function ln(e) {
+function wn(e) {
 	return I.map((t) => {
 		let n = e.amounts[t.id], r = e.ledger.filter((e) => e.flow === "expense" && e.group === t.id), i = r.reduce((e, t) => e + Math.round(t.amount * 100), 0) / 100, a = n === null ? null : Math.round((n - i) * 100) / 100, o = [...new Set(r.map((e) => e.date))].sort();
 		return {
@@ -13812,8 +14282,8 @@ function ln(e) {
 }
 //#endregion
 //#region app/review-activity.tsx
-function un({ records: e, updates: t }) {
-	let [n, r] = (0, _.useState)(""), i = cn(e, t), a = i.find((e) => e.start === n) ?? i[0];
+function Tn({ records: e, updates: t }) {
+	let [n, r] = (0, _.useState)(""), i = Cn(e, t), a = i.find((e) => e.start === n) ?? i[0];
 	return /* @__PURE__ */ (0, b.jsxs)("section", {
 		className: "review-activity",
 		"aria-label": "周复盘项目记录",
@@ -13850,7 +14320,7 @@ function un({ records: e, updates: t }) {
 				/* @__PURE__ */ (0, b.jsx)("th", { children: "本期金额" }),
 				/* @__PURE__ */ (0, b.jsx)("th", { children: "发生时间" }),
 				/* @__PURE__ */ (0, b.jsx)("th", { children: "事项 / 备注" })
-			] }) }), /* @__PURE__ */ (0, b.jsx)("tbody", { children: ln(a).map((e) => /* @__PURE__ */ (0, b.jsxs)("tr", { children: [
+			] }) }), /* @__PURE__ */ (0, b.jsx)("tbody", { children: wn(a).map((e) => /* @__PURE__ */ (0, b.jsxs)("tr", { children: [
 				/* @__PURE__ */ (0, b.jsxs)("th", {
 					scope: "row",
 					children: [e.name, /* @__PURE__ */ (0, b.jsx)("small", { children: e.flow === "transfer" ? "本期净划拨，非消费" : "本期净消费" })]
@@ -13886,37 +14356,37 @@ function un({ records: e, updates: t }) {
 }
 //#endregion
 //#region app/cycle-focus-model.ts
-var dn = [
+var En = [
 	"projects",
 	"bills",
 	"balance",
 	"accounts",
 	"investments"
-], fn = (e, t, n) => ({
+], Dn = (e, t, n) => ({
 	id: e,
 	name: t,
 	fields: n
-}), pn = (e) => e.map((e) => fn(e.id, e.name, {
+}), On = (e) => e.map((e) => Dn(e.id, e.name, {
 	实际: R(e.current),
 	目标: R(e.target),
 	预算日期: e.dueDate || "未填",
 	实际日期: e.actualDate || "未填"
-})), mn = (e, t) => e.map((e) => fn(e.id, e.name, {
+})), kn = (e, t) => e.map((e) => Dn(e.id, e.name, {
 	登记金额: R(e.amount),
 	提醒: e.date || "未填",
 	类型: e.kind,
 	本月缴费: Object.hasOwn(e.payments ?? {}, t.slice(0, 7)) ? e.payments?.[t.slice(0, 7)] || "已缴" : "未标记"
-})), hn = (e, t) => [...e.map((e) => fn("asset:" + e.id, e.name, { 资产: R(e.amount) })), ...t.map((e) => fn("debt:" + e.id, e.name, { 负债: R(e.amount) }))], gn = (e) => e.map((e) => fn(e.id, e.name, { 账户余额: R(e.balance) })), _n = (e) => e.holdings.map((t) => fn(t.id, t.name, { 持仓市值: R(pe(t, e)) }));
-function vn(e, t, n) {
+})), An = (e, t) => [...e.map((e) => Dn("asset:" + e.id, e.name, { 资产: R(e.amount) })), ...t.map((e) => Dn("debt:" + e.id, e.name, { 负债: R(e.amount) }))], W = (e) => e.map((e) => Dn(e.id, e.name, { 账户余额: R(e.balance) })), jn = (e) => e.holdings.map((t) => Dn(t.id, t.name, { 持仓市值: R(pe(t, e)) }));
+function Mn(e, t, n) {
 	switch (e) {
-		case "projects": return pn(t.fundBuckets);
-		case "bills": return mn(t.reminders, n);
-		case "balance": return hn(t.balanceAssets, t.liabilities);
-		case "accounts": return gn(t.accounts);
-		case "investments": return _n(t);
+		case "projects": return On(t.fundBuckets);
+		case "bills": return kn(t.reminders, n);
+		case "balance": return An(t.balanceAssets, t.liabilities);
+		case "accounts": return W(t.accounts);
+		case "investments": return jn(t);
 	}
 }
-function yn(e, t) {
+function Nn(e, t) {
 	let n = [];
 	for (let r of e) {
 		let e = t?.find((e) => e.id === r.id);
@@ -13930,14 +14400,14 @@ function yn(e, t) {
 	for (let r of t ?? []) e.some((e) => e.id === r.id) || n.push(`移出清单：${r.name}`);
 	return n;
 }
-function bn(e, t, n) {
+function Pn(e, t, n) {
 	let r = Pe("month", e, 10), i = [];
-	for (let t of n) if (!(!t.published || t.revisedWeek || !t.reviewId.startsWith("week:") || t.asOf > e)) for (let e of dn) t.module && t.module !== e || i.push({
+	for (let t of n) if (!(!t.published || t.revisedWeek || !t.reviewId.startsWith("week:") || t.asOf > e)) for (let e of En) t.module && t.module !== e || i.push({
 		scope: e,
 		asOf: t.asOf,
 		saved: t.savedAt,
-		rows: vn(e, t.after, t.asOf),
-		before: vn(e, t.before, t.asOf),
+		rows: Mn(e, t.after, t.asOf),
+		before: Mn(e, t.before, t.asOf),
 		note: e === "projects" || e === "bills" || e === "balance" ? t.moduleDraft?.focus?.notes?.[e] : void 0
 	});
 	for (let n of t) {
@@ -13949,12 +14419,12 @@ function bn(e, t, n) {
 			asOf: n.end,
 			saved: n.savedAt
 		}), r = n.focus;
-		r?.checks.projects && t("projects", pn(r.projects), r.notes.projects), r?.checks.bills && t("bills", mn(r.bills, n.end), r.notes.bills), r?.checks.balance && t("balance", hn(r.assets, r.debts), r.notes.balance), n.accounts && t("accounts", gn(n.accounts)), n.investments && t("investments", _n(n.investments));
+		r?.checks.projects && t("projects", On(r.projects), r.notes.projects), r?.checks.bills && t("bills", kn(r.bills, n.end), r.notes.bills), r?.checks.balance && t("balance", An(r.assets, r.debts), r.notes.balance), n.accounts && t("accounts", W(n.accounts)), n.investments && t("investments", jn(n.investments));
 	}
 	i.sort((e, t) => e.asOf.localeCompare(t.asOf) || e.saved.localeCompare(t.saved));
 	let a = [];
 	for (let t = r.start; t <= r.limit;) {
-		let n = Pe("week", t).limit, o = n < r.limit ? n : r.limit, s = dn.map((n) => {
+		let n = Pe("week", t).limit, o = n < r.limit ? n : r.limit, s = En.map((n) => {
 			let r = i.filter((e) => e.scope === n), a = r.filter((e) => e.asOf >= t && e.asOf <= o), s = a.at(-1);
 			if (!s) return {
 				scope: n,
@@ -13964,7 +14434,7 @@ function bn(e, t, n) {
 				asOf: "",
 				comparison: ""
 			};
-			let c = r.filter((e) => e.asOf < t).at(-1), l = c?.rows ?? a.find((e) => e.before)?.before, u = yn(s.rows, l), d = !c && (!l || !u.length), f = d ? yn(s.rows) : u, p = s.note ?? a.filter((e) => e.asOf === s.asOf && e.note !== void 0).at(-1)?.note ?? "";
+			let c = r.filter((e) => e.asOf < t).at(-1), l = c?.rows ?? a.find((e) => e.before)?.before, u = Nn(s.rows, l), d = !c && (!l || !u.length), f = d ? Nn(s.rows) : u, p = s.note ?? a.filter((e) => e.asOf === s.asOf && e.note !== void 0).at(-1)?.note ?? "";
 			return {
 				scope: n,
 				status: d ? "首次基准" : f.length ? "有变化" : "已核对，无变化",
@@ -13989,8 +14459,8 @@ function bn(e, t, n) {
 }
 //#endregion
 //#region app/cycle-focus-history.tsx
-function xn({ today: e, records: t, updates: n, projects: r }) {
-	let { cycle: i, weeks: a } = bn(e, t, n), o = {
+function Fn({ today: e, records: t, updates: n, projects: r }) {
+	let { cycle: i, weeks: a } = Pn(e, t, n), o = {
 		projects: "大花费项目",
 		bills: "账单与订阅",
 		balance: "资产及负债明细",
@@ -14065,7 +14535,7 @@ function xn({ today: e, records: t, updates: n, projects: r }) {
 }
 //#endregion
 //#region app/review-note-model.ts
-function Sn(e, t) {
+function In(e, t) {
 	let n = /* @__PURE__ */ new Map();
 	for (let [e, r] of Object.entries(t)) r.trim() && n.set(e, {
 		start: e,
@@ -14081,7 +14551,7 @@ function Sn(e, t) {
 		end: Pe("week", e.start).limit
 	}));
 }
-function Cn(e) {
+function Ln(e) {
 	if (e === void 0) return {};
 	if (!e || typeof e != "object" || Array.isArray(e)) throw Error("周说明格式无效");
 	let t = {};
@@ -14091,7 +14561,7 @@ function Cn(e) {
 	}
 	return t;
 }
-function wn(e, t, n, r) {
+function Rn(e, t, n, r) {
 	if (Pe("week", n).start !== n) throw Error("请选择有效的复盘周");
 	let i = `week:${n}`, a = { ...t }, o = e.some((e) => e.id === i);
 	return o || !r.trim() ? delete a[n] : a[n] = r, {
@@ -14104,8 +14574,8 @@ function wn(e, t, n, r) {
 }
 //#endregion
 //#region app/weekly-note-history.tsx
-function Tn({ records: e, notes: t }) {
-	let n = Sn(e, t), r = (e) => /* @__PURE__ */ (0, b.jsxs)("li", { children: [/* @__PURE__ */ (0, b.jsxs)("div", { children: [/* @__PURE__ */ (0, b.jsxs)("strong", { children: [
+function zn({ records: e, notes: t }) {
+	let n = In(e, t), r = (e) => /* @__PURE__ */ (0, b.jsxs)("li", { children: [/* @__PURE__ */ (0, b.jsxs)("div", { children: [/* @__PURE__ */ (0, b.jsxs)("strong", { children: [
 		/* @__PURE__ */ (0, b.jsx)("time", {
 			dateTime: e.start,
 			children: e.start
@@ -14133,7 +14603,7 @@ function Tn({ records: e, notes: t }) {
 }
 //#endregion
 //#region app/monthly-budget-usage.ts
-function En(e, t, n) {
+function Bn(e, t, n) {
 	let r = (e) => Math.round(e * 100), i = (e) => e.reduce((e, t) => e + r(t), 0) / 100, a = i(n.rows.filter((e) => e.kind === "investment").map((e) => e[n.mode])), o = i(n.rows.filter((e) => e.kind === "emergency").map((e) => e[n.mode])), s = i([a, o]), c = i(n.rows.map((e) => e[n.mode])), l = i([t, s]);
 	return {
 		consumption: t,
@@ -14148,9 +14618,9 @@ function En(e, t, n) {
 }
 //#endregion
 //#region app/finance-chart-model.ts
-var Dn = (e) => e.reduce((e, t) => e + Math.round(t * 100), 0) / 100;
-function On(e, t, n, r = 0) {
-	let i = En(e, Dn([...t.map((e) => e.actual), r]), n), a = n.rows.map((e) => ({
+var Vn = (e) => e.reduce((e, t) => e + Math.round(t * 100), 0) / 100;
+function Hn(e, t, n, r = 0) {
+	let i = Bn(e, Vn([...t.map((e) => e.actual), r]), n), a = n.rows.map((e) => ({
 		id: e.id,
 		label: e.name,
 		value: e[n.mode]
@@ -14158,9 +14628,9 @@ function On(e, t, n, r = 0) {
 		id: e.id,
 		label: e.name,
 		plan: e[n.mode],
-		value: Dn(t.filter((t) => pt(t) === e.id).map((e) => e.actual)),
+		value: Vn(t.filter((t) => mt(t) === e.id).map((e) => e.actual)),
 		detail: "已记净消费"
-	})), s = t.filter((e) => pt(e) === "unassigned");
+	})), s = t.filter((e) => mt(e) === "unassigned");
 	r && o.push({
 		id: "project-payments",
 		label: "大花费项目实付",
@@ -14171,7 +14641,7 @@ function On(e, t, n, r = 0) {
 		id: "unassigned",
 		label: "待归类",
 		plan: 0,
-		value: Dn(s.map((e) => e.actual)),
+		value: Vn(s.map((e) => e.actual)),
 		detail: "原账本未归类金额"
 	});
 	let c = j(n).rows.map((e) => ({
@@ -14191,7 +14661,7 @@ function On(e, t, n, r = 0) {
 		},
 		{
 			label: "实际结余",
-			value: Dn([e, -i.consumption]),
+			value: Vn([e, -i.consumption]),
 			kind: "end"
 		}
 	];
@@ -14203,10 +14673,10 @@ function On(e, t, n, r = 0) {
 		usage: i
 	};
 }
-function kn(e) {
+function Un(e) {
 	let t = 0;
 	return e.map((e) => {
-		let n = e.kind === "start" || e.kind === "end" ? 0 : t, r = e.kind === "end" ? t : e.kind === "start" ? e.value : Dn([t, e.value]);
+		let n = e.kind === "start" || e.kind === "end" ? 0 : t, r = e.kind === "end" ? t : e.kind === "start" ? e.value : Vn([t, e.value]);
 		return t = r, {
 			...e,
 			value: e.kind === "end" ? r : e.value,
@@ -14215,7 +14685,7 @@ function kn(e) {
 		};
 	});
 }
-function An(e, t, n, r, i, a, o, s) {
+function Wn(e, t, n, r, i, a, o, s) {
 	let c = (e) => Math.max(0, Math.min(100, e)), l = [
 		{
 			label: "结余保障",
@@ -14250,13 +14720,13 @@ function An(e, t, n, r, i, a, o, s) {
 }
 //#endregion
 //#region app/bill-calendar-model.ts
-function jn(e, t, n) {
-	return n ? e.flatMap((e) => [...new Set([e.date.slice(0, 7), ...Object.keys(e.payments ?? {})])].flatMap((t) => Mn([e], t)).map((e) => ({
+function Gn(e, t, n) {
+	return n ? e.flatMap((e) => [...new Set([e.date.slice(0, 7), ...Object.keys(e.payments ?? {})])].flatMap((t) => Kn([e], t)).map((e) => ({
 		...e,
 		date: e.paidDate || e.date
-	})).filter((e) => e.date.length === 10 && e.date >= n.start && e.date <= n.end)) : Mn(e, t);
+	})).filter((e) => e.date.length === 10 && e.date >= n.start && e.date <= n.end)) : Kn(e, t);
 }
-function Mn(e, t) {
+function Kn(e, t) {
 	return e.filter((e) => e.date.startsWith(t + "-") || _e(e, t)).map((e) => {
 		let n = _e(e, t), r = e.payments?.[t] ?? "";
 		return {
@@ -14272,10 +14742,10 @@ function Mn(e, t) {
 }
 //#endregion
 //#region app/budget-completion-model.ts
-function Nn(e, t, n, r = [], i = []) {
-	let a = ue(n), o = Xt(r, i).filter((e) => e.start <= a.end && e.end >= a.start);
+function qn(e, t, n, r = [], i = []) {
+	let a = ue(n), o = sn(r, i).filter((e) => e.start <= a.end && e.end >= a.start);
 	return Object.fromEntries(e.rows.map((e) => {
-		let n = e.kind, r = e.kind === "consumption" ? t.filter((t) => pt(t) === e.id).map((e) => e.actual) : o.map((e) => Zt(e, n === "investment" ? "investment" : "emergency", a.start, a.end)), i = r.reduce((e, t) => e + Math.round((t ?? 0) * 100), 0) / 100;
+		let n = e.kind, r = e.kind === "consumption" ? t.filter((t) => mt(t) === e.id).map((e) => e.actual) : o.map((e) => cn(e, n === "investment" ? "investment" : "emergency", a.start, a.end)), i = r.reduce((e, t) => e + Math.round((t ?? 0) * 100), 0) / 100;
 		return [e.id, {
 			actual: i,
 			completed: i > 0,
@@ -14285,8 +14755,8 @@ function Nn(e, t, n, r = [], i = []) {
 }
 //#endregion
 //#region app/accounting-ledger-model.ts
-var Pn = (e) => Math.round(e * 100);
-function Fn(e, t, n = [], r = []) {
+var Jn = (e) => Math.round(e * 100);
+function Yn(e, t, n = [], r = []) {
 	let i = new Map(e.map((e) => [e.id, {
 		...e,
 		salary: 0,
@@ -14301,15 +14771,15 @@ function Fn(e, t, n = [], r = []) {
 		stockIncome: 0,
 		budgets: []
 	}), i.get(t)), c = (e, t, n) => {
-		Pn(n) !== 0 && s(e).budgets.push({
+		Jn(n) !== 0 && s(e).budgets.push({
 			...t,
 			id: `${e}:${s(e).budgets.length}:${t.id}`,
-			actual: Pn(n) / 100
+			actual: Jn(n) / 100
 		});
 	}, l = /* @__PURE__ */ new Map();
 	for (let n of e) {
 		let e = s(n.id);
-		for (let r of ["salary", "otherIncome"]) e[r] = (Pn(n[r]) - t.filter((e) => e.flow === "income" && e.categoryId === r && e.date.startsWith(n.id + "-")).reduce((e, t) => e + Pn(t.amount), 0)) / 100, e[r] !== 0 && o++;
+		for (let r of ["salary", "otherIncome"]) e[r] = (Jn(n[r]) - t.filter((e) => e.flow === "income" && e.categoryId === r && e.date.startsWith(n.id + "-")).reduce((e, t) => e + Jn(t.amount), 0)) / 100, e[r] !== 0 && o++;
 		for (let e of n.budgets) {
 			if (e.reviewPeriod) {
 				let t = e.reviewPeriod, n = l.get(t.id) ?? {
@@ -14320,8 +14790,8 @@ function Fn(e, t, n = [], r = []) {
 				n.rows.push(e), l.set(t.id, n);
 				continue;
 			}
-			let r = t.filter((t) => t.flow === "expense" && t.categoryId === e.id && t.date.startsWith(n.id + "-")).reduce((e, t) => e + Pn(t.amount), 0);
-			Pn(e.actual) !== r && o++, c(n.id, e, (Pn(e.actual) - r) / 100);
+			let r = t.filter((t) => t.flow === "expense" && t.categoryId === e.id && t.date.startsWith(n.id + "-")).reduce((e, t) => e + Jn(t.amount), 0);
+			Jn(e.actual) !== r && o++, c(n.id, e, (Jn(e.actual) - r) / 100);
 		}
 	}
 	let u = t.filter((e) => e.flow === "expense").map((t) => ({
@@ -14332,17 +14802,17 @@ function Fn(e, t, n = [], r = []) {
 		let t = F(e.date);
 		if (e.flow === "income") {
 			let n = e.categoryId === "salary" ? "salary" : "otherIncome";
-			s(t)[n] = (Pn(s(t)[n]) + Pn(e.amount)) / 100;
+			s(t)[n] = (Jn(s(t)[n]) + Jn(e.amount)) / 100;
 		}
 	}
 	for (let { entry: e, row: t } of u) t && c(F(e.date), t, e.amount);
-	let d = Xt(n, r);
+	let d = sn(n, r);
 	for (let [e, t] of l) {
 		let n = u.filter((e) => e.entry.date >= t.start && e.entry.date <= t.end), r = d.find((e) => e.start === t.start && e.end === t.end), i = F(t.start), o = F(t.end);
-		for (let s of new Set(t.rows.map(pt))) {
-			let l = t.rows.filter((e) => pt(e) === s), u = l[0], d = n.filter((e) => e.row && pt(e.row) === s), f = (l.reduce((e, t) => e + Pn(t.actual), 0) + d.reduce((e, t) => e + Pn(t.entry.amount), 0)) / 100;
+		for (let s of new Set(t.rows.map(mt))) {
+			let l = t.rows.filter((e) => mt(e) === s), u = l[0], d = n.filter((e) => e.row && mt(e.row) === s), f = (l.reduce((e, t) => e + Jn(t.actual), 0) + d.reduce((e, t) => e + Jn(t.entry.amount), 0)) / 100;
 			for (let t of new Set([i, o])) {
-				let n = ue(t), l = d.filter((e) => F(e.entry.date) === t).reduce((e, t) => e + Pn(t.entry.amount), 0), p = Pn(f) === d.reduce((e, t) => e + Pn(t.entry.amount), 0), m = i === o ? f : p ? l / 100 : r && s !== "unassigned" ? Zt({
+				let n = ue(t), l = d.filter((e) => F(e.entry.date) === t).reduce((e, t) => e + Jn(t.entry.amount), 0), p = Jn(f) === d.reduce((e, t) => e + Jn(t.entry.amount), 0), m = i === o ? f : p ? l / 100 : r && s !== "unassigned" ? cn({
 					...r,
 					amounts: {
 						...r.amounts,
@@ -14353,7 +14823,7 @@ function Fn(e, t, n = [], r = []) {
 					a.push(`${e} ${u.name} 缺少10日前后的归属`);
 					continue;
 				}
-				c(t, u, (Pn(m) - l) / 100);
+				c(t, u, (Jn(m) - l) / 100);
 			}
 		}
 	}
@@ -14365,7 +14835,7 @@ function Fn(e, t, n = [], r = []) {
 }
 //#endregion
 //#region app/review-update-history.tsx
-function In({ updates: e, onExport: t }) {
+function Xn({ updates: e, onExport: t }) {
 	return /* @__PURE__ */ (0, b.jsxs)("details", {
 		className: "review-method",
 		children: [
@@ -14422,43 +14892,43 @@ function In({ updates: e, onExport: t }) {
 }
 //#endregion
 //#region app/finance-save-model.ts
-var Ln = "其他页面已更新数据，本页暂停保存；刷新前请先导出本页备份";
-function Rn(e) {
+var Zn = "其他页面已更新数据，本页暂停保存；刷新前请先导出本页备份";
+function Qn(e) {
 	let t = { ...e };
 	return delete t._localSave, t;
 }
-function zn(e) {
+function $n(e) {
 	return e._localSave?.cloudPending === !0;
 }
-function Bn(e, t, n, r = !1, i = (/* @__PURE__ */ new Date()).toISOString(), a) {
+function er(e, t, n, r = !1, i = (/* @__PURE__ */ new Date()).toISOString(), a) {
 	let o = e.getItem(t), s = null;
 	try {
 		s = o ? JSON.parse(o) : null;
 	} catch {}
-	if (a !== void 0 && JSON.stringify(s ? Rn(s) : null) !== a) throw Error(Ln);
-	let c = Rn(n), l = !s || JSON.stringify(Rn(s)) !== JSON.stringify(c), u = {
+	if (a !== void 0 && JSON.stringify(s ? Qn(s) : null) !== a) throw Error(Zn);
+	let c = Qn(n), l = !s || JSON.stringify(Qn(s)) !== JSON.stringify(c), u = {
 		updatedAt: l ? i : s?._localSave?.updatedAt ?? i,
-		cloudPending: !r && (l || !!(s && zn(s)))
+		cloudPending: !r && (l || !!(s && $n(s)))
 	};
 	return e.setItem(t, JSON.stringify({
 		...c,
 		_localSave: u
 	})), u;
 }
-function Vn(e, t, n) {
+function tr(e, t, n) {
 	let r = e.getItem(t);
 	if (!r) return !1;
 	let i = JSON.parse(r);
-	return JSON.stringify(Rn(i)) === JSON.stringify(Rn(n)) ? (Bn(e, t, i, !0), !0) : !1;
+	return JSON.stringify(Qn(i)) === JSON.stringify(Qn(n)) ? (er(e, t, i, !0), !0) : !1;
 }
-function Hn(e) {
+function nr(e) {
 	return JSON.stringify({
-		data: Rn(e.data),
+		data: Qn(e.data),
 		snapshots: e.snapshots,
 		monthlyArchives: e.monthlyArchives
 	});
 }
-function Un(e, t) {
+function rr(e, t) {
 	let n = new Date(e.exportedAt).toISOString().replace(/[:.]/g, "-"), { version: r, exportedAt: i, data: a, snapshots: o, monthlyArchives: s } = e, c = a, l = (e) => Array.isArray(c[e]) ? c[e].length : 0, u = {
 		ledgerMonths: l("monthlyRecords"),
 		datedEntries: l("datedEntries"),
@@ -14481,7 +14951,7 @@ function Un(e, t) {
 		summary: u
 	};
 }
-function Wn(e) {
+function ir(e) {
 	let t = /* @__PURE__ */ new Map();
 	for (let n of e) {
 		let e = t.get(n.monthId);
@@ -14491,25 +14961,25 @@ function Wn(e) {
 }
 //#endregion
 //#region app/salary-model.ts
-var Gn = 13e3, Kn = "2026-10";
-function qn(e, t, n) {
+var ar = 13e3, or = "2026-10";
+function sr(e, t, n) {
 	return e.map((e) => e.id >= n ? {
 		...e,
 		salary: t
 	} : e);
 }
-function Jn(e, t, n) {
+function cr(e, t, n) {
 	return n === 1 ? {
 		salary: t,
 		records: e
 	} : {
-		salary: Gn,
-		records: qn(e, Gn, Kn)
+		salary: ar,
+		records: sr(e, ar, or)
 	};
 }
 //#endregion
 //#region app/page.tsx
-var U = [
+var G = [
 	"#1f5fbf",
 	"#07835f",
 	"#b7791f",
@@ -14518,7 +14988,7 @@ var U = [
 	"#2b6cb0",
 	"#0f766e",
 	"#805ad5"
-], Yn = [
+], lr = [
 	{
 		id: "icbc2616",
 		name: "工行 2616",
@@ -14599,7 +15069,7 @@ var U = [
 		purpose: "储蓄",
 		liquid: !0
 	}
-], Xn = [
+], ur = [
 	{
 		id: "rent",
 		name: "房租",
@@ -14673,77 +15143,77 @@ var U = [
 		fixed: !0
 	}
 ];
-function Zn(e = {}) {
-	return Xn.map((t) => ({
+function dr(e = {}) {
+	return ur.map((t) => ({
 		...t,
 		actual: e[t.id] ?? 0
 	}));
 }
-var Qn = [
+var fr = [
 	{
 		id: "2026-06",
 		label: "2026年6月",
-		salary: Gn,
+		salary: ar,
 		payday: 10,
 		stockIncome: 0,
 		otherIncome: 0,
-		budgets: Xn.map((e) => ({ ...e }))
+		budgets: ur.map((e) => ({ ...e }))
 	},
 	{
 		id: "2026-07",
 		label: "2026年7月",
-		salary: Gn,
+		salary: ar,
 		payday: 10,
 		stockIncome: 0,
 		otherIncome: 0,
-		budgets: Zn()
+		budgets: dr()
 	},
 	{
 		id: "2026-08",
 		label: "2026年8月",
-		salary: Gn,
+		salary: ar,
 		payday: 10,
 		stockIncome: 0,
 		otherIncome: 0,
-		budgets: Zn()
+		budgets: dr()
 	},
 	{
 		id: "2026-09",
 		label: "2026年9月",
-		salary: Gn,
+		salary: ar,
 		payday: 10,
 		stockIncome: 0,
 		otherIncome: 0,
-		budgets: Zn()
+		budgets: dr()
 	},
 	{
 		id: "2026-10",
 		label: "2026年10月",
-		salary: Gn,
+		salary: ar,
 		payday: 10,
 		stockIncome: 0,
 		otherIncome: 0,
-		budgets: Zn()
+		budgets: dr()
 	},
 	{
 		id: "2026-11",
 		label: "2026年11月",
-		salary: Gn,
+		salary: ar,
 		payday: 10,
 		stockIncome: 0,
 		otherIncome: 0,
-		budgets: Zn()
+		budgets: dr()
 	},
 	{
 		id: "2026-12",
 		label: "2026年12月",
-		salary: Gn,
+		salary: ar,
 		payday: 10,
 		stockIncome: 0,
 		otherIncome: 0,
-		budgets: Zn()
+		budgets: dr()
 	}
-], $n = [
+], pr = [
 	{
 		id: "ashare",
 		name: "A股组合",
@@ -14768,7 +15238,7 @@ var Qn = [
 		value: 0,
 		currency: "HKD"
 	}
-], er = [
+], mr = [
 	{
 		id: "house-debt",
 		name: "房子负债",
@@ -14784,7 +15254,7 @@ var Qn = [
 		name: "其他负债",
 		amount: 0
 	}
-], tr = [
+], hr = [
 	{
 		id: "house-asset",
 		name: "房产资产",
@@ -14803,7 +15273,7 @@ var Qn = [
 		amount: 0,
 		note: "未归类资产"
 	}
-], nr = [
+], gr = [
 	{
 		id: "rent-reminder",
 		name: "房租提醒",
@@ -14825,7 +15295,7 @@ var Qn = [
 		amount: 2e3,
 		kind: "定存"
 	}
-], rr = [
+], _r = [
 	{
 		id: "travel",
 		name: "旅游基金",
@@ -14866,7 +15336,7 @@ var Qn = [
 		monthly: 2e3,
 		actualMonthly: 0
 	}
-], ir = [
+], vr = [
 	"应急",
 	"旅行",
 	"搬家",
@@ -14874,7 +15344,7 @@ var Qn = [
 	"投资",
 	"家庭",
 	"其他"
-], ar = [
+], yr = [
 	{
 		id: "hard-emergency",
 		name: "硬应急金",
@@ -14935,7 +15405,7 @@ var Qn = [
 		locked: !1,
 		note: "最多两次，每次约 1500；现金紧张时取消"
 	}
-], or = [
+], br = [
 	{
 		id: "debt-strategy",
 		name: "债务策略",
@@ -14956,7 +15426,7 @@ var Qn = [
 		name: "规则引擎",
 		score: 35
 	}
-], sr = [
+], xr = [
 	"salary",
 	"spendingPlan",
 	"travelSaving",
@@ -14967,7 +15437,7 @@ var Qn = [
 	"aSharePlan",
 	"usSharePlan",
 	"hkSharePlan"
-], cr = "2026-06", lr = "personal-finance-management-data-v2", ur = "personal-finance-management-snapshots-v1", dr = "personal-finance-management-monthly-archives-v1", fr = "personal-finance-management-cloud-sync-v1", pr = "personal-finance-management-cloud-passphrase-v1", mr = "personal-finance-management-sync.json", hr = [
+], Sr = "2026-06", Cr = "personal-finance-management-data-v2", wr = "personal-finance-management-snapshots-v1", Tr = "personal-finance-management-monthly-archives-v1", Er = "personal-finance-management-cloud-sync-v1", Dr = "personal-finance-management-cloud-passphrase-v1", Or = "personal-finance-management-sync.json", kr = [
 	{
 		id: "income",
 		title: "收入",
@@ -15059,70 +15529,70 @@ var Qn = [
 		desc: "保险、债务策略、规则引擎、数据质量"
 	}
 ];
-function W(e) {
+function K(e) {
 	return new Intl.NumberFormat("zh-CN", {
 		style: "currency",
 		currency: "CNY",
 		maximumFractionDigits: 0
 	}).format(Number.isFinite(e) ? e : 0);
 }
-function G(e, t = 0, n = 100) {
+function Ar(e, t = 0, n = 100) {
 	return Math.min(n, Math.max(t, Number.isFinite(e) ? e : t));
 }
-function gr(e) {
+function jr(e) {
 	let t = Number(e);
 	return Number.isFinite(t) ? t : 0;
 }
-function _r(e) {
-	return `${G(e * 100).toFixed(0)}%`;
+function Mr(e) {
+	return `${Ar(e * 100).toFixed(0)}%`;
 }
-function K(e) {
+function Nr(e) {
 	return Number.isFinite(e) ? `${(e * 100).toFixed(1)}%` : "0.0%";
 }
-function vr(e) {
+function Pr(e) {
 	return e.replace("2026年", "").replace("月", "月");
 }
-function yr(e, t) {
+function Fr(e, t) {
 	let [n, r] = e.split("-"), i = Number(n), a = Number(r);
 	if (!Number.isFinite(i) || !Number.isFinite(a)) return e;
 	let o = new Date(Date.UTC(i, a - 1 + t, 1));
 	return `${o.getUTCFullYear()}-${String(o.getUTCMonth() + 1).padStart(2, "0")}`;
 }
-function br(e) {
+function Ir(e) {
 	let [t, n] = e.split("-"), r = Number(t), i = Number(n);
 	return !Number.isFinite(r) || !Number.isFinite(i) ? e : `${r}年${i}月`;
 }
-function xr(e) {
+function Lr(e) {
 	return e.salary + Math.max(e.stockIncome, 0) + e.otherIncome;
 }
-function Sr(e) {
+function Rr(e) {
 	return e.budgets.reduce((e, t) => e + t.actual, 0);
 }
-function Cr(e) {
+function zr(e) {
 	let t = `${e.name} ${e.type} ${e.purpose}`.toLowerCase();
 	return t.includes("余额宝") && t.includes("8514") || t.includes("a股") ? "aShare" : t.includes("中国银行") && t.includes("8292") || t.includes("美股") || t.includes("us stock") || t.includes("us-stock") ? "usShare" : null;
 }
-function wr(e) {
-	return Cr(e) !== null;
+function Br(e) {
+	return zr(e) !== null;
 }
-function Tr(e) {
+function Vr(e) {
 	let t = `${e.name} ${e.type} ${e.purpose}`.toLowerCase();
-	return !wr(e) && (t.includes("旅游") || t.includes("旅行"));
+	return !Br(e) && (t.includes("旅游") || t.includes("旅行"));
 }
-function Er(e) {
+function Hr(e) {
 	let t = `${e.name} ${e.type} ${e.purpose}`.toLowerCase();
-	return !wr(e) && (t.includes("学习") || t.includes("教育") || t.includes("成长"));
+	return !Br(e) && (t.includes("学习") || t.includes("教育") || t.includes("成长"));
 }
-function Dr(e) {
-	if (wr(e)) return "投资待投金";
+function Ur(e) {
+	if (Br(e)) return "投资待投金";
 	let t = `${e.name} ${e.type} ${e.purpose}`;
-	return /应急|紧急/.test(t) ? "应急储备" : Tr(e) ? "旅游专项" : Er(e) ? "学习专项" : /伴侣|情侣|共同|父母|家用|家庭/.test(t) ? "家庭专项" : null;
+	return /应急|紧急/.test(t) ? "应急储备" : Vr(e) ? "旅游专项" : Hr(e) ? "学习专项" : /伴侣|情侣|共同|父母|家用|家庭/.test(t) ? "家庭专项" : null;
 }
-function Or(e) {
+function Wr(e) {
 	let t = `${e.name} ${e.type} ${e.purpose}`.toLowerCase().replace(/\s+/g, ""), n = e.id === "icbc2616" || t.includes("工行2616"), r = t.includes("微信") || t.includes("现金"), i = t.includes("银行卡") || t.includes("银行") || t.includes("工行"), a = t.includes("余额宝");
 	return !n && !r && (i || a);
 }
-function kr(e) {
+function Gr(e) {
 	let t = {
 		travelCurrent: 0,
 		travelMonthly: 0,
@@ -15154,14 +15624,14 @@ function kr(e) {
 	}
 	return t;
 }
-function Ar(e, t) {
+function Kr(e, t) {
 	let n = e.find((e) => St(e) === "emergency")?.id, r = t.rows.find((e) => e.id === "emergency")?.[t.mode] ?? 0;
 	return e.map((e) => St(e) === "emergency" ? {
 		...e,
 		monthly: e.id === n ? r : 0
 	} : e);
 }
-function jr(e) {
+function qr(e) {
 	let t = (Array.isArray(e) ? e : []).map((e, t) => {
 		if (!e || typeof e != "object") return null;
 		let n = e, r = typeof n.monthly == "number" ? n.monthly : 0;
@@ -15174,15 +15644,15 @@ function jr(e) {
 			actualMonthly: typeof n.actualMonthly == "number" ? n.actualMonthly : r,
 			...n.parentReviewAmounts === void 0 ? {} : { parentReviewAmounts: Dt(n.parentReviewAmounts) }
 		};
-	}).filter((e) => e !== null), n = t.length ? t : rr, r = n.some((e) => St(e) === "parent") ? n : (() => {
-		let e = rr.find((e) => e.id === "parent-saving");
+	}).filter((e) => e !== null), n = t.length ? t : _r, r = n.some((e) => St(e) === "parent") ? n : (() => {
+		let e = _r.find((e) => e.id === "parent-saving");
 		return e ? [...n, e] : n;
 	})();
 	if (r.some((e) => St(e) === "partner")) return r;
-	let i = rr.find((e) => e.id === "partner");
+	let i = _r.find((e) => e.id === "partner");
 	return i ? [...r, i] : r;
 }
-function Mr(e) {
+function Jr(e) {
 	return Array.isArray(e) ? e.map((e, t) => {
 		if (!e || typeof e != "object") return null;
 		let n = e;
@@ -15193,7 +15663,7 @@ function Mr(e) {
 		};
 	}).filter((e) => e !== null) : [];
 }
-function Nr(e) {
+function Yr(e) {
 	return Array.isArray(e) ? e.map((e, t) => {
 		if (!e || typeof e != "object") return null;
 		let n = e;
@@ -15205,10 +15675,10 @@ function Nr(e) {
 		};
 	}).filter((e) => e !== null) : [];
 }
-function Pr(e) {
+function Xr(e) {
 	return Array.isArray(e) ? e.map((e, t) => {
 		if (!e || typeof e != "object") return null;
-		let n = e, r = ir.includes(n.kind) ? n.kind : "其他";
+		let n = e, r = vr.includes(n.kind) ? n.kind : "其他";
 		return {
 			id: typeof n.id == "string" && n.id ? n.id : `fund-bucket-${t + 1}`,
 			name: typeof n.name == "string" && n.name.trim() ? n.name : `大花费项目 ${t + 1}`,
@@ -15224,7 +15694,7 @@ function Pr(e) {
 		};
 	}).filter((e) => e !== null) : [];
 }
-function Fr(e) {
+function Zr(e) {
 	return Array.isArray(e) ? e.map((e, t) => {
 		if (!e || typeof e != "object") return null;
 		let n = e;
@@ -15238,14 +15708,14 @@ function Fr(e) {
 		};
 	}).filter((e) => e !== null) : [];
 }
-function Ir(e) {
+function Qr(e) {
 	return Array.isArray(e) ? e.map((e, t) => {
 		if (!e || typeof e != "object") return null;
 		let n = e, r = typeof n.monthId == "string" && n.monthId ? n.monthId : "";
 		return r ? {
 			id: typeof n.id == "string" && n.id ? n.id : `${r}-${t}`,
 			monthId: r,
-			label: typeof n.label == "string" && n.label ? n.label : br(r),
+			label: typeof n.label == "string" && n.label ? n.label : Ir(r),
 			savedAt: typeof n.savedAt == "string" && n.savedAt ? n.savedAt : (/* @__PURE__ */ new Date()).toISOString(),
 			income: typeof n.income == "number" ? n.income : 0,
 			spending: typeof n.spending == "number" ? n.spending : 0,
@@ -15257,11 +15727,11 @@ function Ir(e) {
 			totalDebt: typeof n.totalDebt == "number" ? n.totalDebt : 0,
 			emergencyFund: typeof n.emergencyFund == "number" ? n.emergencyFund : 0,
 			savings: typeof n.savings == "number" ? n.savings : 0,
-			accounts: Fr(n.accounts)
+			accounts: Zr(n.accounts)
 		} : null;
 	}).filter((e) => e !== null).sort((e, t) => t.monthId.localeCompare(e.monthId) || t.savedAt.localeCompare(e.savedAt)) : [];
 }
-function Lr(e) {
+function $r(e) {
 	if (!e || typeof e != "object") return {
 		gistId: "",
 		token: "",
@@ -15278,13 +15748,13 @@ function Lr(e) {
 		lastPulledAt: typeof t.lastPulledAt == "string" ? t.lastPulledAt : void 0
 	};
 }
-function Rr(e) {
-	return er.map((t) => ({
+function ei(e) {
+	return mr.map((t) => ({
 		...t,
 		amount: t.id === "house-debt" ? e.houseDebt ?? 0 : t.id === "car-debt" ? e.carDebt ?? 0 : e.otherDebt ?? 0
 	}));
 }
-function zr(e, t) {
+function ti(e, t) {
 	let [n, r] = e.split("-"), [i, a] = t.split("-"), o = Number(n), s = Number(r), c = Number(i), l = Number(a);
 	return [
 		o,
@@ -15293,7 +15763,7 @@ function zr(e, t) {
 		l
 	].every(Number.isFinite) ? Math.max(1, (c - o) * 12 + l - s + 1) : 1;
 }
-function Br(e) {
+function ni(e) {
 	return new Date(e).toLocaleString("zh-CN", {
 		year: "numeric",
 		month: "2-digit",
@@ -15302,29 +15772,29 @@ function Br(e) {
 		minute: "2-digit"
 	});
 }
-function Vr(e) {
-	return e > 0 ? `+${W(e)}` : e < 0 ? `-${W(Math.abs(e))}` : W(0);
+function ri(e) {
+	return e > 0 ? `+${K(e)}` : e < 0 ? `-${K(Math.abs(e))}` : K(0);
 }
-function Hr(e) {
+function ii(e) {
 	return e > 0 ? "positive" : e < 0 ? "negative" : "calculated-cell";
 }
-function Ur(e) {
+function ai(e) {
 	return [...e].sort((e, t) => e.monthId.localeCompare(t.monthId) || e.savedAt.localeCompare(t.savedAt));
 }
-function Wr(e, t) {
-	return Ur(e).filter((e) => e.monthId < t).at(-1);
+function oi(e, t) {
+	return ai(e).filter((e) => e.monthId < t).at(-1);
 }
-function Gr(e) {
+function si(e) {
 	let t = "";
 	for (let n = 0; n < e.length; n += 1) t += String.fromCharCode(e[n]);
 	return window.btoa(t);
 }
-function Kr(e) {
+function ci(e) {
 	let t = window.atob(e), n = new Uint8Array(t.length);
 	for (let e = 0; e < t.length; e += 1) n[e] = t.charCodeAt(e);
 	return n;
 }
-async function qr(e, t, n) {
+async function li(e, t, n) {
 	let r = new TextEncoder().encode(e), i = await window.crypto.subtle.importKey("raw", r, "PBKDF2", !1, ["deriveKey"]);
 	return window.crypto.subtle.deriveKey({
 		name: "PBKDF2",
@@ -15336,8 +15806,8 @@ async function qr(e, t, n) {
 		length: 256
 	}, !1, ["encrypt", "decrypt"]);
 }
-async function Jr(e, t) {
-	let n = window.crypto.getRandomValues(new Uint8Array(16)), r = window.crypto.getRandomValues(new Uint8Array(12)), i = 18e4, a = await qr(t, n, i), o = new TextEncoder().encode(JSON.stringify(e)), s = await window.crypto.subtle.encrypt({
+async function ui(e, t) {
+	let n = window.crypto.getRandomValues(new Uint8Array(16)), r = window.crypto.getRandomValues(new Uint8Array(12)), i = 18e4, a = await li(t, n, i), o = new TextEncoder().encode(JSON.stringify(e)), s = await window.crypto.subtle.encrypt({
 		name: "AES-GCM",
 		iv: r
 	}, a, o);
@@ -15349,24 +15819,24 @@ async function Jr(e, t) {
 			name: "PBKDF2",
 			hash: "SHA-256",
 			iterations: i,
-			salt: Gr(n)
+			salt: si(n)
 		},
 		cipher: {
 			name: "AES-GCM",
-			iv: Gr(r),
-			data: Gr(new Uint8Array(s))
+			iv: si(r),
+			data: si(new Uint8Array(s))
 		}
 	};
 }
-async function Yr(e, t) {
+async function di(e, t) {
 	if (e.app !== "personal-finance-management" || e.version !== 1) throw Error("invalid cloud backup");
-	let n = await qr(t, Kr(e.kdf.salt), e.kdf.iterations), r = await window.crypto.subtle.decrypt({
+	let n = await li(t, ci(e.kdf.salt), e.kdf.iterations), r = await window.crypto.subtle.decrypt({
 		name: "AES-GCM",
-		iv: Kr(e.cipher.iv)
-	}, n, Kr(e.cipher.data));
+		iv: ci(e.cipher.iv)
+	}, n, ci(e.cipher.data));
 	return JSON.parse(new TextDecoder().decode(r));
 }
-async function Xr(e, t, n = {}) {
+async function fi(e, t, n = {}) {
 	let r = await window.fetch(`https://api.github.com${e}`, {
 		...n,
 		headers: {
@@ -15383,26 +15853,26 @@ async function Xr(e, t, n = {}) {
 	}
 	return await r.json();
 }
-async function Zr({ backup: e, gistId: t, passphrase: n, token: r }) {
-	let i = await Jr(e, n), a = {
+async function pi({ backup: e, gistId: t, passphrase: n, token: r }) {
+	let i = await ui(e, n), a = {
 		description: "Personal Finance Management encrypted sync data",
 		public: !1,
-		files: { [mr]: { content: JSON.stringify(i, null, 2) } }
+		files: { [Or]: { content: JSON.stringify(i, null, 2) } }
 	};
-	return t.trim() ? Xr(`/gists/${t.trim()}`, r, {
+	return t.trim() ? fi(`/gists/${t.trim()}`, r, {
 		method: "PATCH",
 		body: JSON.stringify({ files: a.files })
-	}) : Xr("/gists", r, {
+	}) : fi("/gists", r, {
 		method: "POST",
 		body: JSON.stringify(a)
 	});
 }
-async function Qr(e, t, n) {
-	let r = await Xr(`/gists/${e.trim()}`, t), i = r.files?.[mr] ?? Object.values(r.files ?? {})[0];
+async function mi(e, t, n) {
+	let r = await fi(`/gists/${e.trim()}`, t), i = r.files?.[Or] ?? Object.values(r.files ?? {})[0];
 	if (!i?.content) throw Error("cloud sync file not found");
-	return Yr(JSON.parse(i.content), n);
+	return di(JSON.parse(i.content), n);
 }
-function $r({ label: e, value: t, onChange: n, step: r = 100, disabled: i = !1 }) {
+function hi({ label: e, value: t, onChange: n, step: r = 100, disabled: i = !1 }) {
 	return /* @__PURE__ */ (0, b.jsxs)("label", {
 		className: "field",
 		children: [/* @__PURE__ */ (0, b.jsx)("span", { children: e }), /* @__PURE__ */ (0, b.jsx)("input", {
@@ -15412,24 +15882,24 @@ function $r({ label: e, value: t, onChange: n, step: r = 100, disabled: i = !1 }
 			step: r,
 			type: "number",
 			value: Number.isFinite(t) ? t : 0,
-			onChange: (e) => n(gr(e.target.value))
+			onChange: (e) => n(jr(e.target.value))
 		})]
 	});
 }
-function ei() {
-	let e = tt(), [t, n] = (0, _.useState)(ne), [r, i] = (0, _.useState)([]), [a, o] = (0, _.useState)({}), [s, c] = (0, _.useState)([]), [l, u] = (0, _.useState)(), [d, f] = (0, _.useState)([]), [p, m] = (0, _.useState)(x), [h, g] = (0, _.useState)(!1), [v, y] = (0, _.useState)([]), [S, te] = (0, _.useState)(null), [w, D] = (0, _.useState)("月"), [O, re] = (0, _.useState)("2026-06"), [k, ae] = (0, _.useState)(Qn), [M, oe] = (0, _.useState)(Yn), [N, le] = (0, _.useState)($n), [I, de] = (0, _.useState)(7.25), [fe, pe] = (0, _.useState)(.93), [he, ge] = (0, _.useState)(2250), [_e, ye] = (0, _.useState)(1500), [be, xe] = (0, _.useState)(0), [Se, Ce] = (0, _.useState)(3e3), [we, L] = (0, _.useState)(500), [Te, Ee] = (0, _.useState)(2e3), De = t.emergencyTargetMonths, Oe = t.emergencyMonthlyNeed, ke = (e) => n((t) => ie({
+function gi() {
+	let e = nt(), [t, n] = (0, _.useState)(ne), [r, i] = (0, _.useState)([]), [a, o] = (0, _.useState)({}), [s, c] = (0, _.useState)([]), [l, u] = (0, _.useState)(), [d, f] = (0, _.useState)([]), [p, m] = (0, _.useState)(x), [h, g] = (0, _.useState)(!1), [v, y] = (0, _.useState)([]), [S, te] = (0, _.useState)(null), [w, D] = (0, _.useState)("月"), [O, re] = (0, _.useState)("2026-06"), [k, ae] = (0, _.useState)(fr), [M, oe] = (0, _.useState)(lr), [N, le] = (0, _.useState)(pr), [I, de] = (0, _.useState)(7.25), [fe, pe] = (0, _.useState)(.93), [he, ge] = (0, _.useState)(2250), [_e, ye] = (0, _.useState)(1500), [be, xe] = (0, _.useState)(0), [Se, Ce] = (0, _.useState)(3e3), [we, L] = (0, _.useState)(500), [Te, Ee] = (0, _.useState)(2e3), De = t.emergencyTargetMonths, Oe = t.emergencyMonthlyNeed, ke = (e) => n((t) => ie({
 		...t,
 		emergencyTargetMonths: e
 	})), Ae = (e) => n((t) => ie({
 		...t,
 		emergencyMonthlyNeed: e
-	})), [Pe, Fe] = (0, _.useState)(tr), [z, Ie] = (0, _.useState)(er), [Le, Re] = (0, _.useState)(nr), Be = (0, _.useMemo)(() => Le.map((t) => ve(t, e)), [Le, e]), [Ve, He] = (0, _.useState)(rr), Ue = wt(Ar(Ve, t), M), [We, Ge] = (0, _.useState)(ar), [Ke, qe] = (0, _.useState)(or), [Je, Ye] = (0, _.useState)([]), [Xe, Ze] = (0, _.useState)([]), [Qe, $e] = (0, _.useState)([]), [et, nt] = (0, _.useState)([]), [B, rt] = (0, _.useState)({
+	})), [Pe, Fe] = (0, _.useState)(hr), [z, Ie] = (0, _.useState)(mr), [Le, Re] = (0, _.useState)(gr), ze = (0, _.useMemo)(() => Le.map((t) => ve(t, e)), [Le, e]), [Ve, He] = (0, _.useState)(_r), Ue = wt(Kr(Ve, t), M), [We, Ge] = (0, _.useState)(yr), [Ke, qe] = (0, _.useState)(br), [Je, Ye] = (0, _.useState)([]), [Xe, Ze] = (0, _.useState)([]), [Qe, $e] = (0, _.useState)([]), [et, tt] = (0, _.useState)([]), [rt, it] = (0, _.useState)({
 		gistId: "",
 		token: "",
 		autoSync: !1,
 		rememberPassphrase: !1
-	}), [at, ot] = (0, _.useState)(""), [lt, ut] = (0, _.useState)("未连接云同步"), [dt, ft] = (0, _.useState)(!1), [pt, mt] = (0, _.useState)(!1), [H, vt] = (0, _.useState)("正在读取本地数据…"), [yt, bt] = (0, _.useState)(""), [xt, Ct] = (0, _.useState)("报告随数据自动更新"), [Tt, Et] = (0, _.useState)(!1), Dt = (0, _.useRef)(null), kt = (0, _.useRef)(!1), At = (0, _.useRef)(!1), jt = (0, _.useRef)(""), Nt = (0, _.useRef)(void 0), Pt = (0, _.useRef)(null);
-	function Ft() {
+	}), [B, ot] = (0, _.useState)(""), [st, ut] = (0, _.useState)("未连接云同步"), [dt, ft] = (0, _.useState)(!1), [pt, mt] = (0, _.useState)(!1), [V, U] = (0, _.useState)("正在读取本地数据…"), [vt, yt] = (0, _.useState)(""), [bt, xt] = (0, _.useState)("报告随数据自动更新"), [Ct, Tt] = (0, _.useState)(!1), Et = (0, _.useRef)(null), Dt = (0, _.useRef)(!1), kt = (0, _.useRef)(!1), At = (0, _.useRef)(""), jt = (0, _.useRef)(void 0), Nt = (0, _.useRef)(null);
+	function Pt() {
 		return {
 			salarySettingsVersion: 1,
 			annualBudgetPlan: t,
@@ -15456,124 +15926,124 @@ function ei() {
 			emergencyMonthlyNeed: Oe,
 			balanceAssets: Pe,
 			liabilities: z,
-			reminders: Be,
-			goals: wt(Ar(Ve, t), M),
+			reminders: ze,
+			goals: wt(Kr(Ve, t), M),
 			fundBuckets: We,
 			futureCapabilities: Ke,
 			cashflowHiddenBuiltinIds: Je,
 			cashflowCustomItems: Xe
 		};
 	}
-	function It(e = Ft(), t = !1) {
-		let n = Bn(window.localStorage, lr, e, t, void 0, Nt.current);
-		return Nt.current = JSON.stringify(Rn(e)), n;
+	function Ft(e = Pt(), t = !1) {
+		let n = er(window.localStorage, Cr, e, t, void 0, jt.current);
+		return jt.current = JSON.stringify(Qn(e)), n;
 	}
-	function Lt(e = {}) {
+	function It(e = {}) {
 		return {
 			version: 1,
 			exportedAt: (/* @__PURE__ */ new Date()).toISOString(),
-			data: e.data ?? Ft(),
+			data: e.data ?? Pt(),
 			snapshots: e.snapshots ?? Qe,
 			monthlyArchives: e.monthlyArchives ?? et
 		};
 	}
-	function zt(e, t = at) {
-		rt(e), window.localStorage.setItem(fr, JSON.stringify(e)), e.rememberPassphrase ? t.trim() && window.localStorage.setItem(pr, t) : window.localStorage.removeItem(pr);
+	function Lt(e, t = B) {
+		it(e), window.localStorage.setItem(Er, JSON.stringify(e)), e.rememberPassphrase ? t.trim() && window.localStorage.setItem(Dr, t) : window.localStorage.removeItem(Dr);
 	}
-	function Bt(e) {
-		let t = qt(e.reviewUpdates), r = e.financeReviews === void 0 ? void 0 : ze(e.financeReviews), a = Cn(e.weeklyNotes), s = it(e.datedEntries), l = ie(e.annualBudgetPlan), d = Jn(Array.isArray(e.monthlyRecords) ? e.monthlyRecords : Qn, l.salary, e.salarySettingsVersion);
+	function zt(e) {
+		let t = qt(e.reviewUpdates), r = e.financeReviews === void 0 ? void 0 : Be(e.financeReviews), a = Ln(e.weeklyNotes), s = at(e.datedEntries), l = ie(e.annualBudgetPlan), d = cr(Array.isArray(e.monthlyRecords) ? e.monthlyRecords : fr, l.salary, e.salarySettingsVersion);
 		c(t), u(e.dashboardAsOf), n({
 			...l,
 			salary: d.salary
 		}), r && i(r), o(a), m({
 			...ee(e.monthlyCashPlan),
 			income: d.salary
-		}), e.period && D(e.period), e.selectedMonth && re(e.selectedMonth), ae(ct(d.records, e.monthlyRecords ?? Qn, s)), f(s), Array.isArray(e.accounts) && oe(e.accounts), Array.isArray(e.holdings) && le(e.holdings), typeof e.fxUsd == "number" && de(e.fxUsd), typeof e.fxHkd == "number" && pe(e.fxHkd), typeof e.aSharePlan == "number" && ge(e.aSharePlan), typeof e.usSharePlan == "number" && ye(e.usSharePlan), typeof e.hkSharePlan == "number" && xe(e.hkSharePlan), typeof e.travelSaving == "number" && Ce(e.travelSaving), typeof e.learningSaving == "number" && L(e.learningSaving), typeof e.emergencyFund == "number" && Ee(e.emergencyFund);
-		let p = Nr(e.balanceAssets);
+		}), e.period && D(e.period), e.selectedMonth && re(e.selectedMonth), ae(lt(d.records, e.monthlyRecords ?? fr, s)), f(s), Array.isArray(e.accounts) && oe(e.accounts), Array.isArray(e.holdings) && le(e.holdings), typeof e.fxUsd == "number" && de(e.fxUsd), typeof e.fxHkd == "number" && pe(e.fxHkd), typeof e.aSharePlan == "number" && ge(e.aSharePlan), typeof e.usSharePlan == "number" && ye(e.usSharePlan), typeof e.hkSharePlan == "number" && xe(e.hkSharePlan), typeof e.travelSaving == "number" && Ce(e.travelSaving), typeof e.learningSaving == "number" && L(e.learningSaving), typeof e.emergencyFund == "number" && Ee(e.emergencyFund);
+		let p = Yr(e.balanceAssets);
 		Array.isArray(e.balanceAssets) && Fe(p);
-		let h = Mr(e.liabilities);
-		Array.isArray(e.liabilities) ? Ie(h) : (typeof e.houseDebt == "number" || typeof e.carDebt == "number" || typeof e.otherDebt == "number") && Ie(Rr(e)), Array.isArray(e.reminders) && Re(e.reminders), Array.isArray(e.goals) && He(jr(e.goals)), Array.isArray(e.fundBuckets) && Ge(Pr(e.fundBuckets)), Array.isArray(e.futureCapabilities) && qe(e.futureCapabilities), Array.isArray(e.cashflowHiddenBuiltinIds) && Ye(e.cashflowHiddenBuiltinIds.filter((e) => sr.includes(e))), Array.isArray(e.cashflowCustomItems) && Ze(e.cashflowCustomItems);
+		let h = Jr(e.liabilities);
+		Array.isArray(e.liabilities) ? Ie(h) : (typeof e.houseDebt == "number" || typeof e.carDebt == "number" || typeof e.otherDebt == "number") && Ie(ei(e)), Array.isArray(e.reminders) && Re(e.reminders), Array.isArray(e.goals) && He(qr(e.goals)), Array.isArray(e.fundBuckets) && Ge(Xr(e.fundBuckets)), Array.isArray(e.futureCapabilities) && qe(e.futureCapabilities), Array.isArray(e.cashflowHiddenBuiltinIds) && Ye(e.cashflowHiddenBuiltinIds.filter((e) => xr.includes(e))), Array.isArray(e.cashflowCustomItems) && Ze(e.cashflowCustomItems);
 	}
 	(0, _.useEffect)(() => {
 		let e = !1, t = window.setTimeout(() => {
 			(async () => {
-				let t = !1, n = !1, r = Lr(null), i = "";
+				let t = !1, n = !1, r = $r(null), i = "";
 				try {
-					let e = window.localStorage.getItem(lr), a = window.localStorage.getItem(ur), o = window.localStorage.getItem(dr), s = window.localStorage.getItem(fr);
-					if (i = window.localStorage.getItem(pr) ?? "", e) {
+					let e = window.localStorage.getItem(Cr), a = window.localStorage.getItem(wr), o = window.localStorage.getItem(Tr), s = window.localStorage.getItem(Er);
+					if (i = window.localStorage.getItem(Dr) ?? "", e) {
 						let r = JSON.parse(e);
-						Nt.current = JSON.stringify(Rn(r)), Bt(r), t = !0, n = zn(r);
+						jt.current = JSON.stringify(Qn(r)), zt(r), t = !0, n = $n(r);
 					}
 					if (a) {
 						let e = JSON.parse(a);
 						Array.isArray(e) && $e(e);
 					}
-					o && nt(Ir(JSON.parse(o))), s && (r = Lr(JSON.parse(s)), rt(r), r.rememberPassphrase && i && ot(i), ut(r.gistId ? "已读取云同步配置，准备连接云端" : "未连接云同步"));
+					o && tt(Qr(JSON.parse(o))), s && (r = $r(JSON.parse(s)), it(r), r.rememberPassphrase && i && ot(i), ut(r.gistId ? "已读取云同步配置，准备连接云端" : "未连接云同步"));
 				} catch {
-					vt("本地数据读取失败，原数据已保留；已暂停自动保存，请先恢复有效备份后刷新。");
+					U("本地数据读取失败，原数据已保留；已暂停自动保存，请先恢复有效备份后刷新。");
 					return;
 				}
 				let a = r.gistId.trim() && r.token.trim() && r.rememberPassphrase && !!i.trim();
-				if (At.current = n && !!r.gistId.trim(), a && n) At.current = !0, vt("已恢复本机修改，尚未同步云端"), ut("本机有未同步修改，已保留；请保存到云端，或核对后手动拉取。");
+				if (kt.current = n && !!r.gistId.trim(), a && n) kt.current = !0, U("已恢复本机修改，尚未同步云端"), ut("本机有未同步修改，已保留；请保存到云端，或核对后手动拉取。");
 				else if (a) {
-					kt.current = !0, ft(!0), ut("正在打开时自动拉取云端数据…");
+					Dt.current = !0, ft(!0), ut("正在打开时自动拉取云端数据…");
 					try {
-						let t = await Qr(r.gistId, r.token, i);
+						let t = await mi(r.gistId, r.token, i);
 						if (e) return;
-						nn(t);
+						tn(t);
 						let n = (/* @__PURE__ */ new Date()).toISOString();
-						zt({
+						Lt({
 							...r,
 							lastPulledAt: n
-						}, i), vt("已从云端自动恢复最新数据"), ut(`云端数据已自动拉取 · ${Br(n)}`);
+						}, i), U("已从云端自动恢复最新数据"), ut(`云端数据已自动拉取 · ${ni(n)}`);
 					} catch {
-						At.current = !0, e || (vt(t ? "已恢复本机数据，云端自动拉取失败" : "已启用自动保存，云端自动拉取失败"), ut("打开时自动拉取失败，请检查同步密码、Token 和 Gist ID。"));
+						kt.current = !0, e || (U(t ? "已恢复本机数据，云端自动拉取失败" : "已启用自动保存，云端自动拉取失败"), ut("打开时自动拉取失败，请检查同步密码、Token 和 Gist ID。"));
 					} finally {
-						kt.current = !1, e || ft(!1);
+						Dt.current = !1, e || ft(!1);
 					}
-				} else vt(t ? "已恢复上次保存的数据" : "已启用自动保存"), t || It(Ft(), !0);
-				e || Et(!0);
+				} else U(t ? "已恢复上次保存的数据" : "已启用自动保存"), t || Ft(Pt(), !0);
+				e || Tt(!0);
 			})();
 		}, 0);
 		return () => {
 			e = !0, window.clearTimeout(t);
 		};
 	}, []);
-	let Vt = (0, _.useEffectEvent)(() => {
-		if (!Tt || At.current || kt.current || !B.autoSync || !B.gistId.trim() || !B.token.trim() || !at.trim()) return;
-		let e = Lt();
-		Hn(e) !== jt.current && an(!0, e);
-	}), Ht = (0, _.useEffectEvent)(() => {
-		if (Tt) try {
-			It(), vt(`本机已自动保存 · ${(/* @__PURE__ */ new Date()).toLocaleTimeString("zh-CN", {
+	let Bt = (0, _.useEffectEvent)(() => {
+		if (!Ct || kt.current || Dt.current || !rt.autoSync || !rt.gistId.trim() || !rt.token.trim() || !B.trim()) return;
+		let e = It();
+		nr(e) !== At.current && nn(!0, e);
+	}), Vt = (0, _.useEffectEvent)(() => {
+		if (Ct) try {
+			Ft(), U(`本机已自动保存 · ${(/* @__PURE__ */ new Date()).toLocaleTimeString("zh-CN", {
 				hour: "2-digit",
 				minute: "2-digit",
 				second: "2-digit"
 			})}`);
 		} catch (e) {
-			vt(e instanceof Error && e.message === "其他页面已更新数据，本页暂停保存；刷新前请先导出本页备份" ? Ln : "本机保存失败，请立即导出备份");
+			U(e instanceof Error && e.message === "其他页面已更新数据，本页暂停保存；刷新前请先导出本页备份" ? Zn : "本机保存失败，请立即导出备份");
 		}
 	});
 	(0, _.useEffect)(() => {
-		if (!Tt) return;
+		if (!Ct) return;
 		let e = window.setInterval(() => {
-			Ht(), Vt();
-		}, 3e4), t = () => Ht(), n = () => {
-			document.visibilityState === "hidden" && Ht();
+			Vt(), Bt();
+		}, 3e4), t = () => Vt(), n = () => {
+			document.visibilityState === "hidden" && Vt();
 		};
 		return window.addEventListener("pagehide", t), document.addEventListener("visibilitychange", n), () => {
 			window.clearInterval(e), window.removeEventListener("pagehide", t), document.removeEventListener("visibilitychange", n);
 		};
-	}, [Tt]), (0, _.useEffect)(() => {
-		if (!Tt) return;
+	}, [Ct]), (0, _.useEffect)(() => {
+		if (!Ct) return;
 		let e = window.setTimeout(() => {
-			Ht(), Dt.current && window.clearTimeout(Dt.current), Dt.current = window.setTimeout(() => Vt(), 3500);
+			Vt(), Et.current && window.clearTimeout(Et.current), Et.current = window.setTimeout(() => Bt(), 3500);
 		}, 300);
 		return () => {
-			window.clearTimeout(e), Dt.current && window.clearTimeout(Dt.current);
+			window.clearTimeout(e), Et.current && window.clearTimeout(Et.current);
 		};
 	}, [
-		Tt,
+		Ct,
 		t,
 		r,
 		a,
@@ -15598,52 +16068,52 @@ function ei() {
 		Oe,
 		Pe,
 		z,
-		Be,
+		ze,
 		Ve,
 		We,
 		Ke,
 		Je,
 		Xe,
-		B.autoSync,
-		B.gistId,
-		B.token,
-		at
+		rt.autoSync,
+		rt.gistId,
+		rt.token,
+		B
 	]);
-	async function Wt() {
-		if (!(!Tt || kt.current)) try {
-			let e = Lt();
-			It(e.data), vt(`本机已保存 · ${Br((/* @__PURE__ */ new Date()).toISOString())}`), B.token.trim() && at.trim() ? vt(await an(!1, e) ? "当前数据已保存到本机和云端" : "本机已保存，云端未更新") : ut("未连接云同步，仅保存到本机");
+	async function Ht() {
+		if (!(!Ct || Dt.current)) try {
+			let e = It();
+			Ft(e.data), U(`本机已保存 · ${ni((/* @__PURE__ */ new Date()).toISOString())}`), rt.token.trim() && B.trim() ? U(await nn(!1, e) ? "当前数据已保存到本机和云端" : "本机已保存，云端未更新") : ut("未连接云同步，仅保存到本机");
 		} catch (e) {
-			vt(e instanceof Error && e.message === "其他页面已更新数据，本页暂停保存；刷新前请先导出本页备份" ? Ln : "保存失败，请立即导出备份；本次修改尚未确认保存");
+			U(e instanceof Error && e.message === "其他页面已更新数据，本页暂停保存；刷新前请先导出本页备份" ? Zn : "保存失败，请立即导出备份；本次修改尚未确认保存");
 		}
 	}
-	async function Gt() {
+	async function Wt() {
 		let e = {
 			id: `${Date.now()}`,
 			createdAt: (/* @__PURE__ */ new Date()).toISOString(),
-			data: Ft()
+			data: Pt()
 		}, t = [e, ...Qe];
 		try {
-			It(e.data), window.localStorage.setItem(ur, JSON.stringify(t));
+			Ft(e.data), window.localStorage.setItem(wr, JSON.stringify(t));
 		} catch {
-			vt("新快照未保存，已有历史未裁剪。请下载本地完整备份并检查浏览器存储空间。");
+			U("新快照未保存，已有历史未裁剪。请下载本地完整备份并检查浏览器存储空间。");
 			return;
 		}
-		$e(t), mt(!0), vt("历史版本已保存，正在同步云端…"), vt(await an(!1, Lt({
+		$e(t), mt(!0), U("历史版本已保存，正在同步云端…"), U(await nn(!1, It({
 			data: e.data,
 			snapshots: t
 		})) ? "完整版本已保存并上传云端" : "完整版本已保存到本机，云端未更新");
 	}
+	function Gt(e) {
+		window.confirm(`确定恢复 ${ni(e.createdAt)} 的版本吗？当前数据会被该版本覆盖。`) && (zt(e.data), Ft(e.data), U("历史版本已恢复并自动保存"));
+	}
 	function Kt(e) {
-		window.confirm(`确定恢复 ${Br(e.createdAt)} 的版本吗？当前数据会被该版本覆盖。`) && (Bt(e.data), It(e.data), vt("历史版本已恢复并自动保存"));
-	}
-	function Yt(e) {
 		let t = Qe.filter((t) => t.id !== e);
-		$e(t), window.localStorage.setItem(ur, JSON.stringify(t));
+		$e(t), window.localStorage.setItem(wr, JSON.stringify(t));
 	}
-	function Xt() {
-		if (!(!Tt || dt)) try {
-			let e = Un(Lt(), window.crypto.randomUUID().slice(0, 8)), t = URL.createObjectURL(new Blob([e.content], { type: "application/json" })), n = document.createElement("a");
+	function Yt() {
+		if (!(!Ct || dt)) try {
+			let e = rr(It(), window.crypto.randomUUID().slice(0, 8)), t = URL.createObjectURL(new Blob([e.content], { type: "application/json" })), n = document.createElement("a");
 			n.href = t, n.download = e.name, document.body.appendChild(n);
 			try {
 				n.click();
@@ -15651,134 +16121,134 @@ function ei() {
 				n.remove(), window.setTimeout(() => URL.revokeObjectURL(t), 1e3);
 			}
 			let r = e.summary, i = `已发起本地完整备份下载：${e.name}。${r.ledgerMonths} 个月账本、${r.datedEntries} 笔日期明细、${r.reviews} 期复盘、${r.updates} 次更新前后记录、${r.weeklyNotes} 条独立周说明、${r.snapshots} 个历史快照、${r.monthlyArchives} 条月度存档。包含当前仍保留的全部历史，不含未提交的复盘输入；本次导出未上传云端。`;
-			vt(i), bt(i);
+			U(i), yt(i);
 		} catch {
 			let e = "本地备份未能生成，请重试。账本与云端数据未因本次导出而修改。";
-			vt(e), bt(e);
+			U(e), yt(e);
 		}
 	}
-	function Zt(e, t) {
+	function Xt(e, t) {
 		let n = {
 			...e[t],
 			reviewUpdates: s
-		}, r = URL.createObjectURL(new Blob([JSON.stringify(Lt({ data: n }), null, 2)], { type: "application/json" })), i = document.createElement("a");
+		}, r = URL.createObjectURL(new Blob([JSON.stringify(It({ data: n }), null, 2)], { type: "application/json" })), i = document.createElement("a");
 		i.href = r, i.download = `finance-${e.asOf}-${t}-${e.id.replace(/[^a-zA-Z0-9-]/g, "_")}.json`, i.click(), window.setTimeout(() => URL.revokeObjectURL(r), 1e3);
 	}
-	async function Qt(e) {
+	async function Zt(e) {
 		try {
 			let t = JSON.parse(await e.text());
 			if (!t.data || !Array.isArray(t.data.accounts) || !Array.isArray(t.data.monthlyRecords)) throw Error("invalid backup");
-			if (Bt(t.data), It(t.data), Array.isArray(t.snapshots)) {
+			if (zt(t.data), Ft(t.data), Array.isArray(t.snapshots)) {
 				let e = t.snapshots;
-				$e(e), window.localStorage.setItem(ur, JSON.stringify(e));
+				$e(e), window.localStorage.setItem(wr, JSON.stringify(e));
 			}
 			if (Array.isArray(t.monthlyArchives)) {
-				let e = Ir(t.monthlyArchives);
-				nt(e), window.localStorage.setItem(dr, JSON.stringify(e));
+				let e = Qr(t.monthlyArchives);
+				tt(e), window.localStorage.setItem(Tr, JSON.stringify(e));
 			}
-			vt("备份已导入并自动保存");
+			U("备份已导入并自动保存");
 		} catch {
 			window.alert("无法导入：请选择由本网页导出的 JSON 备份文件。");
 		} finally {
-			Pt.current && (Pt.current.value = "");
+			Nt.current && (Nt.current.value = "");
 		}
 	}
-	function $t(e) {
-		zt({
-			...B,
+	function Qt(e) {
+		Lt({
+			...rt,
 			...e
 		});
 	}
-	function en(e) {
-		ot(e), B.rememberPassphrase && (e.trim() ? window.localStorage.setItem(pr, e) : window.localStorage.removeItem(pr));
+	function $t(e) {
+		ot(e), rt.rememberPassphrase && (e.trim() ? window.localStorage.setItem(Dr, e) : window.localStorage.removeItem(Dr));
 	}
-	function tn() {
-		zt({
+	function en() {
+		Lt({
 			gistId: "",
 			token: "",
 			autoSync: !1,
 			rememberPassphrase: !1
 		}), ot(""), ut("已断开云同步配置");
 	}
-	function nn(e) {
-		Bt(e.data);
-		let t = Array.isArray(e.snapshots) ? e.snapshots : [], n = Ir(e.monthlyArchives);
-		$e(t), nt(n), It(e.data, !0), window.localStorage.setItem(ur, JSON.stringify(t)), window.localStorage.setItem(dr, JSON.stringify(n)), jt.current = Hn(e), At.current = !1;
+	function tn(e) {
+		zt(e.data);
+		let t = Array.isArray(e.snapshots) ? e.snapshots : [], n = Qr(e.monthlyArchives);
+		$e(t), tt(n), Ft(e.data, !0), window.localStorage.setItem(wr, JSON.stringify(t)), window.localStorage.setItem(Tr, JSON.stringify(n)), At.current = nr(e), kt.current = !1;
 	}
-	async function an(e = !1, t = Lt()) {
-		if (!Tt || kt.current) return !1;
-		if (!B.token.trim()) return e || (y((e) => e.includes("cloudSync") ? e : [...e, "cloudSync"]), window.alert("请先填写 GitHub Token。")), !1;
-		if (!at.trim()) return e || (y((e) => e.includes("cloudSync") ? e : [...e, "cloudSync"]), window.alert("请先填写同步密码。这个密码用于加密云端数据。")), !1;
-		kt.current = !0, ft(!0), e || ut("正在加密并上传到 GitHub Gist…");
+	async function nn(e = !1, t = It()) {
+		if (!Ct || Dt.current) return !1;
+		if (!rt.token.trim()) return e || (y((e) => e.includes("cloudSync") ? e : [...e, "cloudSync"]), window.alert("请先填写 GitHub Token。")), !1;
+		if (!B.trim()) return e || (y((e) => e.includes("cloudSync") ? e : [...e, "cloudSync"]), window.alert("请先填写同步密码。这个密码用于加密云端数据。")), !1;
+		Dt.current = !0, ft(!0), e || ut("正在加密并上传到 GitHub Gist…");
 		try {
-			It(t.data);
-			let n = await Zr({
+			Ft(t.data);
+			let n = await pi({
 				backup: t,
-				gistId: B.gistId,
-				passphrase: at,
-				token: B.token
+				gistId: rt.gistId,
+				passphrase: B,
+				token: rt.token
 			}), r = (/* @__PURE__ */ new Date()).toISOString();
-			zt({
-				...B,
+			Lt({
+				...rt,
 				gistId: n.id,
 				lastPushedAt: r
-			}), jt.current = Hn(t), At.current = !1;
-			let i = Vn(window.localStorage, lr, t.data);
-			return ut(i ? `${e ? "已自动云同步" : "云端保存完成"} · ${Br(r)}` : "上一版已上传，最新本机修改待同步"), i;
+			}), At.current = nr(t), kt.current = !1;
+			let i = tr(window.localStorage, Cr, t.data);
+			return ut(i ? `${e ? "已自动云同步" : "云端保存完成"} · ${ni(r)}` : "上一版已上传，最新本机修改待同步"), i;
 		} catch (t) {
 			return ut("云端保存失败，请检查 Token、Gist ID 和网络。"), e || window.alert(t instanceof Error ? t.message : "云端保存失败"), !1;
 		} finally {
-			kt.current = !1, ft(!1);
+			Dt.current = !1, ft(!1);
 		}
 	}
-	async function cn() {
-		if (!kt.current) {
-			if (!B.gistId.trim()) {
+	async function rn() {
+		if (!Dt.current) {
+			if (!rt.gistId.trim()) {
 				window.alert("请先填写 Gist ID，或先上传一次创建云端存档。");
 				return;
 			}
-			if (!B.token.trim()) {
+			if (!rt.token.trim()) {
 				window.alert("请先填写 GitHub Token。");
 				return;
 			}
-			if (!at.trim()) {
+			if (!B.trim()) {
 				window.alert("请先填写同步密码。");
 				return;
 			}
 			if (window.confirm("确定从云端覆盖当前本机数据吗？建议覆盖前先导出备份。")) {
-				kt.current = !0, ft(!0), ut("正在从 GitHub Gist 拉取并解密…");
+				Dt.current = !0, ft(!0), ut("正在从 GitHub Gist 拉取并解密…");
 				try {
-					nn(await Qr(B.gistId, B.token, at));
+					tn(await mi(rt.gistId, rt.token, B));
 					let e = (/* @__PURE__ */ new Date()).toISOString();
-					zt({
-						...B,
+					Lt({
+						...rt,
 						lastPulledAt: e
-					}), vt("已从云端恢复并自动保存到本机"), ut(`云端数据已拉取 · ${Br(e)}`);
+					}), U("已从云端恢复并自动保存到本机"), ut(`云端数据已拉取 · ${ni(e)}`);
 				} catch (e) {
 					ut("云端拉取失败，请检查同步密码、Token 和 Gist ID。"), window.alert(e instanceof Error ? e.message : "云端拉取失败");
 				} finally {
-					kt.current = !1, ft(!1);
+					Dt.current = !1, ft(!1);
 				}
 			}
 		}
 	}
-	let ln = k.find((e) => e.id === O) ?? k[0], dn = (0, _.useMemo)(() => Fn(k, d, r, s), [
+	let an = k.find((e) => e.id === O) ?? k[0], on = (0, _.useMemo)(() => Yn(k, d, r, s), [
 		k,
 		d,
 		r,
 		s
-	]), fn = dn.months.find((e) => e.id === ln.id), pn = ue(ln.id), mn = `${pn.start} 至 ${pn.end}`, hn = fn.salary, gn = fn.stockIncome, _n = fn.otherIncome, vn = ln.budgets, yn = fn.budgets, bn = (e) => {
+	]), sn = on.months.find((e) => e.id === an.id), cn = ue(an.id), ln = `${cn.start} 至 ${cn.end}`, un = sn.salary, dn = sn.stockIncome, fn = sn.otherIncome, pn = an.budgets, mn = sn.budgets, hn = (e) => {
 		let t = ue(e);
 		return C(We, t.start, t.end);
-	}, Sn = bn(ln.id), Dn = (e) => Math.round((Sr(dn.months.find((t) => t.id === e.id) ?? e) + bn(e.id).total) * 100) / 100, kn = hn + Math.max(gn, 0) + _n, Mn = j(t), Pn = Mn[t.mode], Gn = t.mode === "normal" ? "普通月" : "出差月", Kn = A(t, Xe), Zn = M.filter((e) => e.includedInPersonal !== !1), ir = !!l || s.some((e) => e.published && e.module === "accounts"), mr = P(Zn.map((e) => ({
+	}, gn = hn(an.id), _n = (e) => Math.round((Rr(on.months.find((t) => t.id === e.id) ?? e) + hn(e.id).total) * 100) / 100, vn = un + Math.max(dn, 0) + fn, bn = j(t), Cn = bn[t.mode], wn = t.mode === "normal" ? "普通月" : "出差月", En = A(t, Xe), Dn = M.filter((e) => e.includedInPersonal !== !1), On = !!l || s.some((e) => e.published && e.module === "accounts"), kn = P(Dn.map((e) => ({
 		...e,
-		reserve: Dr(e)
-	})), We), gr = Zn.filter((e) => Dr(e) === "应急储备"), K = (() => {
-		let e = Zn.reduce((e, t) => e + t.balance, 0), n = Zn.filter(Or), r = n.reduce((e, t) => e + t.balance, 0), i = Zn.filter((e) => Cr(e) === "aShare").reduce((e, t) => e + t.balance, 0), a = Zn.filter((e) => Cr(e) === "usShare").reduce((e, t) => e + t.balance, 0), o = i + a, s = Zn.filter(Tr).reduce((e, t) => e + t.balance, 0), c = Zn.filter(Er).reduce((e, t) => e + t.balance, 0), l = s + c, u = kr(Ue), d = Zn.some(Tr) || ir ? s : u.hasTravel ? u.travelCurrent : Se, f = Zn.some(Er) || ir ? c : u.hasLearning ? u.learningCurrent : we, p = gr.length ? gr.reduce((e, t) => e + t.balance, 0) : ir ? 0 : u.hasEmergency ? u.emergencyCurrent : Te, m = u.parentCurrent, h = u.partnerCurrent, g = ir ? 0 : u.otherCurrent, _ = h, v = d + f + g, y = ir ? 0 : Math.max(0, v - l), b = e - o - l - (gr.length ? p : 0), x = Zn.filter((e) => e.liquid).reduce((e, t) => e + t.balance, 0), S = Dn(ln), ee = En(kn, S, t), C = vn.reduce((e, t) => e + t.plan, 0), te = ee.remaining, w = yn.filter((e) => e.fixed).reduce((e, t) => e + t.actual, 0), T = vn.filter((e) => e.required).reduce((e, t) => e + t.plan, 0), E = me({
+		reserve: Ur(e)
+	})), We), An = Dn.filter((e) => Ur(e) === "应急储备"), W = (() => {
+		let e = Dn.reduce((e, t) => e + t.balance, 0), n = Dn.filter(Wr), r = n.reduce((e, t) => e + t.balance, 0), i = Dn.filter((e) => zr(e) === "aShare").reduce((e, t) => e + t.balance, 0), a = Dn.filter((e) => zr(e) === "usShare").reduce((e, t) => e + t.balance, 0), o = i + a, s = Dn.filter(Vr).reduce((e, t) => e + t.balance, 0), c = Dn.filter(Hr).reduce((e, t) => e + t.balance, 0), l = s + c, u = Gr(Ue), d = Dn.some(Vr) || On ? s : u.hasTravel ? u.travelCurrent : Se, f = Dn.some(Hr) || On ? c : u.hasLearning ? u.learningCurrent : we, p = An.length ? An.reduce((e, t) => e + t.balance, 0) : On ? 0 : u.hasEmergency ? u.emergencyCurrent : Te, m = u.parentCurrent, h = u.partnerCurrent, g = On ? 0 : u.otherCurrent, _ = h, v = d + f + g, y = On ? 0 : Math.max(0, v - l), b = e - o - l - (An.length ? p : 0), x = Dn.filter((e) => e.liquid).reduce((e, t) => e + t.balance, 0), S = _n(an), ee = Bn(vn, S, t), C = pn.reduce((e, t) => e + t.plan, 0), te = ee.remaining, w = mn.filter((e) => e.fixed).reduce((e, t) => e + t.actual, 0), T = pn.filter((e) => e.required).reduce((e, t) => e + t.plan, 0), E = me({
 			holdings: N,
 			fxUsd: I,
 			fxHkd: fe
-		}), ne = N.reduce((e, t) => e + ti(t.cost, t.currency, I, fe), 0), D = N.filter((e) => e.market === "A股").reduce((e, t) => e + ti(t.value, t.currency, I, fe), 0), O = N.filter((e) => e.market === "美股").reduce((e, t) => e + ti(t.value, t.currency, I, fe), 0), re = N.filter((e) => e.market === "港股").reduce((e, t) => e + ti(t.value, t.currency, I, fe), 0), ie = Pe.reduce((e, t) => e + t.amount, 0), k = z.reduce((e, t) => e + t.amount, 0), ae = e + E + y + (gr.length ? 0 : p) + ie, A = Xe.filter((e) => e.direction === "outflow").reduce((e, t) => e + t.amount, 0), j = (e, t) => Je.includes(e) ? 0 : t, M = j("spendingPlan", C), oe = u.hasTravel ? u.travelActualMonthly : Se, se = u.hasLearning ? u.learningActualMonthly : we, ce = u.hasParent ? u.parentActualMonthly : 0, P = u.hasPartner ? u.partnerActualMonthly : 0, F = u.hasEmergency ? u.emergencyActualMonthly : 0, le = u.hasTravel ? u.travelMonthly : Se, ue = u.hasLearning ? u.learningMonthly : we, de = u.hasParent ? u.parentMonthly : 0, pe = u.hasPartner ? u.partnerMonthly : 0, ge = t.rows.find((e) => e.id === "emergency")?.[t.mode] ?? 0, ve = j("travelSaving", oe), ye = j("learningSaving", se), xe = j("parentSaving", ce), Ce = j("partnerSaving", P), L = j("emergencyFund", F), Ee = j("aSharePlan", he) + j("usSharePlan", _e) + j("hkSharePlan", be), R = ve + ye + xe + Ce + L + Ee + A, ke = ee.surplus, Ae = kn ? w / kn : 0, je = kn ? ee.reserved / kn : 0, Me = Math.max(0, Oe), Ne = Me * De, Fe = Me ? p / Me : 0, Ie = ae ? k / ae : 0, Le = An(kn, ke, ee.reserved, Fe, De, Ie, E, ne), Re = Le.score;
+		}), ne = N.reduce((e, t) => e + _i(t.cost, t.currency, I, fe), 0), D = N.filter((e) => e.market === "A股").reduce((e, t) => e + _i(t.value, t.currency, I, fe), 0), O = N.filter((e) => e.market === "美股").reduce((e, t) => e + _i(t.value, t.currency, I, fe), 0), re = N.filter((e) => e.market === "港股").reduce((e, t) => e + _i(t.value, t.currency, I, fe), 0), ie = Pe.reduce((e, t) => e + t.amount, 0), k = z.reduce((e, t) => e + t.amount, 0), ae = e + E + y + (An.length ? 0 : p) + ie, A = Xe.filter((e) => e.direction === "outflow").reduce((e, t) => e + t.amount, 0), j = (e, t) => Je.includes(e) ? 0 : t, M = j("spendingPlan", C), oe = u.hasTravel ? u.travelActualMonthly : Se, se = u.hasLearning ? u.learningActualMonthly : we, ce = u.hasParent ? u.parentActualMonthly : 0, P = u.hasPartner ? u.partnerActualMonthly : 0, F = u.hasEmergency ? u.emergencyActualMonthly : 0, le = u.hasTravel ? u.travelMonthly : Se, ue = u.hasLearning ? u.learningMonthly : we, de = u.hasParent ? u.parentMonthly : 0, pe = u.hasPartner ? u.partnerMonthly : 0, ge = t.rows.find((e) => e.id === "emergency")?.[t.mode] ?? 0, ve = j("travelSaving", oe), ye = j("learningSaving", se), xe = j("parentSaving", ce), Ce = j("partnerSaving", P), L = j("emergencyFund", F), Ee = j("aSharePlan", he) + j("usSharePlan", _e) + j("hkSharePlan", be), R = ve + ye + xe + Ce + L + Ee + A, ke = ee.surplus, Ae = vn ? w / vn : 0, je = vn ? ee.reserved / vn : 0, Me = Math.max(0, Oe), Ne = Me * De, Fe = Me ? p / Me : 0, Ie = ae ? k / ae : 0, Le = Wn(vn, ke, ee.reserved, Fe, De, Ie, E, ne), Re = Le.score;
 		return {
 			accountTotal: e,
 			totalSavingsAccountTotal: r,
@@ -15844,22 +16314,22 @@ function ei() {
 			emergencyTarget: Ne
 		};
 	})();
-	function wr(e, t) {
+	function jn(e, t) {
 		return {
 			id: t,
 			monthId: O,
-			label: ln.label,
+			label: an.label,
 			savedAt: e,
-			income: kn,
-			spending: K.spendingActual,
-			allocation: K.budgetUsage.reserved,
-			surplus: K.monthlySurplus,
-			accountTotal: K.accountTotal,
-			totalAssets: K.totalAssets,
-			netWorth: K.netWorth,
-			totalDebt: K.totalDebt,
-			emergencyFund: K.currentEmergencyFund,
-			savings: K.totalSavingsAccountTotal,
+			income: vn,
+			spending: W.spendingActual,
+			allocation: W.budgetUsage.reserved,
+			surplus: W.monthlySurplus,
+			accountTotal: W.accountTotal,
+			totalAssets: W.totalAssets,
+			netWorth: W.netWorth,
+			totalDebt: W.totalDebt,
+			emergencyFund: W.currentEmergencyFund,
+			savings: W.totalSavingsAccountTotal,
 			accounts: M.map((e) => ({
 				id: e.id,
 				name: e.name,
@@ -15870,35 +16340,35 @@ function ei() {
 			}))
 		};
 	}
-	async function Fr() {
-		let e = (/* @__PURE__ */ new Date()).toISOString(), t = Ir([wr(e, `${O}-${e}`), ...et]);
+	async function Mn() {
+		let e = (/* @__PURE__ */ new Date()).toISOString(), t = Qr([jn(e, `${O}-${e}`), ...et]);
 		try {
-			It(), window.localStorage.setItem(dr, JSON.stringify(t));
+			Ft(), window.localStorage.setItem(Tr, JSON.stringify(t));
 		} catch {
-			vt("新月报未保存，已有存档未裁剪。请下载本地完整备份并检查浏览器存储空间。");
+			U("新月报未保存，已有存档未裁剪。请下载本地完整备份并检查浏览器存储空间。");
 			return;
 		}
-		nt(t), y((e) => e.includes("monthlyArchive") ? e : [...e, "monthlyArchive"]), vt(`${ln.label} 月报已保存，正在同步云端…`), vt(await an(!1, Lt({ monthlyArchives: t })) ? `${ln.label} 月报已保存并上传云端` : `${ln.label} 月报已保存到本机，云端未更新`);
+		tt(t), y((e) => e.includes("monthlyArchive") ? e : [...e, "monthlyArchive"]), U(`${an.label} 月报已保存，正在同步云端…`), U(await nn(!1, It({ monthlyArchives: t })) ? `${an.label} 月报已保存并上传云端` : `${an.label} 月报已保存到本机，云端未更新`);
 	}
-	function Hr(e) {
+	function Nn(e) {
 		let t = et.filter((t) => t.id !== e);
-		nt(t), window.localStorage.setItem(dr, JSON.stringify(t));
+		tt(t), window.localStorage.setItem(Tr, JSON.stringify(t));
 	}
-	let Gr = wr("current-preview", `current-${O}`), Kr = et.find((e) => e.monthId === O), qr = Kr ?? Gr, Jr = Wr(et, O), Yr = Ur(Wn(Ir([Gr, ...et.filter((e) => e.monthId !== O)]))), Xr = (() => {
-		let e = [], t = mr.available;
+	let Pn = jn("current-preview", `current-${O}`), In = et.find((e) => e.monthId === O), Vn = In ?? Pn, Un = oi(et, O), Kn = ai(ir(Qr([Pn, ...et.filter((e) => e.monthId !== O)]))), Jn = (() => {
+		let e = [], t = kn.available;
 		for (let n = 0; n < 6; n += 1) {
-			let r = yr(je().slice(0, 7), n + 1), { inflow: i, outflow: a } = Kn;
+			let r = Fr(je().slice(0, 7), n + 1), { inflow: i, outflow: a } = En;
 			t += i - a, e.push({
-				month: vr(br(r)),
+				month: Pr(Ir(r)),
 				inflow: i,
 				outflow: a,
 				balance: t
 			});
 		}
 		return e;
-	})(), ei = (() => {
+	})(), ar = (() => {
 		let e = je().slice(0, 7);
-		return [...Be.map((e) => ({
+		return [...ze.map((e) => ({
 			date: e.date,
 			item: e.name,
 			inflow: e.kind === "定存" ? e.amount : 0,
@@ -15911,8 +16381,8 @@ function ei() {
 			outflow: 0,
 			kind: "收入"
 		}].filter((e) => e.date >= je()).sort((e, t) => e.date.localeCompare(t.date));
-	})(), ai = [
-		...Sn.rows.map((e) => ({
+	})(), or = [
+		...gn.rows.map((e) => ({
 			date: e.actualDate,
 			item: e.name,
 			inflow: 0,
@@ -15926,15 +16396,15 @@ function ei() {
 			outflow: e.flow === "expense" ? e.amount : 0,
 			kind: "已记账"
 		})),
-		...jn(Be, O, pn)
+		...Gn(ze, O, cn)
 	].sort((e, t) => e.date.localeCompare(t.date));
-	function oi(e, t) {
+	function dr(e, t) {
 		oe((n) => n.map((n) => n.id === e ? {
 			...n,
 			...t
 		} : n));
 	}
-	function si() {
+	function vr() {
 		let e = M.length + 1;
 		oe((t) => [...t, {
 			id: `account-${Date.now()}`,
@@ -15945,10 +16415,10 @@ function ei() {
 			liquid: !0
 		}]);
 	}
-	function ci(e) {
+	function Or(e) {
 		oe((t) => t.length > 1 ? t.filter((t) => t.id !== e) : t);
 	}
-	function li(e, t) {
+	function jr(e, t) {
 		oe((n) => {
 			let r = n.findIndex((t) => t.id === e), i = n.findIndex((e) => e.id === t);
 			if (r < 0 || i < 0 || r === i) return n;
@@ -15956,15 +16426,15 @@ function ei() {
 			return a.splice(i, 0, o), a;
 		});
 	}
-	function ui(e, t) {
+	function Nr(e, t) {
 		ae((n) => n.map((n) => n.id === e ? {
 			...n,
 			...t
 		} : n));
 	}
-	function ki() {
+	function Br() {
 		ae((e) => {
-			let n = [...e].sort((e, t) => e.id.localeCompare(t.id)), r = n[n.length - 1] ?? Qn[0], [i, a] = r.id.split("-"), o = new Date(Number(i), Number(a) - 1, 1), s = new Date(o.getFullYear(), o.getMonth() + 1, 1), c = `${s.getFullYear()}-${String(s.getMonth() + 1).padStart(2, "0")}`, l = `${s.getFullYear()}年${s.getMonth() + 1}月`, u = r.budgets.length > 0 ? r.budgets : Xn, d = {
+			let n = [...e].sort((e, t) => e.id.localeCompare(t.id)), r = n[n.length - 1] ?? fr[0], [i, a] = r.id.split("-"), o = new Date(Number(i), Number(a) - 1, 1), s = new Date(o.getFullYear(), o.getMonth() + 1, 1), c = `${s.getFullYear()}-${String(s.getMonth() + 1).padStart(2, "0")}`, l = `${s.getFullYear()}年${s.getMonth() + 1}月`, u = r.budgets.length > 0 ? r.budgets : ur, d = {
 				id: c,
 				label: l,
 				salary: t.salary,
@@ -15976,7 +16446,7 @@ function ei() {
 			return re(c), [...e, d].sort((e, t) => e.id.localeCompare(t.id));
 		});
 	}
-	function Hi(e) {
+	function Zr(e) {
 		if (d.some((t) => t.date.startsWith(e + "-"))) {
 			window.alert("该月份有日期收支明细，请先处理明细，避免丢失已登记的收支。");
 			return;
@@ -15987,13 +16457,13 @@ function ei() {
 			return e === O && re((i[Math.max(0, r - 1)] ?? i[0]).id), i;
 		});
 	}
-	function Ui(e) {
-		e.salary !== t.salary && (ae((t) => ct(qn(t, e.salary, je().slice(0, 7)), t, d)), m((t) => ({
+	function ii(e) {
+		e.salary !== t.salary && (ae((t) => lt(sr(t, e.salary, je().slice(0, 7)), t, d)), m((t) => ({
 			...t,
 			income: e.salary
 		}))), n(e);
 	}
-	function Wi() {
+	function si() {
 		Ze((e) => [...e, {
 			id: `cashflow-${Date.now()}`,
 			name: `新增现金流 ${e.length + 1}`,
@@ -16001,16 +16471,16 @@ function ei() {
 			direction: "outflow"
 		}]);
 	}
-	function Gi(e, t) {
+	function ci(e, t) {
 		Ze((n) => n.map((n) => n.id === e ? {
 			...n,
 			...t
 		} : n));
 	}
-	function Ki(e) {
+	function li(e) {
 		Ze((t) => t.filter((t) => t.id !== e));
 	}
-	function qi(e, t) {
+	function ui(e, t) {
 		ae((n) => n.map((n) => n.id === O ? {
 			...n,
 			budgets: n.budgets.map((n) => n.id === e ? {
@@ -16019,7 +16489,7 @@ function ei() {
 			} : n)
 		} : n));
 	}
-	function Ji() {
+	function di() {
 		ae((e) => e.map((e) => e.id === O ? {
 			...e,
 			budgets: [...e.budgets, {
@@ -16032,7 +16502,7 @@ function ei() {
 			}]
 		} : e));
 	}
-	function Yi(e) {
+	function fi(e) {
 		if (d.some((t) => t.flow === "expense" && t.categoryId === e && t.date.startsWith(O + "-"))) {
 			window.alert("该分类有日期收支明细，请先修改明细分类或删除对应明细。");
 			return;
@@ -16042,35 +16512,35 @@ function ei() {
 			budgets: t.budgets.filter((t) => t.id !== e)
 		} : t));
 	}
-	function Xi() {
+	function gi() {
 		ae((e) => e.map((e) => e.id === O ? {
 			...e,
 			budgets: ht(e.budgets)
 		} : e));
 	}
-	function Zi(e, t, n, r) {
-		let i = st(k, d, e, t, n, r === "unassigned" ? void 0 : r);
-		It({
-			...Ft(),
+	function xi(e, t, n, r) {
+		let i = ct(k, d, e, t, n, r === "unassigned" ? void 0 : r);
+		Ft({
+			...Pt(),
 			monthlyRecords: i.records,
 			datedEntries: i.entries
 		}), ae(i.records), f(i.entries);
 	}
-	function Qi(e) {
-		let t = st(k, d, null, e);
-		It({
-			...Ft(),
+	function Si(e) {
+		let t = ct(k, d, null, e);
+		Ft({
+			...Pt(),
 			monthlyRecords: t.records,
 			datedEntries: t.entries
 		}), ae(t.records), f(t.entries);
 	}
-	function $i(e, t) {
+	function Ci(e, t) {
 		le((n) => n.map((n) => n.id === e ? {
 			...n,
 			...t
 		} : n));
 	}
-	function ea() {
+	function wi() {
 		le((e) => [...e, {
 			id: `holding-${Date.now()}`,
 			name: `新投资 ${e.length + 1}`,
@@ -16080,16 +16550,16 @@ function ei() {
 			currency: "CNY"
 		}]);
 	}
-	function ta(e) {
+	function Y(e) {
 		le((t) => t.length > 1 ? t.filter((t) => t.id !== e) : t);
 	}
-	function na(e, t) {
+	function Ti(e, t) {
 		Fe((n) => n.map((n) => n.id === e ? {
 			...n,
 			...t
 		} : n));
 	}
-	function ra() {
+	function Gi() {
 		Fe((e) => [...e, {
 			id: `balance-asset-${Date.now()}`,
 			name: `新资产 ${e.length + 1}`,
@@ -16135,7 +16605,7 @@ function ei() {
 		Re((t) => t.length > 1 ? t.filter((t) => t.id !== e) : t);
 	}
 	function da(e, n) {
-		n.monthly !== void 0 && Ve.some((t) => t.id === e && St(t) === "emergency") && Ui({
+		n.monthly !== void 0 && Ve.some((t) => t.id === e && St(t) === "emergency") && ii({
 			...t,
 			rows: t.rows.map((e) => e.id === "emergency" ? {
 				...e,
@@ -16157,11 +16627,11 @@ function ei() {
 		});
 	}
 	function pa(e) {
-		if (gr.length === 1) {
-			oi(gr[0].id, { balance: e });
+		if (An.length === 1) {
+			dr(An[0].id, { balance: e });
 			return;
 		}
-		gr.length > 1 || (Ee(e), fa("emergency", { current: e }));
+		An.length > 1 || (Ee(e), fa("emergency", { current: e }));
 	}
 	function ma() {
 		He((e) => [...e, {
@@ -16223,197 +16693,197 @@ function ei() {
 		return () => window.cancelAnimationFrame(e);
 	}, [S]);
 	function Sa() {
-		y(hr.map((e) => e.id));
+		y(kr.map((e) => e.id));
 	}
-	let Ca = z.length ? `${z.slice(0, 3).map((e) => `${e.name.trim() || "未命名负债"} ${W(e.amount)}`).join(" / ")}${z.length > 3 ? " / 更多" : ""}` : "暂无负债", wa = [
-		`旅游 ${W(K.travelSavings)}`,
-		`学习 ${W(K.learningSavings)}`,
-		K.otherSavings > 0 ? `其他 ${W(K.otherSavings)}` : ""
+	let Ca = z.length ? `${z.slice(0, 3).map((e) => `${e.name.trim() || "未命名负债"} ${K(e.amount)}`).join(" / ")}${z.length > 3 ? " / 更多" : ""}` : "暂无负债", wa = [
+		`旅游 ${K(W.travelSavings)}`,
+		`学习 ${K(W.learningSavings)}`,
+		W.otherSavings > 0 ? `其他 ${K(W.otherSavings)}` : ""
 	].filter(Boolean).join(" / "), Ta = {
 		label: "父母储蓄",
-		value: K.parentSavings,
-		detail: K.parentSavings > 0 || K.parentAllocation > 0 ? `当前 ${W(K.parentSavings)} / 本月投入 ${W(K.parentAllocation)}` : "目标管理父母储蓄，单独列示",
-		color: U[5]
+		value: W.parentSavings,
+		detail: W.parentSavings > 0 || W.parentAllocation > 0 ? `当前 ${K(W.parentSavings)} / 本月投入 ${K(W.parentAllocation)}` : "目标管理父母储蓄，单独列示",
+		color: G[5]
 	}, Ea = {
 		label: "家庭及伴侣储蓄",
-		value: K.familyFund,
-		detail: K.familyFund > 0 || K.partnerAllocation > 0 ? `伴侣基金 ${W(K.familyFund)} / 本月家庭投入 ${W(K.partnerAllocation)}` : "家庭共同资金单列，不计入个人总资产",
-		color: U[3],
+		value: W.familyFund,
+		detail: W.familyFund > 0 || W.partnerAllocation > 0 ? `伴侣基金 ${K(W.familyFund)} / 本月家庭投入 ${K(W.partnerAllocation)}` : "家庭共同资金单列，不计入个人总资产",
+		color: G[3],
 		className: "family-fund-item"
 	}, Da = {
 		label: "总负债",
-		value: K.totalDebt,
+		value: W.totalDebt,
 		detail: Ca,
-		color: U[4],
+		color: G[4],
 		className: "debt-breakdown-item"
 	}, Oa = [
-		K.aShareInvestmentReserve > 0 ? `A股待投 ${W(K.aShareInvestmentReserve)}` : "",
-		K.usShareInvestmentReserve > 0 ? `美股待投 ${W(K.usShareInvestmentReserve)}` : "",
-		K.accountSpecialSavings > 0 ? `专项 ${W(K.accountSpecialSavings)}` : ""
-	].filter(Boolean).join(" / "), ka = Pe.filter((e) => e.amount > 0).slice(0, 3).map((e) => `${e.name.trim() || "未命名资产"} ${W(e.amount)}`).join(" / ") || "来自资产负债表资产项", Aa = [
+		W.aShareInvestmentReserve > 0 ? `A股待投 ${K(W.aShareInvestmentReserve)}` : "",
+		W.usShareInvestmentReserve > 0 ? `美股待投 ${K(W.usShareInvestmentReserve)}` : "",
+		W.accountSpecialSavings > 0 ? `专项 ${K(W.accountSpecialSavings)}` : ""
+	].filter(Boolean).join(" / "), ka = Pe.filter((e) => e.amount > 0).slice(0, 3).map((e) => `${e.name.trim() || "未命名资产"} ${K(e.amount)}`).join(" / ") || "来自资产负债表资产项", Aa = [
 		{
 			label: "账户现金",
-			value: K.operatingAccountTotal,
+			value: W.operatingAccountTotal,
 			detail: Oa ? `不含 ${Oa}` : "日常账户余额",
-			color: U[0]
+			color: G[0]
 		},
 		{
 			label: "A股待投储蓄",
-			value: K.aShareInvestmentReserve,
+			value: W.aShareInvestmentReserve,
 			detail: "余额宝-8514，尚未进A股",
-			color: U[6]
+			color: G[6]
 		},
 		{
 			label: "美股待投储蓄",
-			value: K.usShareInvestmentReserve,
+			value: W.usShareInvestmentReserve,
 			detail: "中国银行8292，尚未进美股",
-			color: U[5]
+			color: G[5]
 		},
 		{
 			label: "已投资市值",
-			value: K.investmentValue,
-			detail: `A股 ${W(K.aShareValue)} / 美股 ${W(K.usShareValue)} / 港股 ${W(K.hkShareValue)}`,
-			color: U[1]
+			value: W.investmentValue,
+			detail: `A股 ${K(W.aShareValue)} / 美股 ${K(W.usShareValue)} / 港股 ${K(W.hkShareValue)}`,
+			color: G[1]
 		},
 		{
 			label: "个人专项储蓄",
-			value: K.totalSavings,
+			value: W.totalSavings,
 			detail: wa,
-			color: U[3]
+			color: G[3]
 		},
 		Ta,
 		{
 			label: "实物资产",
-			value: K.manualAssetTotal,
+			value: W.manualAssetTotal,
 			detail: ka,
-			color: U[5]
+			color: G[5]
 		},
 		{
 			label: "应急金",
-			value: K.currentEmergencyFund,
-			detail: `覆盖 ${K.emergencyCoverage.toFixed(1)} 月 / 目标 ${De} 月`,
-			color: U[2]
+			value: W.currentEmergencyFund,
+			detail: `覆盖 ${W.emergencyCoverage.toFixed(1)} 月 / 目标 ${De} 月`,
+			color: G[2]
 		}
 	], ja = [
 		...Aa.slice(0, 7),
 		Da,
 		...Aa.slice(7),
 		Ea
-	], Ma = Zn.filter((e) => e.balance !== 0).map((e) => ({
+	], Ma = Dn.filter((e) => e.balance !== 0).map((e) => ({
 		label: e.name.trim() || "未命名账户",
-		value: W(e.balance),
+		value: K(e.balance),
 		note: e.purpose.trim() || e.type.trim() || "账户"
 	})), Na = [
 		{
 			id: "monthly-overview-income",
 			title: "所选月已录收入",
-			value: W(kn),
-			detail: `${mn} / 工资 ${W(hn)} / 其他及股票收益 ${W(_n + Math.max(gn, 0))}`,
+			value: K(vn),
+			detail: `${ln} / 工资 ${K(un)} / 其他及股票收益 ${K(fn + Math.max(dn, 0))}`,
 			tone: "blue"
 		},
 		{
 			id: "monthly-overview-living",
 			title: "所选月实际支出",
-			value: R(K.spendingActual),
-			detail: `${mn} / 账本实际支出 ${R(Sr(fn))} + 大花费项目实付 ${R(Sn.total)}`,
+			value: R(W.spendingActual),
+			detail: `${ln} / 账本实际支出 ${R(Rr(sn))} + 大花费项目实付 ${R(gn.total)}`,
 			tone: "green"
 		},
 		{
 			id: "monthly-overview-surplus",
 			title: "所选月实际收支结余",
-			value: R(Math.round((kn - K.spendingActual) * 100) / 100),
+			value: R(Math.round((vn - W.spendingActual) * 100) / 100),
 			detail: "已录收入 - 实际支出；预算预留仅在可花预算剩余中扣除",
 			tone: "violet"
 		},
 		{
 			id: "monthly-overview-remaining",
 			title: "所选月可花预算剩余",
-			value: R(K.budgetUsage.remaining),
-			detail: `${Gn}总预算 ${W(K.budgetUsage.budget)} - 含预留支出 ${W(K.budgetUsage.spending)}`,
-			tone: K.budgetUsage.remaining < 0 ? "red" : "amber"
+			value: R(W.budgetUsage.remaining),
+			detail: `${wn}总预算 ${K(W.budgetUsage.budget)} - 含预留支出 ${K(W.budgetUsage.spending)}`,
+			tone: W.budgetUsage.remaining < 0 ? "red" : "amber"
 		},
 		{
 			title: "当前账户余额",
-			value: W(K.accountTotal),
-			detail: `${Ma.length} 个非零账户 / 可提取 ${W(mr.liquidCash)} / 扣除专项后可自由动用 ${W(mr.available)}`,
-			tone: mr.available < 0 ? "red" : "green",
+			value: K(W.accountTotal),
+			detail: `${Ma.length} 个非零账户 / 可提取 ${K(kn.liquidCash)} / 扣除专项后可自由动用 ${K(kn.available)}`,
+			tone: kn.available < 0 ? "red" : "green",
 			items: Ma
 		},
 		{
 			title: "目前总储蓄",
-			value: W(K.totalSavingsAccountTotal),
-			detail: `${K.totalSavingsAccountCount} 个储蓄账户 / 不含工行2616、微信、现金 / A股待投 ${W(K.aShareInvestmentReserve)} / 美股待投 ${W(K.usShareInvestmentReserve)}`,
+			value: K(W.totalSavingsAccountTotal),
+			detail: `${W.totalSavingsAccountCount} 个储蓄账户 / 不含工行2616、微信、现金 / A股待投 ${K(W.aShareInvestmentReserve)} / 美股待投 ${K(W.usShareInvestmentReserve)}`,
 			tone: "green"
 		},
 		{
 			title: "目前总应急",
-			value: W(K.currentEmergencyFund),
-			detail: `覆盖 ${K.emergencyCoverage.toFixed(1)} 个月 / 目标 ${De} 个月`,
+			value: K(W.currentEmergencyFund),
+			detail: `覆盖 ${W.emergencyCoverage.toFixed(1)} 个月 / 目标 ${De} 个月`,
 			tone: "amber"
 		}
 	], Pa = [
 		{
 			label: "工资",
-			value: hn,
-			color: U[0]
+			value: un,
+			color: G[0]
 		},
 		{
 			label: "炒股月结",
-			value: Math.max(gn, 0),
-			color: U[1]
+			value: Math.max(dn, 0),
+			color: G[1]
 		},
 		{
 			label: "其他收入",
-			value: _n,
-			color: U[3]
+			value: fn,
+			color: G[3]
 		}
-	], Fa = dn.months.filter((e) => e.id >= cr).sort((e, t) => e.id.localeCompare(t.id)), Ia = Fa.map((e, t) => ({
-		label: vr(e.label),
-		value: xr(e),
-		color: e.id === O ? U[0] : U[t % U.length],
+	], Fa = on.months.filter((e) => e.id >= Sr).sort((e, t) => e.id.localeCompare(t.id)), Ia = Fa.map((e, t) => ({
+		label: Pr(e.label),
+		value: Lr(e),
+		color: e.id === O ? G[0] : G[t % G.length],
 		detail: e.id === O ? "当前月" : "月度"
 	})), La = Fa.map((e, n) => ({
-		label: vr(e.label),
-		value: En(xr(e), Dn(e), t).spending,
-		color: e.id === O ? U[4] : U[n % U.length],
+		label: Pr(e.label),
+		value: Bn(Lr(e), _n(e), t).spending,
+		color: e.id === O ? G[4] : G[n % G.length],
 		detail: "按当前基金预留方案测算"
 	})), Ra = Fa.map((e, n) => ({
-		label: vr(e.label),
-		value: En(xr(e), Dn(e), t).surplus,
-		color: e.id === O ? U[1] : U[n % U.length],
+		label: Pr(e.label),
+		value: Bn(Lr(e), _n(e), t).surplus,
+		color: e.id === O ? G[1] : G[n % G.length],
 		detail: "已扣当前方案基金预留"
-	})), za = Zn.map((e, t) => ({
+	})), za = Dn.map((e, t) => ({
 		item: e,
 		index: t
 	})).sort((e, t) => t.item.balance - e.item.balance || e.index - t.index).map(({ item: e }, t) => ({
 		label: e.name.trim() || "未命名账户",
 		value: e.balance,
-		color: U[t % U.length],
+		color: G[t % G.length],
 		detail: e.type.trim() || "未分类"
-	})), Ba = On(kn, yn, t, Sn.total), Va = Ba.monthly.map((e, t) => ({
+	})), Ba = Hn(vn, mn, t, gn.total), Va = Ba.monthly.map((e, t) => ({
 		...e,
-		color: U[t % U.length],
-		detail: W(e.value)
-	})), Ha = Nn(t, yn, O, r, s), Ua = Ba.budget.map((e, t) => ({
+		color: G[t % G.length],
+		detail: K(e.value)
+	})), Ha = qn(t, mn, O, r, s), Ua = Ba.budget.map((e, t) => ({
 		...e,
-		color: U[t % U.length],
+		color: G[t % G.length],
 		completed: Ha[e.id].completed,
 		completionDetail: `本账期已记录 ${R(Ha[e.id].actual)}${Ha[e.id].uncertain ? "；跨账期划拨归属待确认" : ""}`
 	})), Wa = [...Va].sort((e, t) => t.value - e.value), Ga = Va.map((e) => ({
 		...e,
 		max: Math.max(e.plan, Math.abs(e.value), 1),
-		detail: `${W(e.value)} / ${W(e.plan)}`
+		detail: `${K(e.value)} / ${K(e.plan)}`
 	})), Ka = Va.map((e) => ({
 		...e,
 		detail: "已记净支出"
-	})), qa = Kn.inflow, Ja = Kn.outflow, Ya = qa - Ja, Xa = [
+	})), qa = En.inflow, Ja = En.outflow, Ya = qa - Ja, Xa = [
 		{
 			id: "builtin-salary",
 			name: "工资流入",
 			amount: t.salary,
 			direction: "inflow",
 			source: "与年度工资规划同步；历史实际收入单独保留",
-			onAmountChange: (e) => Ui({
+			onAmountChange: (e) => ii({
 				...t,
 				salary: e
 			})
@@ -16423,8 +16893,8 @@ function ei() {
 			name: e.name,
 			amount: e[t.mode],
 			direction: "outflow",
-			source: `${Gn}统一预算${e.kind === "consumption" ? "" : "，划拨后仍属个人资产"}`,
-			onAmountChange: (n) => Ui({
+			source: `${wn}统一预算${e.kind === "consumption" ? "" : "，划拨后仍属个人资产"}`,
+			onAmountChange: (n) => ii({
 				...t,
 				rows: t.rows.map((r) => r.id === e.id ? {
 					...r,
@@ -16438,10 +16908,10 @@ function ei() {
 			amount: e.amount,
 			direction: e.direction,
 			source: "预算外追加（不得重复预算内费用）",
-			onNameChange: (t) => Gi(e.id, { name: t }),
-			onAmountChange: (t) => Gi(e.id, { amount: t }),
-			onDirectionChange: (t) => Gi(e.id, { direction: t }),
-			onDelete: () => Ki(e.id)
+			onNameChange: (t) => ci(e.id, { name: t }),
+			onAmountChange: (t) => ci(e.id, { amount: t }),
+			onDirectionChange: (t) => ci(e.id, { direction: t }),
+			onDelete: () => li(e.id)
 		})),
 		{
 			id: "calculated-cashflow-expected-increase",
@@ -16459,7 +16929,7 @@ function ei() {
 	})).sort((e, t) => t.item.amount - e.item.amount || e.index - t.index).map(({ item: e }, t) => ({
 		label: e.name,
 		value: e.amount,
-		color: U[(t + 4) % U.length],
+		color: G[(t + 4) % G.length],
 		detail: e.source
 	}));
 	let Za = Aa.filter((e) => e !== Ta).map((e, t) => ({
@@ -16472,125 +16942,125 @@ function ei() {
 	})), Qa = [
 		{
 			label: "A股",
-			value: K.aShareValue,
-			color: U[0]
+			value: W.aShareValue,
+			color: G[0]
 		},
 		{
 			label: "美股",
-			value: K.usShareValue,
-			color: U[1]
+			value: W.usShareValue,
+			color: G[1]
 		},
 		{
 			label: "港股",
-			value: K.hkShareValue,
-			color: U[3]
+			value: W.hkShareValue,
+			color: G[3]
 		}
 	], $a = N.map((e) => {
-		let t = ti(e.value, e.currency, I, fe), n = ti(e.cost, e.currency, I, fe);
+		let t = _i(e.value, e.currency, I, fe), n = _i(e.cost, e.currency, I, fe);
 		return {
 			label: e.market,
 			value: Math.abs(t - n),
-			color: t >= n ? U[1] : U[4],
-			detail: `${t >= n ? "浮盈" : "浮亏"} ${W(t - n)}`
+			color: t >= n ? G[1] : G[4],
+			detail: `${t >= n ? "浮盈" : "浮亏"} ${K(t - n)}`
 		};
-	}), eo = Xr.map((e) => ({
+	}), eo = Jn.map((e) => ({
 		label: e.month,
 		value: e.balance
-	})), to = Xr.map((e) => ({
+	})), to = Jn.map((e) => ({
 		label: e.month,
 		value: e.outflow,
-		color: U[4]
+		color: G[4]
 	})), no = [
 		{
 			label: "可动用起点",
-			value: mr.available,
+			value: kn.available,
 			kind: "start",
-			color: U[0]
+			color: G[0]
 		},
 		{
 			label: "预测收入",
 			value: qa,
 			kind: "positive",
-			color: U[1]
+			color: G[1]
 		},
 		{
 			label: "消费与预留",
-			value: -Kn.consumption,
+			value: -En.consumption,
 			kind: "negative",
-			color: U[4]
+			color: G[4]
 		},
 		{
 			label: "投资与应急",
-			value: -Kn.saving,
+			value: -En.saving,
 			kind: "negative",
-			color: U[2]
+			color: G[2]
 		},
 		{
 			label: "预算外追加",
-			value: -Kn.extraOutflow,
+			value: -En.extraOutflow,
 			kind: "negative",
-			color: U[4]
+			color: G[4]
 		},
 		{
 			label: "一期后余量",
-			value: mr.available + Ya,
+			value: kn.available + Ya,
 			kind: "end",
-			color: U[3]
+			color: G[3]
 		}
 	], X = [
 		{
 			label: "工资",
 			value: t.salary,
 			kind: "positive",
-			color: U[0]
+			color: G[0]
 		},
 		{
 			label: "生活消费",
-			value: -Pn.consumption,
+			value: -Cn.consumption,
 			kind: "negative",
-			color: U[4]
+			color: G[4]
 		},
 		{
 			label: "投资预留",
-			value: -K.budgetUsage.investment,
+			value: -W.budgetUsage.investment,
 			kind: "negative",
-			color: U[2]
+			color: G[2]
 		},
 		{
 			label: "应急预留",
-			value: -K.budgetUsage.emergency,
+			value: -W.budgetUsage.emergency,
 			kind: "negative",
-			color: U[3]
+			color: G[3]
 		},
 		{
 			label: "现金余量",
-			value: t.salary - Pn.totalOutflow,
+			value: t.salary - Cn.totalOutflow,
 			kind: "end"
 		}
 	], ro = Ba.waterfall.map((e, t) => ({
 		...e,
-		color: e.kind === "end" ? e.value < 0 ? U[4] : U[1] : U[[
+		color: e.kind === "end" ? e.value < 0 ? G[4] : G[1] : G[[
 			0,
 			4,
 			2,
 			3
 		][t]]
-	})), io = Mn.allocationRows.map((e) => ({
+	})), io = bn.allocationRows.map((e) => ({
 		label: e.name,
 		value: e[t.mode]
 	})).filter((e) => e.value > 0).map((e, t) => ({
 		...e,
-		color: U[t % U.length]
+		color: G[t % G.length]
 	})), ao = Ba.annual.map((e, t) => ({
 		...e,
-		color: U[t % U.length]
+		color: G[t % G.length]
 	})), oo = E(e, k, d, We), so = /* @__PURE__ */ (0, b.jsxs)(J, {
 		title: "年度资金分布",
 		summary: T,
-		children: [/* @__PURE__ */ (0, b.jsx)(Oi, {
+		children: [/* @__PURE__ */ (0, b.jsx)(Wi, {
 			data: ao,
 			centerLabel: "12个月预算",
-			centerValue: W(Mn.annualOutflow)
+			centerValue: K(bn.annualOutflow)
 		}), /* @__PURE__ */ (0, b.jsxs)("p", { children: [
 			oo.status,
 			" · 期内已记净消费 ",
@@ -16598,55 +17068,55 @@ function ei() {
 			"（不含基金预留）",
 			oo.undated ? "；跨界未标日期的金额暂不计入" : ""
 		] })]
-	}), co = Xr.map((e, t) => ({
+	}), co = Jn.map((e, t) => ({
 		label: e.month,
-		value: K.netWorth + (t + 1) * (Kn.inflow - Kn.consumption - Kn.extraOutflow)
+		value: W.netWorth + (t + 1) * (En.inflow - En.consumption - En.extraOutflow)
 	})), lo = [
 		{
 			label: "总资产",
-			value: K.totalAssets,
-			color: U[0]
+			value: W.totalAssets,
+			color: G[0]
 		},
 		{
 			label: "总负债",
-			value: K.totalDebt,
-			color: U[4]
+			value: W.totalDebt,
+			color: G[4]
 		},
 		{
 			label: "净资产",
-			value: Math.max(K.netWorth, 0),
-			color: U[1]
+			value: Math.max(W.netWorth, 0),
+			color: G[1]
 		}
 	], uo = Pe.map((e, t) => ({
 		label: e.name.trim() || "未命名资产",
 		value: e.amount,
-		color: U[t % U.length],
-		detail: e.note.trim() || W(e.amount)
+		color: G[t % G.length],
+		detail: e.note.trim() || K(e.amount)
 	})), fo = z.map((e, t) => ({
 		label: e.name.trim() || "未命名负债",
 		value: e.amount,
-		color: U[(t + 4) % U.length]
+		color: G[(t + 4) % G.length]
 	})), po = Ve.map((e, t) => ({
 		label: e.name,
 		value: e.current,
 		max: e.target,
-		color: U[t % U.length],
-		detail: `预期 ${W(e.monthly)} / 实际 ${W(e.actualMonthly)}`
+		color: G[t % G.length],
+		detail: `预期 ${K(e.monthly)} / 实际 ${K(e.actualMonthly)}`
 	})), mo = Ve.reduce((e, t) => e + t.current, 0), ho = Ve.reduce((e, t) => e + t.target, 0), go = Ue.reduce((e, t) => e + t.monthly, 0), _o = Ve.reduce((e, t) => e + t.actualMonthly, 0), vo = Math.max(0, Fa.findIndex((e) => e.id === O)), yo = Fa.map((e, t) => ({
-		label: vr(e.label),
+		label: Pr(e.label),
 		value: e.id === O ? _o : go,
-		color: e.id === O ? U[1] : U[t % U.length],
+		color: e.id === O ? G[1] : G[t % G.length],
 		detail: e.id === O ? "实际投入" : "预期准备"
 	})), bo = Fa.map((e, t) => ({
-		label: vr(e.label),
-		value: Dn(e) + (e.id === O ? _o : go),
-		color: e.id === O ? U[2] : U[t % U.length],
-		detail: `支出 ${W(Dn(e))}`
+		label: Pr(e.label),
+		value: _n(e) + (e.id === O ? _o : go),
+		color: e.id === O ? G[2] : G[t % G.length],
+		detail: `支出 ${K(_n(e))}`
 	})), xo = Fa.map((e, t) => ({
-		label: vr(e.label),
+		label: Pr(e.label),
 		value: Math.min(ho, mo + _o + go * Math.max(0, t - vo - 1))
 	})), So = We.map((e, t) => {
-		let n = e.actualDate ? 0 : Math.max(0, e.target - e.current), r = e.dueDate < je(), i = zr(je().slice(0, 7), e.dueDate);
+		let n = e.actualDate ? 0 : Math.max(0, e.target - e.current), r = e.dueDate < je(), i = ti(je().slice(0, 7), e.dueDate);
 		return {
 			...e,
 			index: t,
@@ -16655,179 +17125,179 @@ function ei() {
 			monthlyNeed: r ? 0 : n / i,
 			status: e.actualDate ? "已按实际日期登记" : n <= 0 ? "已覆盖" : r ? "日期已过，状态待核实" : i <= 2 ? "紧急补齐" : "持续准备"
 		};
-	}), Co = So.reduce((e, t) => e + t.current, 0), wo = So.reduce((e, t) => e + t.target, 0), To = So.reduce((e, t) => e + t.gap, 0), Eo = So.filter((e) => e.gap > 0 && e.dueDate >= je() && e.monthsLeft <= 2).reduce((e, t) => e + t.gap, 0), Do = So.reduce((e, t) => e + t.monthlyNeed, 0), Oo = mr.available, ko = t.rows.find((e) => e.id === "investment")?.[t.mode] ?? 0, Ao = ko ? K.investmentReserve / ko : 0, jo = K.monthlySurplus, Mo = mr.deductions.map((e, t) => ({
+	}), Co = So.reduce((e, t) => e + t.current, 0), wo = So.reduce((e, t) => e + t.target, 0), To = So.reduce((e, t) => e + t.gap, 0), Eo = So.filter((e) => e.gap > 0 && e.dueDate >= je() && e.monthsLeft <= 2).reduce((e, t) => e + t.gap, 0), Do = So.reduce((e, t) => e + t.monthlyNeed, 0), Oo = kn.available, ko = t.rows.find((e) => e.id === "investment")?.[t.mode] ?? 0, Ao = ko ? W.investmentReserve / ko : 0, jo = W.monthlySurplus, Mo = kn.deductions.map((e, t) => ({
 		label: e.name,
 		value: e.amount,
-		color: U[t % U.length],
+		color: G[t % G.length],
 		detail: e.source
 	})), No = So.filter((e) => e.gap > 0).sort((e, t) => e.dueDate.localeCompare(t.dueDate)).map((e, t) => ({
 		label: e.name,
 		value: e.gap,
-		color: e.monthsLeft <= 2 ? U[4] : U[(t + 2) % U.length],
-		detail: `${e.dueDate} / 每月需 ${W(e.monthlyNeed)}`
+		color: e.monthsLeft <= 2 ? G[4] : G[(t + 2) % G.length],
+		detail: `${e.dueDate} / 每月需 ${K(e.monthlyNeed)}`
 	})), Po = So.filter((e) => e.gap > 0).map((e, t) => ({
 		label: e.name,
 		value: e.monthlyNeed,
-		color: e.monthsLeft <= 2 ? U[4] : U[t % U.length],
+		color: e.monthsLeft <= 2 ? G[4] : G[t % G.length],
 		detail: `${e.monthsLeft} 个月内`
 	})), Fo = [
 		{
 			title: "现金流安全",
-			tone: K.monthlySurplus < 0 ? "red" : jo < Do ? "amber" : "green",
-			summary: `扣除消费与基金预留后可用 ${W(K.monthlySurplus)}`,
-			detail: `收入 ${W(kn)}，实际消费 ${W(K.spendingActual)}，投资预留 ${W(K.budgetUsage.investment)}，应急预留 ${W(K.budgetUsage.emergency)}；已记入消费的家用不再扣一次。`,
-			action: K.monthlySurplus < 0 ? "先把当月余额转正，暂停非必要小旅行和新增非刚性支出。" : jo < Do ? "未来大花费项目每月需求高于可用现金，优先压缩可调整项目或生活支出。" : "现金流可以覆盖当前安排，继续保持每月复盘。"
+			tone: W.monthlySurplus < 0 ? "red" : jo < Do ? "amber" : "green",
+			summary: `扣除消费与基金预留后可用 ${K(W.monthlySurplus)}`,
+			detail: `收入 ${K(vn)}，实际消费 ${K(W.spendingActual)}，投资预留 ${K(W.budgetUsage.investment)}，应急预留 ${K(W.budgetUsage.emergency)}；已记入消费的家用不再扣一次。`,
+			action: W.monthlySurplus < 0 ? "先把当月余额转正，暂停非必要小旅行和新增非刚性支出。" : jo < Do ? "未来大花费项目每月需求高于可用现金，优先压缩可调整项目或生活支出。" : "现金流可以覆盖当前安排，继续保持每月复盘。"
 		},
 		{
 			title: "大花费项目覆盖",
 			tone: Oo < 0 ? "red" : Eo > 0 ? "amber" : "green",
-			summary: `大花费项目缺口 ${W(To)}，未分配现金 ${W(Oo)}`,
-			detail: `手动项目实际 ${W(Co)} / 目标 ${W(wo)}；投资待投金 ${W(K.investmentReserve)} 单独锁定。`,
+			summary: `大花费项目缺口 ${K(To)}，未分配现金 ${K(Oo)}`,
+			detail: `手动项目实际 ${K(Co)} / 目标 ${K(wo)}；投资待投金 ${K(W.investmentReserve)} 单独锁定。`,
 			action: Oo < 0 ? "资金标签超过可动用现金，需要减少已锁定金额或重新分配账户用途。" : Eo > 0 ? "两个月内到期的大花费项目仍有缺口，优先补齐搬家、分期和近期旅行。" : "大花费项目结构健康，按截止日期继续补齐缺口。"
 		},
 		{
 			title: "投资纪律",
 			tone: Ao >= 2 ? "green" : Ao >= 1 ? "amber" : "red",
 			summary: `待投资金可覆盖 ${Ao.toFixed(1)} 个月计划`,
-			detail: `A股待投 ${W(K.aShareInvestmentReserve)}，美股待投 ${W(K.usShareInvestmentReserve)}，当前每月投资预算 ${W(ko)}。`,
+			detail: `A股待投 ${K(W.aShareInvestmentReserve)}，美股待投 ${K(W.usShareInvestmentReserve)}，当前每月投资预算 ${K(ko)}。`,
 			action: Ao >= 2 ? "不需要额外加速投入；保持只用待投资金，不动应急、旅行和家庭责任资金。" : "待投资金覆盖不足，新增投入前先确认应急金和大花费项目不被挤占。"
 		},
 		{
 			title: "应急与负债",
-			tone: K.emergencyCoverage >= 3 && K.totalDebt <= kn * .2 ? "green" : "amber",
-			summary: `应急覆盖 ${K.emergencyCoverage.toFixed(1)} 个月，负债 ${W(K.totalDebt)}`,
-			detail: `应急目标 ${W(K.emergencyTarget)}，当前 ${W(K.currentEmergencyFund)}；总负债率 ${_r(K.debtRatio)}。`,
-			action: K.emergencyCoverage < 1 ? "先把硬应急金做到 1 个月必要支出，再追求更高投资速度。" : `应急金继续向 ${De} 个月、${W(K.emergencyTarget)} 的统一目标推进；分期余额按实际核对。`
+			tone: W.emergencyCoverage >= 3 && W.totalDebt <= vn * .2 ? "green" : "amber",
+			summary: `应急覆盖 ${W.emergencyCoverage.toFixed(1)} 个月，负债 ${K(W.totalDebt)}`,
+			detail: `应急目标 ${K(W.emergencyTarget)}，当前 ${K(W.currentEmergencyFund)}；总负债率 ${Mr(W.debtRatio)}。`,
+			action: W.emergencyCoverage < 1 ? "先把硬应急金做到 1 个月必要支出，再追求更高投资速度。" : `应急金继续向 ${De} 个月、${K(W.emergencyTarget)} 的统一目标推进；分期余额按实际核对。`
 		}
-	], Io = V(yn), Lo = [
-		`${ln.label}财务分析报告`,
+	], Io = H(mn), Lo = [
+		`${an.label}财务分析报告`,
 		"",
-		`1. 净资产与现金：总资产 ${W(K.totalAssets)}，净资产 ${W(K.netWorth)}，可提取现金 ${W(mr.liquidCash)}，扣除专项后可自由动用 ${W(Oo)}。`,
-		`2. 收支：收入 ${W(kn)}，实际消费 ${W(K.spendingActual)}，投资及应急预留 ${W(K.budgetUsage.reserved)}，含预留支出 ${W(K.budgetUsage.spending)}，当月可用结余 ${W(K.monthlySurplus)}。预留仍属个人资产，每月扣一次。`,
-		`3. 家庭责任：父母 ${W(K.parentAllocation)}，伴侣 ${W(K.partnerAllocation)}，合计占收入 ${_r((K.parentAllocation + K.partnerAllocation) / Math.max(kn, 1))}。`,
-		`4. 大花费项目：目标 ${W(wo)}，实际 ${W(Co)}，缺口 ${W(To)}，其中两个月内缺口 ${W(Eo)}。`,
-		`5. 投资：投资市值 ${W(K.investmentValue)}，待投资金 ${W(K.investmentReserve)}，计划覆盖 ${Ao.toFixed(1)} 个月，浮动盈亏 ${W(K.investmentPnL)}。`,
-		`6. 应急与负债：应急覆盖 ${K.emergencyCoverage.toFixed(1)} 个月，总负债 ${W(K.totalDebt)}，负债率 ${_r(K.debtRatio)}。`,
+		`1. 净资产与现金：总资产 ${K(W.totalAssets)}，净资产 ${K(W.netWorth)}，可提取现金 ${K(kn.liquidCash)}，扣除专项后可自由动用 ${K(Oo)}。`,
+		`2. 收支：收入 ${K(vn)}，实际消费 ${K(W.spendingActual)}，投资及应急预留 ${K(W.budgetUsage.reserved)}，含预留支出 ${K(W.budgetUsage.spending)}，当月可用结余 ${K(W.monthlySurplus)}。预留仍属个人资产，每月扣一次。`,
+		`3. 家庭责任：父母 ${K(W.parentAllocation)}，伴侣 ${K(W.partnerAllocation)}，合计占收入 ${Mr((W.parentAllocation + W.partnerAllocation) / Math.max(vn, 1))}。`,
+		`4. 大花费项目：目标 ${K(wo)}，实际 ${K(Co)}，缺口 ${K(To)}，其中两个月内缺口 ${K(Eo)}。`,
+		`5. 投资：投资市值 ${K(W.investmentValue)}，待投资金 ${K(W.investmentReserve)}，计划覆盖 ${Ao.toFixed(1)} 个月，浮动盈亏 ${K(W.investmentPnL)}。`,
+		`6. 应急与负债：应急覆盖 ${W.emergencyCoverage.toFixed(1)} 个月，总负债 ${K(W.totalDebt)}，负债率 ${Mr(W.debtRatio)}。`,
 		`7. 学习用途：已归类学习净支出 ${R(Io.total)}；${Io.rows.length ? Io.rows.map((e) => `${e.name} ${R(e.actual)}（${e.note?.trim() || "用途待补"}）`).join("；") : "暂无已归类明细，不能据此判断没有学习支出"}。${Io.unassigned === 0 ? "" : `另有 ${R(Io.unassigned)} 支出待归类。`}`,
 		"",
 		"行动建议：",
 		...Fo.map((e, t) => `${t + 1}. ${e.title}：${e.action}`)
-	].join("\n"), Ro = Be.map((t, n) => ({
+	].join("\n"), Ro = ze.map((t, n) => ({
 		label: t.name,
 		value: t.amount,
-		color: U[n % U.length],
+		color: G[n % G.length],
 		detail: Ne(t.date, e)
-	})), zo = Be.flatMap((t, n) => {
+	})), zo = ze.flatMap((t, n) => {
 		let r = Me(t.date, e);
 		return r === null || r < 0 ? [] : [{
 			label: t.name,
 			value: r,
-			color: U[n % U.length],
+			color: G[n % G.length],
 			detail: `${t.date} / ${Ne(t.date, e)}`
 		}];
 	}), Bo = [
 		{
 			id: "salary",
 			name: "工资",
-			amount: hn,
+			amount: un,
 			flow: "收入",
-			source: `${ln.label}收入底表`
+			source: `${an.label}收入底表`
 		},
 		{
 			id: "stock-income",
 			name: "炒股月结",
-			amount: Math.max(gn, 0),
+			amount: Math.max(dn, 0),
 			flow: "收入",
-			source: `${ln.label}收入底表`
+			source: `${an.label}收入底表`
 		},
 		{
 			id: "other-income",
 			name: "其他收入",
-			amount: _n,
+			amount: fn,
 			flow: "收入",
-			source: `${ln.label}收入底表`
+			source: `${an.label}收入底表`
 		},
 		{
 			id: "spending-actual",
 			name: "账本实际支出",
-			amount: Sr(fn),
+			amount: Rr(sn),
 			flow: "支出",
-			source: `${mn} 实际汇总`
+			source: `${ln} 实际汇总`
 		},
 		{
 			id: "project-payments",
 			name: "大花费项目实付",
-			amount: Sn.total,
+			amount: gn.total,
 			flow: "支出",
 			source: "按实际日期归月，不重复计入已记账项目"
 		},
 		{
 			id: "investment-earmark",
 			name: "投资基金预留",
-			amount: K.budgetUsage.investment,
+			amount: W.budgetUsage.investment,
 			flow: "支出",
 			source: "当前预算方案，每月预留一次；非消费"
 		},
 		{
 			id: "emergency-earmark",
 			name: "应急基金预留",
-			amount: K.budgetUsage.emergency,
+			amount: W.budgetUsage.emergency,
 			flow: "支出",
 			source: "当前预算方案，每月预留一次；非消费"
 		},
 		{
 			id: "spending-total",
 			name: "支出合计（含预留）",
-			amount: K.budgetUsage.spending,
+			amount: W.budgetUsage.spending,
 			flow: "合计",
 			source: "实际消费 + 投资预留 + 应急预留，不再叠加划拨"
 		},
 		{
 			id: "spending-plan",
 			name: "总预算（含基金）",
-			amount: K.budgetUsage.budget,
+			amount: W.budgetUsage.budget,
 			flow: "预算",
 			source: "当前年度方案月度分配"
 		},
 		{
 			id: "budget-remaining",
 			name: "可花预算剩余",
-			amount: K.budgetRemaining,
+			amount: W.budgetRemaining,
 			flow: "可转储蓄",
 			source: "总预算 - 含预留支出"
 		},
 		{
 			id: "travel-saving",
 			name: "旅游储蓄",
-			amount: K.travelAllocationSource,
+			amount: W.travelAllocationSource,
 			flow: "资产分配",
 			source: "目标管理本月实际投入"
 		},
 		{
 			id: "learning-saving",
 			name: "学习储蓄",
-			amount: K.learningAllocationSource,
+			amount: W.learningAllocationSource,
 			flow: "资产分配",
 			source: "目标管理本月实际投入"
 		},
 		{
 			id: "parent-saving",
 			name: "父母储蓄",
-			amount: K.parentAllocationSource,
+			amount: W.parentAllocationSource,
 			flow: "资产分配",
 			source: "目标管理本月实际投入"
 		},
 		{
 			id: "partner-saving",
 			name: "伴侣基金",
-			amount: K.partnerAllocationSource,
+			amount: W.partnerAllocationSource,
 			flow: "家庭分配",
 			source: "目标管理本月实际投入，不计入个人总资产"
 		},
 		{
 			id: "emergency-saving",
 			name: "应急金投入",
-			amount: K.emergencyAllocationSource,
+			amount: W.emergencyAllocationSource,
 			flow: "资产分配",
 			source: "目标管理本月实际投入"
 		},
@@ -16855,7 +17325,7 @@ function ei() {
 		{
 			id: "investment-reserve",
 			name: "投资待投金",
-			amount: K.investmentReserve,
+			amount: W.investmentReserve,
 			flow: "大花费项目",
 			source: "账户用途自动识别：A股待投 + 美股待投"
 		},
@@ -16876,109 +17346,109 @@ function ei() {
 		{
 			id: "monthly-surplus",
 			name: "当月可用结余",
-			amount: K.monthlySurplus,
+			amount: W.monthlySurplus,
 			flow: "结余",
 			source: "收入 - 实际消费 - 投资及应急预留；其他分配明细不再扣减"
 		}
 	], Vo = [
 		{
 			label: "收入",
-			value: kn,
-			color: U[0]
+			value: vn,
+			color: G[0]
 		},
 		{
 			label: "实际消费",
-			value: K.spendingActual,
-			color: U[4]
+			value: W.spendingActual,
+			color: G[4]
 		},
 		{
 			label: "投资及应急预留",
-			value: K.budgetUsage.reserved,
-			color: U[1]
+			value: W.budgetUsage.reserved,
+			color: G[1]
 		},
 		{
 			label: "月结余",
-			value: K.monthlySurplus,
-			color: U[3]
+			value: W.monthlySurplus,
+			color: G[3]
 		}
 	], Ho = N.map((e, t) => {
-		let n = ti(e.value, e.currency, I, fe), r = ti(e.cost, e.currency, I, fe), i = K.investmentValue ? n / K.investmentValue * 100 : 0, a = r ? (n - r) / r * 100 : 0;
+		let n = _i(e.value, e.currency, I, fe), r = _i(e.cost, e.currency, I, fe), i = W.investmentValue ? n / W.investmentValue * 100 : 0, a = r ? (n - r) / r * 100 : 0;
 		return {
 			label: e.market,
-			x: G(i),
-			y: G(a + 50),
+			x: Ar(i),
+			y: Ar(a + 50),
 			value: `${a.toFixed(1)}% / ${i.toFixed(0)}%`,
-			color: U[t % U.length]
+			color: G[t % G.length]
 		};
-	}), Uo = K.health.dimensions.map((e, t) => ({
+	}), Uo = W.health.dimensions.map((e, t) => ({
 		...e,
 		detail: `${e.value.toFixed(0)}分 · 权重 ${e.weight}%`,
-		color: U[t % U.length]
+		color: G[t % G.length]
 	})), Wo = [
 		{
 			label: "固定支出率",
-			x: G(K.fixedRatio * 120),
-			y: G(K.fixedRatio > .5 ? 86 : K.fixedRatio > .35 ? 62 : 32),
-			value: _r(K.fixedRatio),
-			color: K.fixedRatio > .5 ? U[4] : K.fixedRatio > .35 ? U[2] : U[1]
+			x: Ar(W.fixedRatio * 120),
+			y: Ar(W.fixedRatio > .5 ? 86 : W.fixedRatio > .35 ? 62 : 32),
+			value: Mr(W.fixedRatio),
+			color: W.fixedRatio > .5 ? G[4] : W.fixedRatio > .35 ? G[2] : G[1]
 		},
 		{
 			label: "应急金缺口",
-			x: G(100 - K.emergencyCoverage / Math.max(De, 1) * 100),
-			y: G(80 - K.emergencyCoverage * 10),
-			value: `${K.emergencyCoverage.toFixed(1)}月`,
-			color: U[2]
+			x: Ar(100 - W.emergencyCoverage / Math.max(De, 1) * 100),
+			y: Ar(80 - W.emergencyCoverage * 10),
+			value: `${W.emergencyCoverage.toFixed(1)}月`,
+			color: G[2]
 		},
 		{
 			label: "预测期末余量",
-			x: G((Ja * 4 - (Xr[Xr.length - 1]?.balance ?? 0)) / Math.max(Ja * 4, 1) * 100),
-			y: G((Ja * 3 - (Xr[Xr.length - 1]?.balance ?? 0)) / Math.max(Ja * 3, 1) * 100),
-			value: W(Xr[Xr.length - 1]?.balance ?? 0),
-			color: U[0]
+			x: Ar((Ja * 4 - (Jn[Jn.length - 1]?.balance ?? 0)) / Math.max(Ja * 4, 1) * 100),
+			y: Ar((Ja * 3 - (Jn[Jn.length - 1]?.balance ?? 0)) / Math.max(Ja * 3, 1) * 100),
+			value: K(Jn[Jn.length - 1]?.balance ?? 0),
+			color: G[0]
 		},
 		{
 			label: "负债率",
-			x: G(K.debtRatio * 100),
-			y: G(K.debtRatio * 120),
-			value: _r(K.debtRatio),
-			color: U[4]
+			x: Ar(W.debtRatio * 100),
+			y: Ar(W.debtRatio * 120),
+			value: Mr(W.debtRatio),
+			color: G[4]
 		},
 		{
 			label: "投资波动",
-			x: G(Math.abs(K.investmentPnL) / Math.max(K.investmentCost, 1) * 100),
-			y: K.investmentPnL >= 0 ? 34 : 72,
-			value: W(K.investmentPnL),
-			color: K.investmentPnL >= 0 ? U[1] : U[4]
+			x: Ar(Math.abs(W.investmentPnL) / Math.max(W.investmentCost, 1) * 100),
+			y: W.investmentPnL >= 0 ? 34 : 72,
+			value: K(W.investmentPnL),
+			color: W.investmentPnL >= 0 ? G[1] : G[4]
 		}
 	], Go = Ke.map((e, t) => ({
 		label: e.name,
 		value: e.score,
-		color: U[t % U.length]
-	})), Ko = Yr.map((e, t) => ({
-		label: vr(e.label),
+		color: G[t % G.length]
+	})), Ko = Kn.map((e, t) => ({
+		label: Pr(e.label),
 		value: e.income,
-		color: e.monthId === O ? U[0] : U[t % U.length],
-		detail: e.monthId === O && !Kr ? "当前预览" : "已存档"
-	})), qo = Yr.map((e, t) => ({
-		label: vr(e.label),
+		color: e.monthId === O ? G[0] : G[t % G.length],
+		detail: e.monthId === O && !In ? "当前预览" : "已存档"
+	})), qo = Kn.map((e, t) => ({
+		label: Pr(e.label),
 		value: e.spending,
-		color: e.monthId === O ? U[4] : U[(t + 4) % U.length],
-		detail: e.monthId === O && !Kr ? "当前预览" : "已存档"
-	})), Jo = Yr.map((e) => ({
-		label: vr(e.label),
+		color: e.monthId === O ? G[4] : G[(t + 4) % G.length],
+		detail: e.monthId === O && !In ? "当前预览" : "已存档"
+	})), Jo = Kn.map((e) => ({
+		label: Pr(e.label),
 		value: e.netWorth
-	})), Yo = Yr.map((e) => ({
-		label: vr(e.label),
+	})), Yo = Kn.map((e) => ({
+		label: Pr(e.label),
 		value: e.accountTotal
-	})), Xo = Yr.map((e) => ({
-		label: vr(e.label),
+	})), Xo = Kn.map((e) => ({
+		label: Pr(e.label),
 		value: e.surplus
-	})), Zo = qr.income - (Jr?.income ?? 0), Qo = qr.spending - (Jr?.spending ?? 0), $o = qr.accountTotal - (Jr?.accountTotal ?? 0), es = qr.netWorth - (Jr?.netWorth ?? 0);
+	})), Zo = Vn.income - (Un?.income ?? 0), Qo = Vn.spending - (Un?.spending ?? 0), $o = Vn.accountTotal - (Un?.accountTotal ?? 0), es = Vn.netWorth - (Un?.netWorth ?? 0);
 	async function ts() {
 		try {
-			await navigator.clipboard.writeText(Lo), Ct("报告已复制到剪贴板");
+			await navigator.clipboard.writeText(Lo), xt("报告已复制到剪贴板");
 		} catch {
-			Ct("复制失败，可以直接选中文本复制");
+			xt("复制失败，可以直接选中文本复制");
 		}
 	}
 	return /* @__PURE__ */ (0, b.jsxs)("main", {
@@ -17001,7 +17471,7 @@ function ei() {
 					onClick: () => xa("overview"),
 					children: "总览"
 				}),
-				hr.map((e) => /* @__PURE__ */ (0, b.jsx)("button", {
+				kr.map((e) => /* @__PURE__ */ (0, b.jsx)("button", {
 					className: S?.id === e.id ? "active" : "",
 					"aria-current": S?.id === e.id ? "location" : void 0,
 					type: "button",
@@ -17034,29 +17504,29 @@ function ei() {
 					"aria-label": "数据保存与备份",
 					children: [/* @__PURE__ */ (0, b.jsxs)("div", {
 						className: "save-indicator",
-						children: [/* @__PURE__ */ (0, b.jsx)("span", { className: Tt ? "save-dot ready" : "save-dot" }), /* @__PURE__ */ (0, b.jsxs)("div", { children: [/* @__PURE__ */ (0, b.jsx)("strong", { children: H }), /* @__PURE__ */ (0, b.jsxs)("small", { children: ["本机自动保存 · 每 30 秒检查 · ", lt] })] })]
+						children: [/* @__PURE__ */ (0, b.jsx)("span", { className: Ct ? "save-dot ready" : "save-dot" }), /* @__PURE__ */ (0, b.jsxs)("div", { children: [/* @__PURE__ */ (0, b.jsx)("strong", { children: V }), /* @__PURE__ */ (0, b.jsxs)("small", { children: ["本机自动保存 · 每 30 秒检查 · ", st] })] })]
 					}), /* @__PURE__ */ (0, b.jsxs)("div", {
 						className: "data-actions",
 						children: [
 							/* @__PURE__ */ (0, b.jsx)("button", {
 								className: "primary-button",
-								disabled: !Tt || dt,
+								disabled: !Ct || dt,
 								type: "button",
-								onClick: () => void Wt(),
+								onClick: () => void Ht(),
 								children: "保存当前数据"
 							}),
 							/* @__PURE__ */ (0, b.jsx)("button", {
 								className: "secondary-button",
-								disabled: !Tt || dt,
+								disabled: !Ct || dt,
 								type: "button",
-								onClick: () => void Fr(),
+								onClick: () => void Mn(),
 								children: "保存本月月报"
 							}),
 							/* @__PURE__ */ (0, b.jsx)("button", {
 								className: "secondary-button",
-								disabled: !Tt || dt,
+								disabled: !Ct || dt,
 								type: "button",
-								onClick: () => void Gt(),
+								onClick: () => void Wt(),
 								children: "保存完整版本"
 							}),
 							/* @__PURE__ */ (0, b.jsx)("button", {
@@ -17074,24 +17544,24 @@ function ei() {
 							/* @__PURE__ */ (0, b.jsx)("button", {
 								className: "secondary-button",
 								type: "button",
-								disabled: !Tt || dt,
-								onClick: Xt,
+								disabled: !Ct || dt,
+								onClick: Yt,
 								children: "导出备份"
 							}),
 							/* @__PURE__ */ (0, b.jsx)("button", {
 								className: "secondary-button",
 								type: "button",
-								onClick: () => Pt.current?.click(),
+								onClick: () => Nt.current?.click(),
 								children: "导入备份"
 							}),
 							/* @__PURE__ */ (0, b.jsx)("input", {
-								ref: Pt,
+								ref: Nt,
 								className: "visually-hidden",
 								accept: "application/json,.json",
 								type: "file",
 								onChange: (e) => {
 									let t = e.target.files?.[0];
-									t && Qt(t);
+									t && Zt(t);
 								}
 							})
 						]
@@ -17118,7 +17588,7 @@ function ei() {
 						className: "history-list",
 						children: Qe.map((e) => /* @__PURE__ */ (0, b.jsxs)("article", {
 							className: "history-item",
-							children: [/* @__PURE__ */ (0, b.jsxs)("div", { children: [/* @__PURE__ */ (0, b.jsx)("strong", { children: Br(e.createdAt) }), /* @__PURE__ */ (0, b.jsxs)("span", { children: [
+							children: [/* @__PURE__ */ (0, b.jsxs)("div", { children: [/* @__PURE__ */ (0, b.jsx)("strong", { children: ni(e.createdAt) }), /* @__PURE__ */ (0, b.jsxs)("span", { children: [
 								e.data.selectedMonth ?? O,
 								" · ",
 								e.data.accounts.length,
@@ -17128,12 +17598,12 @@ function ei() {
 								children: [/* @__PURE__ */ (0, b.jsx)("button", {
 									className: "secondary-button",
 									type: "button",
-									onClick: () => Kt(e),
+									onClick: () => Gt(e),
 									children: "恢复"
 								}), /* @__PURE__ */ (0, b.jsx)("button", {
 									className: "danger-button",
 									type: "button",
-									onClick: () => Yt(e.id),
+									onClick: () => Kt(e.id),
 									children: "删除"
 								})]
 							})]
@@ -17142,14 +17612,14 @@ function ei() {
 				}),
 				/* @__PURE__ */ (0, b.jsx)(ce, {
 					plan: t,
-					onChange: Ui,
+					onChange: ii,
 					saveAction: /* @__PURE__ */ (0, b.jsx)("button", {
 						type: "button",
-						disabled: !Tt || dt,
-						onClick: () => void Wt(),
+						disabled: !Ct || dt,
+						onClick: () => void Ht(),
 						children: "保存分配预算"
 					}),
-					saveStatus: `${H} · ${lt}`
+					saveStatus: `${V} · ${st}`
 				}),
 				/* @__PURE__ */ (0, b.jsxs)("details", {
 					className: "finance-ledger",
@@ -17173,7 +17643,7 @@ function ei() {
 										id: "finance-overview-title",
 										children: "账户与收支总览"
 									}), /* @__PURE__ */ (0, b.jsxs)("p", { children: [
-										mn,
+										ln,
 										" · 10号账期 · ",
 										l ? `最近整期更新截至 ${l}` : "尚未整期更新",
 										" · 账户与持仓为当前模块余额。"
@@ -17195,17 +17665,17 @@ function ei() {
 										]
 									}, e.id))
 								}),
-								/* @__PURE__ */ (0, b.jsx)(sn, {
+								/* @__PURE__ */ (0, b.jsx)(Sn, {
 									records: r,
 									accounts: M,
 									projects: We,
 									onOpen: () => xa("periodReview")
 								}),
-								/* @__PURE__ */ (0, b.jsx)(un, {
+								/* @__PURE__ */ (0, b.jsx)(Tn, {
 									records: r,
 									updates: s
 								}),
-								/* @__PURE__ */ (0, b.jsx)(xn, {
+								/* @__PURE__ */ (0, b.jsx)(Fn, {
 									today: e,
 									records: r,
 									updates: s,
@@ -17217,14 +17687,14 @@ function ei() {
 										className: "total-assets-main",
 										children: [
 											/* @__PURE__ */ (0, b.jsx)("span", { children: "当前总资产与负债" }),
-											/* @__PURE__ */ (0, b.jsx)("strong", { children: W(K.totalAssets) }),
+											/* @__PURE__ */ (0, b.jsx)("strong", { children: K(W.totalAssets) }),
 											/* @__PURE__ */ (0, b.jsxs)("small", { children: [
 												"资产合计 ",
-												W(K.totalAssets),
+												K(W.totalAssets),
 												" / 总负债 ",
-												W(K.totalDebt),
+												K(W.totalDebt),
 												" / 净资产 ",
-												W(K.netWorth),
+												K(W.netWorth),
 												"；家庭及伴侣储蓄单列，不计入个人总资产。"
 											] })
 										]
@@ -17236,7 +17706,7 @@ function ei() {
 											style: { "--asset-color": e.color },
 											children: [
 												/* @__PURE__ */ (0, b.jsx)("span", { children: e.label }),
-												/* @__PURE__ */ (0, b.jsx)("strong", { children: W(e.value) }),
+												/* @__PURE__ */ (0, b.jsx)("strong", { children: K(e.value) }),
 												/* @__PURE__ */ (0, b.jsx)("em", { children: e.detail })
 											]
 										}, e.label))
@@ -17274,17 +17744,17 @@ function ei() {
 										className: "section-title compact",
 										children: /* @__PURE__ */ (0, b.jsxs)("div", { children: [
 											/* @__PURE__ */ (0, b.jsx)("h2", { children: "图表分析区" }),
-											/* @__PURE__ */ (0, b.jsxs)("p", { children: [mn, " · 10号账期 · 账户余额按最新数据统计。"] }),
-											dn.undatedCount > 0 && /* @__PURE__ */ (0, b.jsxs)("p", { children: [
+											/* @__PURE__ */ (0, b.jsxs)("p", { children: [ln, " · 10号账期 · 账户余额按最新数据统计。"] }),
+											on.undatedCount > 0 && /* @__PURE__ */ (0, b.jsxs)("p", { children: [
 												"历史底表有 ",
-												dn.undatedCount,
+												on.undatedCount,
 												" 项未标日期金额，暂沿用原月份归属。"
 											] }),
-											dn.warnings.length > 0 && /* @__PURE__ */ (0, b.jsxs)("p", {
+											on.warnings.length > 0 && /* @__PURE__ */ (0, b.jsxs)("p", {
 												role: "alert",
 												children: [
 													"待确认：",
-													dn.warnings.join("；"),
+													on.warnings.join("；"),
 													"。待确认金额未补算。"
 												]
 											})
@@ -17294,12 +17764,12 @@ function ei() {
 										children: [
 											/* @__PURE__ */ (0, b.jsx)(J, {
 												title: "账本现金流日历",
-												summary: mn,
-												children: /* @__PURE__ */ (0, b.jsx)(Fi, { events: ai })
+												summary: ln,
+												children: /* @__PURE__ */ (0, b.jsx)(Zi, { events: or })
 											}),
 											/* @__PURE__ */ (0, b.jsxs)(J, {
 												title: "本月实际收支",
-												summary: mn,
+												summary: ln,
 												className: "monthly-actual-panel",
 												children: [/* @__PURE__ */ (0, b.jsxs)("section", {
 													className: "monthly-actual-section",
@@ -17308,11 +17778,11 @@ function ei() {
 														className: "monthly-actual-heading",
 														children: [/* @__PURE__ */ (0, b.jsx)("h3", { children: "本月实际收入" }), /* @__PURE__ */ (0, b.jsx)("strong", {
 															className: "positive",
-															children: R(kn)
+															children: R(vn)
 														})]
-													}), Pa.some((e) => e.value !== 0) ? /* @__PURE__ */ (0, b.jsx)(Ai, {
+													}), Pa.some((e) => e.value !== 0) ? /* @__PURE__ */ (0, b.jsx)(Ki, {
 														data: Pa.filter((e) => e.value !== 0),
-														valueFormatter: W
+														valueFormatter: K
 													}) : /* @__PURE__ */ (0, b.jsx)("p", {
 														className: "muted",
 														children: "本月暂无实际收入"
@@ -17324,11 +17794,11 @@ function ei() {
 														className: "monthly-actual-heading",
 														children: [/* @__PURE__ */ (0, b.jsx)("h3", { children: "本月实际支出" }), /* @__PURE__ */ (0, b.jsx)("strong", {
 															className: "negative",
-															children: R(K.spendingActual)
+															children: R(W.spendingActual)
 														})]
-													}), Wa.length ? /* @__PURE__ */ (0, b.jsx)(Ai, {
+													}), Wa.length ? /* @__PURE__ */ (0, b.jsx)(Ki, {
 														data: Wa,
-														valueFormatter: W
+														valueFormatter: K
 													}) : /* @__PURE__ */ (0, b.jsx)("p", {
 														className: "muted",
 														children: "本月暂无实际支出"
@@ -17337,31 +17807,31 @@ function ei() {
 											}),
 											/* @__PURE__ */ (0, b.jsx)(J, {
 												title: "本月收支现金瀑布",
-												summary: `${mn} / 实际收支`,
-												children: /* @__PURE__ */ (0, b.jsx)(Ii, { data: ro })
+												summary: `${ln} / 实际收支`,
+												children: /* @__PURE__ */ (0, b.jsx)(Qi, { data: ro })
 											}),
 											/* @__PURE__ */ (0, b.jsx)(J, {
 												title: "本月预算分配",
-												summary: `计划 ${W(K.budgetUsage.budget)} / 含投资与应急预留`,
-												children: /* @__PURE__ */ (0, b.jsx)(Ai, {
+												summary: `计划 ${K(W.budgetUsage.budget)} / 含投资与应急预留`,
+												children: /* @__PURE__ */ (0, b.jsx)(Ki, {
 													data: Ua,
-													valueFormatter: W
+													valueFormatter: K
 												})
 											}),
 											/* @__PURE__ */ (0, b.jsx)(J, {
 												title: "资产结构",
-												summary: `总资产 ${W(K.totalAssets)}`,
-												children: /* @__PURE__ */ (0, b.jsx)(Oi, {
+												summary: `总资产 ${K(W.totalAssets)}`,
+												children: /* @__PURE__ */ (0, b.jsx)(Wi, {
 													data: Za,
 													centerLabel: "总资产",
-													centerValue: W(K.totalAssets)
+													centerValue: K(W.totalAssets)
 												})
 											}),
 											so,
 											/* @__PURE__ */ (0, b.jsx)(J, {
 												title: "账本健康维度",
-												summary: `${ln.label} / 综合 ${K.score} 分`,
-												children: /* @__PURE__ */ (0, b.jsx)(Ai, {
+												summary: `${an.label} / 综合 ${W.score} 分`,
+												children: /* @__PURE__ */ (0, b.jsx)(Ki, {
 													data: Uo,
 													valueFormatter: (e) => `${e.toFixed(0)}分`,
 													percentMode: !0
@@ -17369,16 +17839,16 @@ function ei() {
 											}),
 											/* @__PURE__ */ (0, b.jsx)(J, {
 												title: "账本风险矩阵",
-												summary: `${ln.label}账本模型`,
+												summary: `${an.label}账本模型`,
 												className: "wide risk-panel",
-												children: /* @__PURE__ */ (0, b.jsx)(Li, { data: Wo })
+												children: /* @__PURE__ */ (0, b.jsx)($i, { data: Wo })
 											})
 										]
 									})]
 								}),
 								/* @__PURE__ */ (0, b.jsx)("div", {
 									className: "module-grid",
-									children: hr.map((e) => /* @__PURE__ */ (0, b.jsxs)("button", {
+									children: kr.map((e) => /* @__PURE__ */ (0, b.jsxs)("button", {
 										className: `module-card ${v.includes(e.id) ? "selected" : ""}`,
 										onClick: () => ba(e.id),
 										children: [
@@ -17408,39 +17878,39 @@ function ei() {
 								className: "detail-panel",
 								id: `finance-${f}`,
 								tabIndex: -1,
-								"aria-label": hr.find((e) => e.id === f)?.title,
+								"aria-label": kr.find((e) => e.id === f)?.title,
 								children: [
-									f === "income" && /* @__PURE__ */ (0, b.jsxs)(ri, {
+									f === "income" && /* @__PURE__ */ (0, b.jsxs)(yi, {
 										title: "收入",
 										desc: "收入只看实际到账；炒股月结算单独记录，不进入现金流预测。",
-										children: [/* @__PURE__ */ (0, b.jsx)($r, {
+										children: [/* @__PURE__ */ (0, b.jsx)(hi, {
 											label: "每月工资规划（元）",
 											value: t.salary,
-											onChange: (e) => Ui({
+											onChange: (e) => ii({
 												...t,
 												salary: e
 											})
-										}), /* @__PURE__ */ (0, b.jsx)(ni, {
+										}), /* @__PURE__ */ (0, b.jsx)(vi, {
 											data: /* @__PURE__ */ (0, b.jsxs)(b.Fragment, { children: [
-												/* @__PURE__ */ (0, b.jsx)(on, {
+												/* @__PURE__ */ (0, b.jsx)(xn, {
 													records: r,
 													projects: We,
 													flow: "income"
 												}),
 												/* @__PURE__ */ (0, b.jsx)(_t, {
 													flow: "income",
-													month: ln,
+													month: an,
 													entries: d,
-													onSave: Zi,
-													onDelete: Qi
-												}, `income-${ln.id}`),
-												/* @__PURE__ */ (0, b.jsx)(di, {
+													onSave: xi,
+													onDelete: Si
+												}, `income-${an.id}`),
+												/* @__PURE__ */ (0, b.jsx)(Ei, {
 													records: k,
 													selectedMonth: O,
 													onSelect: re,
-													addMonthRecord: ki,
-													deleteMonthRecord: Hi,
-													updateMonthRecord: ui
+													addMonthRecord: Br,
+													deleteMonthRecord: Zr,
+													updateMonthRecord: Nr
 												})
 											] }),
 											charts: /* @__PURE__ */ (0, b.jsxs)("div", {
@@ -17448,46 +17918,46 @@ function ei() {
 												children: [
 													/* @__PURE__ */ (0, b.jsx)(J, {
 														title: "收入结构",
-														summary: `${ln.label} ${W(kn)}`,
-														children: /* @__PURE__ */ (0, b.jsx)(Oi, {
+														summary: `${an.label} ${K(vn)}`,
+														children: /* @__PURE__ */ (0, b.jsx)(Wi, {
 															data: Pa,
 															centerLabel: "实际收入",
-															centerValue: W(kn)
+															centerValue: K(vn)
 														})
 													}),
 													/* @__PURE__ */ (0, b.jsx)(J, {
 														title: "收入口径",
 														summary: "股票月结不进预测",
-														children: /* @__PURE__ */ (0, b.jsx)(Ni, {
+														children: /* @__PURE__ */ (0, b.jsx)(Yi, {
 															data: Pa,
-															valueFormatter: W
+															valueFormatter: K
 														})
 													}),
 													/* @__PURE__ */ (0, b.jsx)(J, {
 														title: "月度收入趋势",
 														summary: "按月份分开记录",
-														children: /* @__PURE__ */ (0, b.jsx)(ji, {
+														children: /* @__PURE__ */ (0, b.jsx)(qi, {
 															data: Ia,
-															valueFormatter: W
+															valueFormatter: K
 														})
 													})
 												]
 											})
 										})]
 									}),
-									f === "spending" && /* @__PURE__ */ (0, b.jsx)(ri, {
+									f === "spending" && /* @__PURE__ */ (0, b.jsx)(yi, {
 										title: "支出",
 										desc: "细项支出按大类归属；学习单列用途，日常使用可按咔皮记账报告核对。",
-										children: /* @__PURE__ */ (0, b.jsx)(ni, {
+										children: /* @__PURE__ */ (0, b.jsx)(vi, {
 											data: /* @__PURE__ */ (0, b.jsxs)(b.Fragment, { children: [
-												/* @__PURE__ */ (0, b.jsx)(ii, {
+												/* @__PURE__ */ (0, b.jsx)(bi, {
 													records: k,
 													selectedMonth: O,
-													onAddMonth: ki,
+													onAddMonth: Br,
 													onChange: re,
-													onDeleteSelectedMonth: () => Hi(O)
+													onDeleteSelectedMonth: () => Zr(O)
 												}),
-												/* @__PURE__ */ (0, b.jsx)(on, {
+												/* @__PURE__ */ (0, b.jsx)(xn, {
 													records: r,
 													projects: We,
 													flow: "expense"
@@ -17498,44 +17968,44 @@ function ei() {
 													children: [
 														/* @__PURE__ */ (0, b.jsx)(q, {
 															label: "实际消费",
-															value: W(K.spendingActual)
+															value: K(W.spendingActual)
 														}),
 														/* @__PURE__ */ (0, b.jsx)(q, {
 															label: "投资基金预留",
-															value: W(K.budgetUsage.investment)
+															value: K(W.budgetUsage.investment)
 														}),
 														/* @__PURE__ */ (0, b.jsx)(q, {
 															label: "应急基金预留",
-															value: W(K.budgetUsage.emergency)
+															value: K(W.budgetUsage.emergency)
 														}),
 														/* @__PURE__ */ (0, b.jsx)(q, {
 															label: "支出合计（含预留）",
-															value: W(K.budgetUsage.spending)
+															value: K(W.budgetUsage.spending)
 														}),
 														/* @__PURE__ */ (0, b.jsx)(q, {
 															label: "可花预算剩余",
-															value: W(K.budgetUsage.remaining)
+															value: K(W.budgetUsage.remaining)
 														})
 													]
 												}),
 												/* @__PURE__ */ (0, b.jsx)("p", { children: "基金按当前预算方案每月自动预留一次，转入账户不再另记消费；以下账本保留实际消费明细。" }),
 												/* @__PURE__ */ (0, b.jsx)(_t, {
 													flow: "expense",
-													month: ln,
+													month: an,
 													entries: d,
-													onSave: Zi,
-													onDelete: Qi
-												}, `spending-${ln.id}`),
-												/* @__PURE__ */ (0, b.jsx)(Bi, {
-													budgets: vn,
-													deleteBudget: Yi,
-													addBudget: Ji,
-													addDetailedBudgets: Xi,
-													updateBudget: qi
+													onSave: xi,
+													onDelete: Si
+												}, `spending-${an.id}`),
+												/* @__PURE__ */ (0, b.jsx)(na, {
+													budgets: pn,
+													deleteBudget: fi,
+													addBudget: di,
+													addDetailedBudgets: gi,
+													updateBudget: ui
 												}),
-												/* @__PURE__ */ (0, b.jsx)(Vi, {
-													budgets: yn,
-													monthLabel: mn,
+												/* @__PURE__ */ (0, b.jsx)(ra, {
+													budgets: mn,
+													monthLabel: ln,
 													allowance: t.rows.find((e) => e.id === "learning")?.[t.mode] ?? 0
 												})
 											] }),
@@ -17544,11 +18014,11 @@ function ei() {
 												children: [
 													/* @__PURE__ */ (0, b.jsx)(J, {
 														title: "实际支出分类",
-														summary: `合计 ${W(K.spendingActual)}`,
+														summary: `合计 ${K(W.spendingActual)}`,
 														className: "spending-top-panel",
-														children: Wa.length ? /* @__PURE__ */ (0, b.jsx)(Ai, {
+														children: Wa.length ? /* @__PURE__ */ (0, b.jsx)(Ki, {
 															data: Wa,
-															valueFormatter: W
+															valueFormatter: K
 														}) : /* @__PURE__ */ (0, b.jsx)("p", {
 															className: "muted",
 															children: "本月暂无实际支出"
@@ -17557,13 +18027,13 @@ function ei() {
 													/* @__PURE__ */ (0, b.jsx)(J, {
 														title: "实际支出占比",
 														summary: "账本净消费与未重复记账的大花费实付",
-														children: Ka.length ? Ka.some((e) => e.value < 0) ? /* @__PURE__ */ (0, b.jsx)(Ai, {
+														children: Ka.length ? Ka.some((e) => e.value < 0) ? /* @__PURE__ */ (0, b.jsx)(Ki, {
 															data: Ka,
-															valueFormatter: W
-														}) : /* @__PURE__ */ (0, b.jsx)(Oi, {
+															valueFormatter: K
+														}) : /* @__PURE__ */ (0, b.jsx)(Wi, {
 															data: Ka,
 															centerLabel: "实际支出",
-															centerValue: W(K.spendingActual)
+															centerValue: K(W.spendingActual)
 														}) : /* @__PURE__ */ (0, b.jsx)("p", {
 															className: "muted",
 															children: "本月暂无实际支出"
@@ -17572,52 +18042,52 @@ function ei() {
 													/* @__PURE__ */ (0, b.jsx)(J, {
 														title: "分类预算执行",
 														summary: "已发生净支出 / 当前预算",
-														children: /* @__PURE__ */ (0, b.jsx)(Ai, {
+														children: /* @__PURE__ */ (0, b.jsx)(Ki, {
 															data: Ga,
-															valueFormatter: W
+															valueFormatter: K
 														})
 													}),
 													/* @__PURE__ */ (0, b.jsx)(J, {
 														title: "当前月预算结构",
-														summary: Gn,
-														children: /* @__PURE__ */ (0, b.jsx)(Oi, {
+														summary: wn,
+														children: /* @__PURE__ */ (0, b.jsx)(Wi, {
 															data: io,
 															centerLabel: "全部预算",
-															centerValue: W(K.budgetUsage.budget)
+															centerValue: K(W.budgetUsage.budget)
 														})
 													}),
 													/* @__PURE__ */ (0, b.jsx)(J, {
 														title: "月度支出趋势",
 														summary: "实际消费 + 当前方案基金预留；历史存档不变",
-														children: /* @__PURE__ */ (0, b.jsx)(ji, {
+														children: /* @__PURE__ */ (0, b.jsx)(qi, {
 															data: La,
-															valueFormatter: W
+															valueFormatter: K
 														})
 													}),
 													/* @__PURE__ */ (0, b.jsx)(J, {
 														title: "月度结余趋势",
 														summary: "收入 - 实际消费 - 当前方案基金预留",
-														children: /* @__PURE__ */ (0, b.jsx)(ji, {
+														children: /* @__PURE__ */ (0, b.jsx)(qi, {
 															data: Ra,
-															valueFormatter: W
+															valueFormatter: K
 														})
 													})
 												]
 											})
 										})
 									}),
-									f === "cashflow" && /* @__PURE__ */ (0, b.jsx)(ri, {
+									f === "cashflow" && /* @__PURE__ */ (0, b.jsx)(yi, {
 										title: "当前现金流预测",
 										desc: "当前余额扣除专项占用，再测算六个完整月预算周期；不是本月剩余天数的到账预测。出差补贴未确认到账，不预支；历史账本不参与当前预算。",
-										children: /* @__PURE__ */ (0, b.jsx)(ni, {
+										children: /* @__PURE__ */ (0, b.jsx)(vi, {
 											data: /* @__PURE__ */ (0, b.jsxs)(b.Fragment, { children: [
-												/* @__PURE__ */ (0, b.jsx)(wi, { liquidity: mr }),
+												/* @__PURE__ */ (0, b.jsx)(zi, { liquidity: kn }),
 												/* @__PURE__ */ (0, b.jsxs)("label", {
 													className: "field",
 													children: [/* @__PURE__ */ (0, b.jsx)("span", { children: "预测月份类型" }), /* @__PURE__ */ (0, b.jsxs)("select", {
 														"aria-label": "预测月份类型",
 														value: t.mode,
-														onChange: (e) => Ui({
+														onChange: (e) => ii({
 															...t,
 															mode: e.target.value
 														}),
@@ -17631,16 +18101,16 @@ function ei() {
 														})]
 													})]
 												}),
-												/* @__PURE__ */ (0, b.jsx)(hi, {
-													accountTotal: mr.available,
-													addCashflowCustomItem: Wi,
+												/* @__PURE__ */ (0, b.jsx)(Ai, {
+													accountTotal: kn.available,
+													addCashflowCustomItem: si,
 													monthlyInflow: qa,
 													monthlyOutflow: Ja,
 													rows: Xa
 												}),
-												/* @__PURE__ */ (0, b.jsx)(xi, {
+												/* @__PURE__ */ (0, b.jsx)(Ii, {
 													baseDate: e,
-													reminders: Be,
+													reminders: ze,
 													addReminder: la,
 													deleteReminder: ua,
 													updateReminder: ca
@@ -17651,84 +18121,84 @@ function ei() {
 												children: [
 													/* @__PURE__ */ (0, b.jsx)(J, {
 														title: "可动用余量情景",
-														summary: `${Gn} × 6 个完整周期`,
-														children: /* @__PURE__ */ (0, b.jsx)(Mi, {
+														summary: `${wn} × 6 个完整周期`,
+														children: /* @__PURE__ */ (0, b.jsx)(Ji, {
 															data: eo,
-															valueFormatter: W
+															valueFormatter: K
 														})
 													}),
 													/* @__PURE__ */ (0, b.jsx)(J, {
 														title: "月度流出压力",
-														summary: `每月流出 ${W(Ja)}`,
-														children: /* @__PURE__ */ (0, b.jsx)(ji, {
+														summary: `每月流出 ${K(Ja)}`,
+														children: /* @__PURE__ */ (0, b.jsx)(qi, {
 															data: to,
-															valueFormatter: W
+															valueFormatter: K
 														})
 													}),
 													/* @__PURE__ */ (0, b.jsx)(J, {
 														title: "现金瀑布",
 														summary: "一个完整预算周期",
-														children: /* @__PURE__ */ (0, b.jsx)(Ii, { data: no })
+														children: /* @__PURE__ */ (0, b.jsx)(Qi, { data: no })
 													}),
 													/* @__PURE__ */ (0, b.jsx)(J, {
 														title: "现金流日历",
 														summary: "事项提醒，不重复扣预算",
-														children: /* @__PURE__ */ (0, b.jsx)(Fi, { events: ei })
+														children: /* @__PURE__ */ (0, b.jsx)(Zi, { events: ar })
 													})
 												]
 											})
 										})
 									}),
-									f === "accounts" && /* @__PURE__ */ (0, b.jsx)(ri, {
+									f === "accounts" && /* @__PURE__ */ (0, b.jsx)(yi, {
 										title: "账户管理",
 										desc: "账户可以新增、删除、编辑和拖动排序，修改后会联动总资产、现金流和图表。",
-										children: /* @__PURE__ */ (0, b.jsx)(ni, {
-											data: /* @__PURE__ */ (0, b.jsx)(b.Fragment, { children: /* @__PURE__ */ (0, b.jsx)(gi, {
+										children: /* @__PURE__ */ (0, b.jsx)(vi, {
+											data: /* @__PURE__ */ (0, b.jsx)(b.Fragment, { children: /* @__PURE__ */ (0, b.jsx)(ji, {
 												accounts: M,
-												addAccount: si,
-												deleteAccount: ci,
-												liquidAccountTotal: K.liquidAccountTotal,
-												reorderAccount: li,
-												total: K.accountTotal,
-												updateAccount: oi
+												addAccount: vr,
+												deleteAccount: Or,
+												liquidAccountTotal: W.liquidAccountTotal,
+												reorderAccount: jr,
+												total: W.accountTotal,
+												updateAccount: dr
 											}) }),
 											charts: /* @__PURE__ */ (0, b.jsxs)("div", {
 												className: "chart-grid two",
 												children: [
 													/* @__PURE__ */ (0, b.jsx)(J, {
 														title: "账户余额分布",
-														summary: `账户合计 ${W(K.accountTotal)} / 按余额降序`,
-														children: /* @__PURE__ */ (0, b.jsx)(Oi, {
+														summary: `账户合计 ${K(W.accountTotal)} / 按余额降序`,
+														children: /* @__PURE__ */ (0, b.jsx)(Wi, {
 															data: za,
 															centerLabel: "账户",
-															centerValue: W(K.accountTotal)
+															centerValue: K(W.accountTotal)
 														})
 													}),
 													/* @__PURE__ */ (0, b.jsx)(J, {
 														title: "可提取账户余额",
-														summary: `含专项 ${W(mr.liquidCash)} / 自由动用 ${W(mr.available)}`,
-														children: /* @__PURE__ */ (0, b.jsx)(Ai, {
+														summary: `含专项 ${K(kn.liquidCash)} / 自由动用 ${K(kn.available)}`,
+														children: /* @__PURE__ */ (0, b.jsx)(Ki, {
 															data: za,
-															valueFormatter: W
+															valueFormatter: K
 														})
 													}),
 													/* @__PURE__ */ (0, b.jsx)(J, {
 														title: "账户用途映射",
 														summary: "账户余额流向 / 按余额降序",
-														children: /* @__PURE__ */ (0, b.jsx)(Ri, {
+														children: /* @__PURE__ */ (0, b.jsx)(ea, {
 															data: za,
 															source: "账户池",
-															valueFormatter: W
+															valueFormatter: K
 														})
 													})
 												]
 											})
 										})
 									}),
-									f === "budget" && /* @__PURE__ */ (0, b.jsx)(ri, {
+									f === "budget" && /* @__PURE__ */ (0, b.jsx)(yi, {
 										title: "预算管理",
 										desc: "与首页完整分配表同步，按不出差月份、出差月份及全年预算计算。",
-										children: /* @__PURE__ */ (0, b.jsx)(ni, {
+										children: /* @__PURE__ */ (0, b.jsx)(vi, {
 											data: /* @__PURE__ */ (0, b.jsxs)(b.Fragment, { children: [
 												/* @__PURE__ */ (0, b.jsxs)("div", {
 													className: "button-row",
@@ -17757,34 +18227,34 @@ function ei() {
 													className: "stat-strip",
 													children: [
 														/* @__PURE__ */ (0, b.jsx)(q, {
-															label: `${Gn}可分配资金`,
-															value: W(Pn.income)
+															label: `${wn}可分配资金`,
+															value: K(Cn.income)
 														}),
 														/* @__PURE__ */ (0, b.jsx)(q, {
-															label: `${Gn}全部分配`,
-															value: W(Pn.totalOutflow)
+															label: `${wn}全部分配`,
+															value: K(Cn.totalOutflow)
 														}),
 														/* @__PURE__ */ (0, b.jsx)(q, {
-															label: `${Gn}现金余量`,
-															value: W(Pn.surplus)
+															label: `${wn}现金余量`,
+															value: K(Cn.surplus)
 														}),
 														/* @__PURE__ */ (0, b.jsx)(q, {
 															label: "全年全部分配",
-															value: W(Mn.annualOutflow)
+															value: K(bn.annualOutflow)
 														})
 													]
 												}),
 												/* @__PURE__ */ (0, b.jsx)(se, {
 													plan: t,
-													onChange: Ui,
+													onChange: ii,
 													titleId: "module-annual-allocation-title",
 													saveAction: /* @__PURE__ */ (0, b.jsx)("button", {
 														type: "button",
-														disabled: !Tt || dt,
-														onClick: () => void Wt(),
+														disabled: !Ct || dt,
+														onClick: () => void Ht(),
 														children: "保存分配预算"
 													}),
-													saveStatus: `${H} · ${lt}`
+													saveStatus: `${V} · ${st}`
 												}),
 												/* @__PURE__ */ (0, b.jsxs)("details", { children: [
 													/* @__PURE__ */ (0, b.jsx)("summary", { children: "查看历史月份预算与实际支出" }),
@@ -17792,17 +18262,17 @@ function ei() {
 														className: "ledger-context",
 														children: "以下是已保存月份的账本数据，年度分配表用于当前计划；历史预算金额可在这里单独维护。"
 													}),
-													/* @__PURE__ */ (0, b.jsx)(ii, {
+													/* @__PURE__ */ (0, b.jsx)(bi, {
 														records: k,
 														selectedMonth: O,
 														onChange: re
 													}),
-													/* @__PURE__ */ (0, b.jsx)(Bi, {
-														budgets: vn,
-														deleteBudget: Yi,
-														addBudget: Ji,
-														addDetailedBudgets: Xi,
-														updateBudget: qi
+													/* @__PURE__ */ (0, b.jsx)(na, {
+														budgets: pn,
+														deleteBudget: fi,
+														addBudget: di,
+														addDetailedBudgets: gi,
+														updateBudget: ui
 													})
 												] })
 											] }),
@@ -17811,89 +18281,89 @@ function ei() {
 												children: [
 													so,
 													/* @__PURE__ */ (0, b.jsx)(J, {
-														title: `${Gn}分类分配`,
-														summary: `合计 ${W(Pn.totalOutflow)}`,
-														children: /* @__PURE__ */ (0, b.jsx)(Ai, {
+														title: `${wn}分类分配`,
+														summary: `合计 ${K(Cn.totalOutflow)}`,
+														children: /* @__PURE__ */ (0, b.jsx)(Ki, {
 															data: io,
-															valueFormatter: W
+															valueFormatter: K
 														})
 													}),
 													/* @__PURE__ */ (0, b.jsx)(J, {
-														title: `${Gn}现金流核对`,
+														title: `${wn}现金流核对`,
 														summary: "工资预算口径 / 不含未到账出差补贴",
-														children: /* @__PURE__ */ (0, b.jsx)(Ii, { data: X })
+														children: /* @__PURE__ */ (0, b.jsx)(Qi, { data: X })
 													})
 												]
 											})
 										})
 									}),
-									f === "investment" && /* @__PURE__ */ (0, b.jsx)(ri, {
+									f === "investment" && /* @__PURE__ */ (0, b.jsx)(yi, {
 										title: "投资管理",
 										desc: "投资理财单独成栏，A股 / 美股 / 港股分开看；计划投入和市值都能改。",
-										children: /* @__PURE__ */ (0, b.jsx)(ni, {
+										children: /* @__PURE__ */ (0, b.jsx)(vi, {
 											data: /* @__PURE__ */ (0, b.jsxs)(b.Fragment, { children: [/* @__PURE__ */ (0, b.jsxs)("div", {
 												className: "form-grid",
 												children: [
-													/* @__PURE__ */ (0, b.jsx)($r, {
+													/* @__PURE__ */ (0, b.jsx)(hi, {
 														label: "美元兑人民币",
 														value: I,
 														onChange: de,
 														step: .01
 													}),
-													/* @__PURE__ */ (0, b.jsx)($r, {
+													/* @__PURE__ */ (0, b.jsx)(hi, {
 														label: "港币兑人民币",
 														value: fe,
 														onChange: pe,
 														step: .01
 													}),
-													/* @__PURE__ */ (0, b.jsx)($r, {
+													/* @__PURE__ */ (0, b.jsx)(hi, {
 														label: "A股月计划投入",
 														value: he,
 														onChange: ge
 													}),
-													/* @__PURE__ */ (0, b.jsx)($r, {
+													/* @__PURE__ */ (0, b.jsx)(hi, {
 														label: "美股月计划投入",
 														value: _e,
 														onChange: ye
 													}),
-													/* @__PURE__ */ (0, b.jsx)($r, {
+													/* @__PURE__ */ (0, b.jsx)(hi, {
 														label: "港股月计划投入",
 														value: be,
 														onChange: xe
 													})
 												]
-											}), /* @__PURE__ */ (0, b.jsx)(_i, {
+											}), /* @__PURE__ */ (0, b.jsx)(Mi, {
 												holdings: N,
-												addHolding: ea,
-												deleteHolding: ta,
+												addHolding: wi,
+												deleteHolding: Y,
 												fxHkd: fe,
 												fxUsd: I,
-												updateHolding: $i
+												updateHolding: Ci
 											})] }),
 											charts: /* @__PURE__ */ (0, b.jsxs)("div", {
 												className: "chart-grid two",
 												children: [
 													/* @__PURE__ */ (0, b.jsx)(J, {
 														title: "市场分布",
-														summary: `投资市值 ${W(K.investmentValue)}`,
-														children: /* @__PURE__ */ (0, b.jsx)(Oi, {
+														summary: `投资市值 ${K(W.investmentValue)}`,
+														children: /* @__PURE__ */ (0, b.jsx)(Wi, {
 															data: Qa,
 															centerLabel: "投资",
-															centerValue: W(K.investmentValue)
+															centerValue: K(W.investmentValue)
 														})
 													}),
 													/* @__PURE__ */ (0, b.jsx)(J, {
 														title: "盈亏绝对值",
-														summary: `总盈亏 ${W(K.investmentPnL)}`,
-														children: /* @__PURE__ */ (0, b.jsx)(Ai, {
+														summary: `总盈亏 ${K(W.investmentPnL)}`,
+														children: /* @__PURE__ */ (0, b.jsx)(Ki, {
 															data: $a,
-															valueFormatter: W
+															valueFormatter: K
 														})
 													}),
 													/* @__PURE__ */ (0, b.jsx)(J, {
 														title: "收益率 / 仓位",
 														summary: "横轴仓位，纵轴收益",
-														children: /* @__PURE__ */ (0, b.jsx)(zi, {
+														children: /* @__PURE__ */ (0, b.jsx)(ta, {
 															data: Ho,
 															xLabel: "仓位",
 															yLabel: "收益"
@@ -17903,19 +18373,19 @@ function ei() {
 											})
 										})
 									}),
-									f === "balance" && /* @__PURE__ */ (0, b.jsx)(ri, {
+									f === "balance" && /* @__PURE__ */ (0, b.jsx)(yi, {
 										title: "资产负债表",
 										desc: "资产项和负债项都支持新增、删除和直接编辑。",
-										children: /* @__PURE__ */ (0, b.jsx)(ni, {
+										children: /* @__PURE__ */ (0, b.jsx)(vi, {
 											data: /* @__PURE__ */ (0, b.jsxs)(b.Fragment, { children: [
-												/* @__PURE__ */ (0, b.jsx)(vi, {
-													addBalanceAsset: ra,
+												/* @__PURE__ */ (0, b.jsx)(Ni, {
+													addBalanceAsset: Gi,
 													balanceAssets: Pe,
 													deleteBalanceAsset: ia,
-													totalAssets: K.totalAssets,
-													updateBalanceAsset: na
+													totalAssets: W.totalAssets,
+													updateBalanceAsset: Ti
 												}),
-												/* @__PURE__ */ (0, b.jsx)(yi, {
+												/* @__PURE__ */ (0, b.jsx)(Pi, {
 													addLiability: oa,
 													deleteLiability: sa,
 													liabilities: z,
@@ -17926,19 +18396,19 @@ function ei() {
 													children: [
 														/* @__PURE__ */ (0, b.jsx)(q, {
 															label: "总资产",
-															value: W(K.totalAssets)
+															value: K(W.totalAssets)
 														}),
 														/* @__PURE__ */ (0, b.jsx)(q, {
 															label: "总负债",
-															value: W(K.totalDebt)
+															value: K(W.totalDebt)
 														}),
 														/* @__PURE__ */ (0, b.jsx)(q, {
 															label: "净资产",
-															value: W(K.netWorth)
+															value: K(W.netWorth)
 														}),
 														/* @__PURE__ */ (0, b.jsx)(q, {
 															label: "负债率",
-															value: _r(K.debtRatio)
+															value: Mr(W.debtRatio)
 														})
 													]
 												})
@@ -17948,66 +18418,66 @@ function ei() {
 												children: [
 													/* @__PURE__ */ (0, b.jsx)(J, {
 														title: "资产负债对比",
-														summary: `净资产 ${W(K.netWorth)}`,
-														children: /* @__PURE__ */ (0, b.jsx)(Ai, {
+														summary: `净资产 ${K(W.netWorth)}`,
+														children: /* @__PURE__ */ (0, b.jsx)(Ki, {
 															data: lo,
-															valueFormatter: W
+															valueFormatter: K
 														})
 													}),
 													/* @__PURE__ */ (0, b.jsx)(J, {
 														title: "负债结构",
-														summary: K.totalDebt ? `负债 ${W(K.totalDebt)}` : "当前无负债",
-														children: /* @__PURE__ */ (0, b.jsx)(Oi, {
+														summary: W.totalDebt ? `负债 ${K(W.totalDebt)}` : "当前无负债",
+														children: /* @__PURE__ */ (0, b.jsx)(Wi, {
 															data: fo,
 															centerLabel: "负债",
-															centerValue: W(K.totalDebt)
+															centerValue: K(W.totalDebt)
 														})
 													}),
 													/* @__PURE__ */ (0, b.jsx)(J, {
 														title: "资产项结构",
-														summary: `补录资产 ${W(K.manualAssetTotal)}`,
-														children: /* @__PURE__ */ (0, b.jsx)(Oi, {
+														summary: `补录资产 ${K(W.manualAssetTotal)}`,
+														children: /* @__PURE__ */ (0, b.jsx)(Wi, {
 															data: uo,
 															centerLabel: "资产项",
-															centerValue: W(K.manualAssetTotal)
+															centerValue: K(W.manualAssetTotal)
 														})
 													}),
 													/* @__PURE__ */ (0, b.jsx)(J, {
 														title: "净资产趋势",
 														summary: "按 6 个月现金预测推演",
-														children: /* @__PURE__ */ (0, b.jsx)(Mi, {
+														children: /* @__PURE__ */ (0, b.jsx)(Ji, {
 															data: co,
-															valueFormatter: W
+															valueFormatter: K
 														})
 													})
 												]
 											})
 										})
 									}),
-									f === "emergency" && /* @__PURE__ */ (0, b.jsxs)(ri, {
+									f === "emergency" && /* @__PURE__ */ (0, b.jsxs)(yi, {
 										title: "应急&学习金",
 										desc: "预算合并显示，应急储备与学习实际支出分开核算；学习额度不计为应急余额。",
 										children: [/* @__PURE__ */ (0, b.jsxs)("div", {
 											className: "stat-strip",
 											children: [/* @__PURE__ */ (0, b.jsx)(q, {
 												label: "每月应急划拨预算",
-												value: W(t.rows.find((e) => e.id === "emergency")?.[t.mode] ?? 0)
+												value: K(t.rows.find((e) => e.id === "emergency")?.[t.mode] ?? 0)
 											}), /* @__PURE__ */ (0, b.jsx)(q, {
 												label: "每月学习消费预算",
-												value: W(t.rows.find((e) => e.id === "learning")?.[t.mode] ?? 0)
+												value: K(t.rows.find((e) => e.id === "learning")?.[t.mode] ?? 0)
 											})]
-										}), /* @__PURE__ */ (0, b.jsx)(ni, {
+										}), /* @__PURE__ */ (0, b.jsx)(vi, {
 											data: /* @__PURE__ */ (0, b.jsxs)(b.Fragment, { children: [
-												/* @__PURE__ */ (0, b.jsx)(bi, {
+												/* @__PURE__ */ (0, b.jsx)(Fi, {
 													saveAction: /* @__PURE__ */ (0, b.jsx)("button", {
 														className: "primary-button",
-														disabled: !Tt || dt,
+														disabled: !Ct || dt,
 														type: "button",
-														onClick: () => void Wt(),
+														onClick: () => void Ht(),
 														children: "保存应急设置"
 													}),
-													emergencyFund: K.currentEmergencyFund,
-													accountCount: gr.length,
+													emergencyFund: W.currentEmergencyFund,
+													accountCount: An.length,
 													emergencyMonthlyNeed: Oe,
 													emergencyMonths: De,
 													setEmergencyFund: pa,
@@ -18018,9 +18488,9 @@ function ei() {
 													className: "review-caption",
 													role: "status",
 													children: [
-														H,
+														V,
 														" · ",
-														lt
+														st
 													]
 												}),
 												/* @__PURE__ */ (0, b.jsxs)("div", {
@@ -18028,19 +18498,19 @@ function ei() {
 													children: [
 														/* @__PURE__ */ (0, b.jsx)(q, {
 															label: "覆盖月数",
-															value: `${K.emergencyCoverage.toFixed(1)} 个月`
+															value: `${W.emergencyCoverage.toFixed(1)} 个月`
 														}),
 														/* @__PURE__ */ (0, b.jsx)(q, {
 															label: "目标金额",
-															value: W(K.emergencyTarget)
+															value: K(W.emergencyTarget)
 														}),
 														/* @__PURE__ */ (0, b.jsx)(q, {
 															label: "缺口",
-															value: W(Math.max(0, K.emergencyTarget - K.currentEmergencyFund))
+															value: K(Math.max(0, W.emergencyTarget - W.currentEmergencyFund))
 														}),
 														/* @__PURE__ */ (0, b.jsx)(q, {
 															label: "当前进度",
-															value: _r(K.emergencyCoverage / Math.max(De, 1))
+															value: Mr(W.emergencyCoverage / Math.max(De, 1))
 														})
 													]
 												}),
@@ -18056,9 +18526,9 @@ function ei() {
 														}, e.id))
 													})]
 												}),
-												/* @__PURE__ */ (0, b.jsx)(Vi, {
-													budgets: yn,
-													monthLabel: mn,
+												/* @__PURE__ */ (0, b.jsx)(ra, {
+													budgets: mn,
+													monthLabel: ln,
 													allowance: t.rows.find((e) => e.id === "learning")?.[t.mode] ?? 0
 												})
 											] }),
@@ -18066,51 +18536,51 @@ function ei() {
 												className: "chart-grid two",
 												children: [/* @__PURE__ */ (0, b.jsx)(J, {
 													title: "应急金覆盖",
-													summary: `${K.emergencyCoverage.toFixed(1)} / ${De} 个月`,
-													children: /* @__PURE__ */ (0, b.jsx)(Pi, {
+													summary: `${W.emergencyCoverage.toFixed(1)} / ${De} 个月`,
+													children: /* @__PURE__ */ (0, b.jsx)(Xi, {
 														data: [{
 															label: "应急金目标",
-															value: K.currentEmergencyFund,
-															max: K.emergencyTarget,
-															color: U[1],
-															detail: `缺口 ${W(Math.max(0, K.emergencyTarget - K.currentEmergencyFund))}`
+															value: W.currentEmergencyFund,
+															max: W.emergencyTarget,
+															color: G[1],
+															detail: `缺口 ${K(Math.max(0, W.emergencyTarget - W.currentEmergencyFund))}`
 														}],
-														valueFormatter: W
+														valueFormatter: K
 													})
 												}), /* @__PURE__ */ (0, b.jsx)(J, {
 													title: "必要支出压力",
-													summary: `应急基准 ${W(K.emergencyMonthlyNeed)}`,
-													children: /* @__PURE__ */ (0, b.jsx)(Ai, {
+													summary: `应急基准 ${K(W.emergencyMonthlyNeed)}`,
+													children: /* @__PURE__ */ (0, b.jsx)(Ki, {
 														data: [
 															{
 																label: "应急月均支出",
-																value: K.emergencyMonthlyNeed,
-																color: U[1]
+																value: W.emergencyMonthlyNeed,
+																color: G[1]
 															},
 															{
 																label: "当前消费预留",
-																value: Pn.consumption,
-																color: U[2]
+																value: Cn.consumption,
+																color: G[2]
 															},
 															{
 																label: "当前全部安排",
-																value: Pn.totalOutflow,
-																color: U[4]
+																value: Cn.totalOutflow,
+																color: G[4]
 															}
 														],
-														valueFormatter: W
+														valueFormatter: K
 													})
 												})]
 											})
 										})]
 									}),
-									f === "reminders" && /* @__PURE__ */ (0, b.jsx)(ri, {
+									f === "reminders" && /* @__PURE__ */ (0, b.jsx)(yi, {
 										title: "账单与提醒",
 										desc: "网页内提醒，默认提前 7 天；金额可先手动维护。",
-										children: /* @__PURE__ */ (0, b.jsx)(ni, {
-											data: /* @__PURE__ */ (0, b.jsx)(xi, {
+										children: /* @__PURE__ */ (0, b.jsx)(vi, {
+											data: /* @__PURE__ */ (0, b.jsx)(Ii, {
 												baseDate: e,
-												reminders: Be,
+												reminders: ze,
 												addReminder: la,
 												deleteReminder: ua,
 												updateReminder: ca
@@ -18121,15 +18591,15 @@ function ei() {
 													/* @__PURE__ */ (0, b.jsx)(J, {
 														title: "提醒金额",
 														summary: "避免漏扣",
-														children: /* @__PURE__ */ (0, b.jsx)(Ai, {
+														children: /* @__PURE__ */ (0, b.jsx)(Ki, {
 															data: Ro,
-															valueFormatter: W
+															valueFormatter: K
 														})
 													}),
 													/* @__PURE__ */ (0, b.jsx)(J, {
 														title: "距离到期",
 														summary: `北京时间 ${e} / 仅今日及未来事项`,
-														children: /* @__PURE__ */ (0, b.jsx)(ji, {
+														children: /* @__PURE__ */ (0, b.jsx)(qi, {
 															data: zo,
 															valueFormatter: (e) => `${e.toFixed(0)}天`
 														})
@@ -18137,21 +18607,21 @@ function ei() {
 													/* @__PURE__ */ (0, b.jsx)(J, {
 														title: "提醒日历",
 														summary: "未来关键扣款",
-														children: /* @__PURE__ */ (0, b.jsx)(Fi, { events: ei })
+														children: /* @__PURE__ */ (0, b.jsx)(Zi, { events: ar })
 													})
 												]
 											})
 										})
 									}),
-									f === "goals" && /* @__PURE__ */ (0, b.jsx)(ri, {
+									f === "goals" && /* @__PURE__ */ (0, b.jsx)(yi, {
 										title: "目标管理",
 										desc: "旅游、学习、父母储蓄、伴侣基金和大额支出目标都可以维护目标金额；预期准备用于规划，实际投入用于本月计算。",
-										children: /* @__PURE__ */ (0, b.jsx)(ni, {
-											data: /* @__PURE__ */ (0, b.jsxs)(b.Fragment, { children: [/* @__PURE__ */ (0, b.jsx)(ii, {
+										children: /* @__PURE__ */ (0, b.jsx)(vi, {
+											data: /* @__PURE__ */ (0, b.jsxs)(b.Fragment, { children: [/* @__PURE__ */ (0, b.jsx)(bi, {
 												records: k,
 												selectedMonth: O,
 												onChange: re
-											}), /* @__PURE__ */ (0, b.jsx)(Si, {
+											}), /* @__PURE__ */ (0, b.jsx)(Li, {
 												goals: Ue,
 												accounts: M,
 												addGoal: ma,
@@ -18164,62 +18634,62 @@ function ei() {
 													/* @__PURE__ */ (0, b.jsx)(J, {
 														title: "目标进度",
 														summary: "当前 / 目标",
-														children: /* @__PURE__ */ (0, b.jsx)(Pi, {
+														children: /* @__PURE__ */ (0, b.jsx)(Xi, {
 															data: po,
-															valueFormatter: W
+															valueFormatter: K
 														})
 													}),
 													/* @__PURE__ */ (0, b.jsx)(J, {
 														title: "每月预期准备结构",
-														summary: `预期 ${W(go)}`,
-														children: /* @__PURE__ */ (0, b.jsx)(Oi, {
+														summary: `预期 ${K(go)}`,
+														children: /* @__PURE__ */ (0, b.jsx)(Wi, {
 															data: Ue.map((e, t) => ({
 																label: e.name,
 																value: e.monthly,
-																color: U[t % U.length]
+																color: G[t % G.length]
 															})),
 															centerLabel: "每月",
-															centerValue: W(go)
+															centerValue: K(go)
 														})
 													}),
 													/* @__PURE__ */ (0, b.jsx)(J, {
 														title: "月度实际目标投入",
-														summary: `实际投入 ${W(_o)}`,
-														children: /* @__PURE__ */ (0, b.jsx)(ji, {
+														summary: `实际投入 ${K(_o)}`,
+														children: /* @__PURE__ */ (0, b.jsx)(qi, {
 															data: yo,
-															valueFormatter: W
+															valueFormatter: K
 														})
 													}),
 													/* @__PURE__ */ (0, b.jsx)(J, {
 														title: "支出与投入压力",
 														summary: "实际支出 + 实际投入",
-														children: /* @__PURE__ */ (0, b.jsx)(ji, {
+														children: /* @__PURE__ */ (0, b.jsx)(qi, {
 															data: bo,
-															valueFormatter: W
+															valueFormatter: K
 														})
 													}),
 													/* @__PURE__ */ (0, b.jsx)(J, {
 														title: "累计准备变化",
-														summary: `当前 ${W(mo)}`,
-														children: /* @__PURE__ */ (0, b.jsx)(Mi, {
+														summary: `当前 ${K(mo)}`,
+														children: /* @__PURE__ */ (0, b.jsx)(Ji, {
 															data: xo,
-															valueFormatter: W
+															valueFormatter: K
 														})
 													})
 												]
 											})
 										})
 									}),
-									f === "fundBuckets" && /* @__PURE__ */ (0, b.jsx)(ri, {
+									f === "fundBuckets" && /* @__PURE__ */ (0, b.jsx)(yi, {
 										title: "大花费项目",
 										desc: "把旅行、搬家、手机分期、应急金和投资待投金拆开，避免同一笔钱被重复占用。",
-										children: /* @__PURE__ */ (0, b.jsx)(ni, {
-											data: /* @__PURE__ */ (0, b.jsxs)(b.Fragment, { children: [/* @__PURE__ */ (0, b.jsx)(wi, { liquidity: mr }), /* @__PURE__ */ (0, b.jsx)(Ci, {
+										children: /* @__PURE__ */ (0, b.jsx)(vi, {
+											data: /* @__PURE__ */ (0, b.jsxs)(b.Fragment, { children: [/* @__PURE__ */ (0, b.jsx)(zi, { liquidity: kn }), /* @__PURE__ */ (0, b.jsx)(Ri, {
 												accounts: M,
 												buckets: So,
 												addFundBucket: _a,
 												deleteFundBucket: va,
-												investmentReserve: K.investmentReserve,
+												investmentReserve: W.investmentReserve,
 												liquidAfterBuckets: Oo,
 												monthlyNeed: Do,
 												updateFundBucket: ga
@@ -18230,52 +18700,52 @@ function ei() {
 													/* @__PURE__ */ (0, b.jsx)(J, {
 														title: "已锁定资金",
 														summary: "可提取现金中的占用，已去重",
-														children: /* @__PURE__ */ (0, b.jsx)(Oi, {
+														children: /* @__PURE__ */ (0, b.jsx)(Wi, {
 															data: Mo,
 															centerLabel: "已锁定",
-															centerValue: W(mr.reserved)
+															centerValue: K(kn.reserved)
 														})
 													}),
 													/* @__PURE__ */ (0, b.jsx)(J, {
 														title: "大花费项目缺口",
-														summary: `总缺口 ${W(To)}`,
-														children: /* @__PURE__ */ (0, b.jsx)(Ai, {
+														summary: `总缺口 ${K(To)}`,
+														children: /* @__PURE__ */ (0, b.jsx)(Ki, {
 															data: No,
-															valueFormatter: W
+															valueFormatter: K
 														})
 													}),
 													/* @__PURE__ */ (0, b.jsx)(J, {
 														title: "每月补齐压力",
-														summary: `每月需 ${W(Do)}`,
-														children: /* @__PURE__ */ (0, b.jsx)(ji, {
+														summary: `每月需 ${K(Do)}`,
+														children: /* @__PURE__ */ (0, b.jsx)(qi, {
 															data: Po,
-															valueFormatter: W
+															valueFormatter: K
 														})
 													}),
 													/* @__PURE__ */ (0, b.jsx)(J, {
 														title: "大花费项目结论",
-														summary: Oo < 0 || mr.overallocated > 0 || mr.unlinkedCount > 0 ? "占用待核对" : "占用已核算",
+														summary: Oo < 0 || kn.overallocated > 0 || kn.unlinkedCount > 0 ? "占用待核对" : "占用已核算",
 														children: /* @__PURE__ */ (0, b.jsxs)("div", {
 															className: "fund-bucket-note",
-															children: [/* @__PURE__ */ (0, b.jsx)("strong", { children: Oo < 0 || mr.overallocated > 0 ? "存在资金占用缺口" : mr.unlinkedCount > 0 ? "存在未关联账户的项目" : "当前余额可覆盖已锁定金额" }), /* @__PURE__ */ (0, b.jsx)("span", { children: "未准备的项目缺口不冒充已锁定资金。待付账单是否包含在预算内，仍需核对。" })]
+															children: [/* @__PURE__ */ (0, b.jsx)("strong", { children: Oo < 0 || kn.overallocated > 0 ? "存在资金占用缺口" : kn.unlinkedCount > 0 ? "存在未关联账户的项目" : "当前余额可覆盖已锁定金额" }), /* @__PURE__ */ (0, b.jsx)("span", { children: "未准备的项目缺口不冒充已锁定资金。待付账单是否包含在预算内，仍需核对。" })]
 														})
 													})
 												]
 											})
 										})
 									}),
-									f === "weeklyChanges" && /* @__PURE__ */ (0, b.jsx)(ri, {
+									f === "weeklyChanges" && /* @__PURE__ */ (0, b.jsx)(yi, {
 										title: "每周整体变化说明",
 										desc: "按周排列，最近的记录在前。",
-										children: /* @__PURE__ */ (0, b.jsx)(Tn, {
+										children: /* @__PURE__ */ (0, b.jsx)(zn, {
 											records: r,
 											notes: a
 										})
 									}),
-									f === "periodReview" && /* @__PURE__ */ (0, b.jsxs)(ri, {
+									f === "periodReview" && /* @__PURE__ */ (0, b.jsxs)(yi, {
 										title: "周期复盘",
 										desc: "本期实际收支与期末余额；整期更新、历史版本及逐账户变化。",
-										children: [/* @__PURE__ */ (0, b.jsx)(rn, {
+										children: [/* @__PURE__ */ (0, b.jsx)(yn, {
 											records: r,
 											plan: t,
 											accounts: M,
@@ -18290,23 +18760,23 @@ function ei() {
 												current: n
 											})),
 											dashboardAsOf: l,
-											sourceSignature: Ut(Ft()),
-											onExportBackup: Xt,
-											backupReady: Tt && !dt,
-											backupStatus: yt,
+											sourceSignature: Ut(Pt()),
+											onExportBackup: Yt,
+											backupReady: Ct && !dt,
+											backupStatus: vt,
 											weeklyNotes: a,
 											onSaveNote: (e, t) => {
-												let n = wn(r, a, e, t);
-												It({
-													...Ft(),
+												let n = Rn(r, a, e, t);
+												Ft({
+													...Pt(),
 													...n
 												}), o(n.weeklyNotes), i(n.financeReviews);
 											},
 											moduleUpdates: s,
-											moduleSignatures: Object.fromEntries(Object.keys(Ot).map((e) => [e, Mt(Ft(), e)])),
+											moduleSignatures: Object.fromEntries(Object.keys(Ot).map((e) => [e, Mt(Pt(), e)])),
 											onSaveModule: (e, t, n) => {
-												let { data: r, patch: i } = Rt(Ft(), e, t, n);
-												return It(r), c(r.reviewUpdates ?? []), oe(r.accounts), le(r.holdings), de(r.fxUsd), pe(r.fxHkd), Fe(r.balanceAssets), Ie(r.liabilities), Re(r.reminders), Ge(r.fundBuckets), He(r.goals), ae(r.monthlyRecords), r.selectedMonth && re(r.selectedMonth), vt(`${Ot[t]}已更新并保存到本机`), {
+												let { data: r, patch: i } = Rt(Pt(), e, t, n);
+												return Ft(r), c(r.reviewUpdates ?? []), oe(r.accounts), le(r.holdings), de(r.fxUsd), pe(r.fxHkd), Fe(r.balanceAssets), Ie(r.liabilities), Re(r.reminders), Ge(r.fundBuckets), He(r.goals), ae(r.monthlyRecords), r.selectedMonth && re(r.selectedMonth), U(`${Ot[t]}已更新并保存到本机`), {
 													patch: i,
 													moduleSignature: Mt(r, t),
 													sourceSignature: Ut(r),
@@ -18315,8 +18785,8 @@ function ei() {
 											},
 											ledgerMonths: k,
 											datedEntries: d,
-											onSaveIncome: Zi,
-											onDeleteIncome: Qi,
+											onSaveIncome: xi,
+											onDeleteIncome: Si,
 											focusSource: {
 												projects: We.map(({ id: e, name: t, target: n, current: r, dueDate: i, actualDate: a, includedInLedger: o }) => ({
 													id: e,
@@ -18327,7 +18797,7 @@ function ei() {
 													actualDate: a,
 													includedInLedger: o
 												})),
-												bills: Be.map((e) => ({ ...e })),
+												bills: ze.map((e) => ({ ...e })),
 												assets: Pe.map(({ id: e, name: t, amount: n }) => ({
 													id: e,
 													name: t,
@@ -18338,60 +18808,60 @@ function ei() {
 													name: t,
 													amount: n
 												})),
-												holdings: K.investmentValue
+												holdings: W.investmentValue
 											},
 											onOpenModule: xa,
 											onChange: (e, t) => {
-												let n = Jt(Ft(), e, t ?? { publish: !1 });
-												return n.weeklyNotes = Object.fromEntries(Object.entries(a).filter(([t]) => !e.some((e) => e.id === `week:${t}`))), It(n), o(n.weeklyNotes), i(n.financeReviews ?? []), c(n.reviewUpdates ?? []), u(n.dashboardAsOf), t?.publish && (ae(n.monthlyRecords), n.selectedMonth && re(n.selectedMonth), oe(n.accounts), le(n.holdings), de(n.fxUsd), pe(n.fxHkd), Fe(n.balanceAssets), Ie(n.liabilities), Re(n.reminders), Ge(n.fundBuckets), He(n.goals)), vt("本期数据与更新前后历史已保存到本机"), {
+												let n = Jt(Pt(), e, t ?? { publish: !1 });
+												return n.weeklyNotes = Object.fromEntries(Object.entries(a).filter(([t]) => !e.some((e) => e.id === `week:${t}`))), Ft(n), o(n.weeklyNotes), i(n.financeReviews ?? []), c(n.reviewUpdates ?? []), u(n.dashboardAsOf), t?.publish && (ae(n.monthlyRecords), n.selectedMonth && re(n.selectedMonth), oe(n.accounts), le(n.holdings), de(n.fxUsd), pe(n.fxHkd), Fe(n.balanceAssets), Ie(n.liabilities), Re(n.reminders), Ge(n.fundBuckets), He(n.goals)), U("本期数据与更新前后历史已保存到本机"), {
 													sourceSignature: Ut(n),
 													record: t ? n.financeReviews?.find((e) => e.id === t.record.id) : void 0,
 													moduleSignatures: Object.fromEntries(Object.keys(Ot).map((e) => [e, Mt(n, e)]))
 												};
 											}
-										}), /* @__PURE__ */ (0, b.jsx)(In, {
+										}), /* @__PURE__ */ (0, b.jsx)(Xn, {
 											updates: s,
-											onExport: Zt
+											onExport: Xt
 										})]
 									}),
-									f === "reports" && /* @__PURE__ */ (0, b.jsx)(ri, {
+									f === "reports" && /* @__PURE__ */ (0, b.jsx)(yi, {
 										title: "财务报表",
 										desc: "每月自动生成完整分析报告，覆盖净资产、现金流、投资、大花费项目、家庭责任和风险。",
-										children: /* @__PURE__ */ (0, b.jsx)(ni, {
+										children: /* @__PURE__ */ (0, b.jsx)(vi, {
 											data: /* @__PURE__ */ (0, b.jsxs)(b.Fragment, { children: [
 												/* @__PURE__ */ (0, b.jsxs)("div", {
 													className: "stat-strip",
 													children: [
 														/* @__PURE__ */ (0, b.jsx)(q, {
 															label: "收入",
-															value: W(kn)
+															value: K(vn)
 														}),
 														/* @__PURE__ */ (0, b.jsx)(q, {
 															label: "支出（含基金预留）",
-															value: W(K.budgetUsage.spending)
+															value: K(W.budgetUsage.spending)
 														}),
 														/* @__PURE__ */ (0, b.jsx)(q, {
 															label: "结余",
-															value: W(K.monthlySurplus)
+															value: K(W.monthlySurplus)
 														}),
 														/* @__PURE__ */ (0, b.jsx)(q, {
 															label: "项目后现金",
-															value: W(Oo)
+															value: K(Oo)
 														})
 													]
 												}),
-												/* @__PURE__ */ (0, b.jsx)(Y, {
-													copyStatus: xt,
+												/* @__PURE__ */ (0, b.jsx)(Bi, {
+													copyStatus: bt,
 													reportText: Lo,
 													sections: Fo,
 													onCopy: ts
 												}),
-												/* @__PURE__ */ (0, b.jsx)(Ti, {
-													allocation: K.budgetUsage.reserved,
-													income: kn,
+												/* @__PURE__ */ (0, b.jsx)(Vi, {
+													allocation: W.budgetUsage.reserved,
+													income: vn,
 													rows: Bo,
-													spending: K.budgetUsage.spending,
-													surplus: K.monthlySurplus
+													spending: W.budgetUsage.spending,
+													surplus: W.monthlySurplus
 												})
 											] }),
 											charts: /* @__PURE__ */ (0, b.jsxs)("div", {
@@ -18399,86 +18869,86 @@ function ei() {
 												children: [
 													/* @__PURE__ */ (0, b.jsx)(J, {
 														title: "本月资金流向",
-														summary: `基金预留占收入 ${_r(K.savingsRate)}`,
-														children: /* @__PURE__ */ (0, b.jsx)(ji, {
+														summary: `基金预留占收入 ${Mr(W.savingsRate)}`,
+														children: /* @__PURE__ */ (0, b.jsx)(qi, {
 															data: Vo,
-															valueFormatter: W
+															valueFormatter: K
 														})
 													}),
 													/* @__PURE__ */ (0, b.jsx)(J, {
 														title: "月度收支对比",
 														summary: "收入和支出分月查看",
-														children: /* @__PURE__ */ (0, b.jsx)(ji, {
+														children: /* @__PURE__ */ (0, b.jsx)(qi, {
 															data: [...Ia, ...La],
-															valueFormatter: W
+															valueFormatter: K
 														})
 													}),
 													/* @__PURE__ */ (0, b.jsx)(J, {
 														title: "现金流未来趋势",
-														summary: `6个月末 ${W(Xr[Xr.length - 1]?.balance ?? 0)}`,
-														children: /* @__PURE__ */ (0, b.jsx)(Mi, {
+														summary: `6个月末 ${K(Jn[Jn.length - 1]?.balance ?? 0)}`,
+														children: /* @__PURE__ */ (0, b.jsx)(Ji, {
 															data: eo,
-															valueFormatter: W
+															valueFormatter: K
 														})
 													}),
 													/* @__PURE__ */ (0, b.jsx)(J, {
 														title: "资金瀑布复盘",
-														summary: `${ln.label} / 实际收支，不含预算预留`,
-														children: /* @__PURE__ */ (0, b.jsx)(Ii, { data: ro })
+														summary: `${an.label} / 实际收支，不含预算预留`,
+														children: /* @__PURE__ */ (0, b.jsx)(Qi, { data: ro })
 													}),
 													/* @__PURE__ */ (0, b.jsx)(J, {
 														title: "风险矩阵",
 														summary: "下月关注点",
-														children: /* @__PURE__ */ (0, b.jsx)(Li, { data: Wo })
+														children: /* @__PURE__ */ (0, b.jsx)($i, { data: Wo })
 													})
 												]
 											})
 										})
 									}),
-									f === "monthlyArchive" && /* @__PURE__ */ (0, b.jsx)(ri, {
+									f === "monthlyArchive" && /* @__PURE__ */ (0, b.jsx)(yi, {
 										title: "月度存档",
 										desc: "每月底保存一次月报，用来追踪收入、支出、账户余额和净资产的环比变化。",
-										children: /* @__PURE__ */ (0, b.jsx)(ni, {
+										children: /* @__PURE__ */ (0, b.jsx)(vi, {
 											data: /* @__PURE__ */ (0, b.jsxs)(b.Fragment, { children: [
-												/* @__PURE__ */ (0, b.jsx)(ii, {
+												/* @__PURE__ */ (0, b.jsx)(bi, {
 													records: k,
 													selectedMonth: O,
-													onAddMonth: ki,
+													onAddMonth: Br,
 													onChange: re,
-													onDeleteSelectedMonth: () => Hi(O)
+													onDeleteSelectedMonth: () => Zr(O)
 												}),
 												/* @__PURE__ */ (0, b.jsxs)("div", {
 													className: "stat-strip",
 													children: [
 														/* @__PURE__ */ (0, b.jsx)(q, {
 															label: "收入变化",
-															value: Jr ? Vr(Zo) : "待对比"
+															value: Un ? ri(Zo) : "待对比"
 														}),
 														/* @__PURE__ */ (0, b.jsx)(q, {
 															label: "支出变化",
-															value: Jr ? Vr(Qo) : "待对比"
+															value: Un ? ri(Qo) : "待对比"
 														}),
 														/* @__PURE__ */ (0, b.jsx)(q, {
 															label: "账户变化",
-															value: Jr ? Vr($o) : "待对比"
+															value: Un ? ri($o) : "待对比"
 														}),
 														/* @__PURE__ */ (0, b.jsx)(q, {
 															label: "净资产变化",
-															value: Jr ? Vr(es) : "待对比"
+															value: Un ? ri(es) : "待对比"
 														})
 													]
 												}),
-												/* @__PURE__ */ (0, b.jsx)(pi, {
+												/* @__PURE__ */ (0, b.jsx)(Oi, {
 													archives: et,
-													currentArchive: Gr,
-													deleteMonthlyArchive: Hr,
-													saveMonthlyArchive: Fr,
+													currentArchive: Pn,
+													deleteMonthlyArchive: Nn,
+													saveMonthlyArchive: Mn,
 													selectedMonth: O,
 													onSelectMonth: re
 												}),
-												/* @__PURE__ */ (0, b.jsx)(mi, {
-													currentArchive: qr,
-													previousArchive: Jr
+												/* @__PURE__ */ (0, b.jsx)(ki, {
+													currentArchive: Vn,
+													previousArchive: Un
 												})
 											] }),
 											charts: /* @__PURE__ */ (0, b.jsxs)("div", {
@@ -18486,102 +18956,102 @@ function ei() {
 												children: [
 													/* @__PURE__ */ (0, b.jsx)(J, {
 														title: "存档收入趋势",
-														summary: `${Yr.length} 个月 / 当前 ${W(kn)}`,
-														children: /* @__PURE__ */ (0, b.jsx)(ji, {
+														summary: `${Kn.length} 个月 / 当前 ${K(vn)}`,
+														children: /* @__PURE__ */ (0, b.jsx)(qi, {
 															data: Ko,
-															valueFormatter: W
+															valueFormatter: K
 														})
 													}),
 													/* @__PURE__ */ (0, b.jsx)(J, {
 														title: "存档支出趋势",
-														summary: `当前支出 ${W(K.spendingActual)}`,
-														children: /* @__PURE__ */ (0, b.jsx)(ji, {
+														summary: `当前支出 ${K(W.spendingActual)}`,
+														children: /* @__PURE__ */ (0, b.jsx)(qi, {
 															data: qo,
-															valueFormatter: W
+															valueFormatter: K
 														})
 													}),
 													/* @__PURE__ */ (0, b.jsx)(J, {
 														title: "账户余额变化",
-														summary: `当前账户 ${W(K.accountTotal)}`,
-														children: /* @__PURE__ */ (0, b.jsx)(Mi, {
+														summary: `当前账户 ${K(W.accountTotal)}`,
+														children: /* @__PURE__ */ (0, b.jsx)(Ji, {
 															data: Yo,
-															valueFormatter: W
+															valueFormatter: K
 														})
 													}),
 													/* @__PURE__ */ (0, b.jsx)(J, {
 														title: "净资产变化",
-														summary: `当前净资产 ${W(K.netWorth)}`,
-														children: /* @__PURE__ */ (0, b.jsx)(Mi, {
+														summary: `当前净资产 ${K(W.netWorth)}`,
+														children: /* @__PURE__ */ (0, b.jsx)(Ji, {
 															data: Jo,
-															valueFormatter: W
+															valueFormatter: K
 														})
 													}),
 													/* @__PURE__ */ (0, b.jsx)(J, {
 														title: "当月余额变化",
 														summary: "收入 - 支出 - 分配",
-														children: /* @__PURE__ */ (0, b.jsx)(Mi, {
+														children: /* @__PURE__ */ (0, b.jsx)(Ji, {
 															data: Xo,
-															valueFormatter: W
+															valueFormatter: K
 														})
 													})
 												]
 											})
 										})
 									}),
-									f === "cloudSync" && /* @__PURE__ */ (0, b.jsx)(ri, {
+									f === "cloudSync" && /* @__PURE__ */ (0, b.jsx)(yi, {
 										title: "云同步",
 										desc: "点击保存会把加密数据写入 GitHub Gist；另一台电脑可从这里恢复同一份数据。",
-										children: /* @__PURE__ */ (0, b.jsx)(ni, {
-											data: /* @__PURE__ */ (0, b.jsx)(fi, {
-												cloudPassphrase: at,
-												cloudStatus: lt,
+										children: /* @__PURE__ */ (0, b.jsx)(vi, {
+											data: /* @__PURE__ */ (0, b.jsx)(Di, {
+												cloudPassphrase: B,
+												cloudStatus: st,
 												cloudSyncing: dt,
-												clearCloudSyncSettings: tn,
-												downloadCloudSync: cn,
-												settings: B,
-												setCloudPassphrase: en,
-												updateCloudSyncSettings: $t,
-												uploadCloudSync: () => void an(!1)
+												clearCloudSyncSettings: en,
+												downloadCloudSync: rn,
+												settings: rt,
+												setCloudPassphrase: $t,
+												updateCloudSyncSettings: Qt,
+												uploadCloudSync: () => void nn(!1)
 											}),
 											charts: /* @__PURE__ */ (0, b.jsxs)("div", {
 												className: "chart-grid two",
 												children: [/* @__PURE__ */ (0, b.jsx)(J, {
 													title: "同步状态",
-													summary: B.gistId ? "已配置 Gist" : "未创建云端存档",
+													summary: rt.gistId ? "已配置 Gist" : "未创建云端存档",
 													children: /* @__PURE__ */ (0, b.jsxs)("div", {
 														className: "cloud-status-board",
 														children: [
-															/* @__PURE__ */ (0, b.jsxs)("div", { children: [/* @__PURE__ */ (0, b.jsx)("span", { children: "云端 Gist" }), /* @__PURE__ */ (0, b.jsx)("strong", { children: B.gistId || "未创建" })] }),
-															/* @__PURE__ */ (0, b.jsxs)("div", { children: [/* @__PURE__ */ (0, b.jsx)("span", { children: "自动同步" }), /* @__PURE__ */ (0, b.jsx)("strong", { children: B.autoSync ? "开启" : "关闭" })] }),
-															/* @__PURE__ */ (0, b.jsxs)("div", { children: [/* @__PURE__ */ (0, b.jsx)("span", { children: "打开自动恢复" }), /* @__PURE__ */ (0, b.jsx)("strong", { children: B.rememberPassphrase ? "开启" : "关闭" })] }),
-															/* @__PURE__ */ (0, b.jsxs)("div", { children: [/* @__PURE__ */ (0, b.jsx)("span", { children: "上次上传" }), /* @__PURE__ */ (0, b.jsx)("strong", { children: B.lastPushedAt ? Br(B.lastPushedAt) : "暂无" })] }),
-															/* @__PURE__ */ (0, b.jsxs)("div", { children: [/* @__PURE__ */ (0, b.jsx)("span", { children: "上次拉取" }), /* @__PURE__ */ (0, b.jsx)("strong", { children: B.lastPulledAt ? Br(B.lastPulledAt) : "暂无" })] })
+															/* @__PURE__ */ (0, b.jsxs)("div", { children: [/* @__PURE__ */ (0, b.jsx)("span", { children: "云端 Gist" }), /* @__PURE__ */ (0, b.jsx)("strong", { children: rt.gistId || "未创建" })] }),
+															/* @__PURE__ */ (0, b.jsxs)("div", { children: [/* @__PURE__ */ (0, b.jsx)("span", { children: "自动同步" }), /* @__PURE__ */ (0, b.jsx)("strong", { children: rt.autoSync ? "开启" : "关闭" })] }),
+															/* @__PURE__ */ (0, b.jsxs)("div", { children: [/* @__PURE__ */ (0, b.jsx)("span", { children: "打开自动恢复" }), /* @__PURE__ */ (0, b.jsx)("strong", { children: rt.rememberPassphrase ? "开启" : "关闭" })] }),
+															/* @__PURE__ */ (0, b.jsxs)("div", { children: [/* @__PURE__ */ (0, b.jsx)("span", { children: "上次上传" }), /* @__PURE__ */ (0, b.jsx)("strong", { children: rt.lastPushedAt ? ni(rt.lastPushedAt) : "暂无" })] }),
+															/* @__PURE__ */ (0, b.jsxs)("div", { children: [/* @__PURE__ */ (0, b.jsx)("span", { children: "上次拉取" }), /* @__PURE__ */ (0, b.jsx)("strong", { children: rt.lastPulledAt ? ni(rt.lastPulledAt) : "暂无" })] })
 														]
 													})
 												}), /* @__PURE__ */ (0, b.jsx)(J, {
 													title: "本机数据包",
 													summary: `${k.length} 个月 / ${et.length} 条月报`,
-													children: /* @__PURE__ */ (0, b.jsx)(Ai, {
+													children: /* @__PURE__ */ (0, b.jsx)(Ki, {
 														data: [
 															{
 																label: "收入月份",
 																value: k.length,
-																color: U[0]
+																color: G[0]
 															},
 															{
 																label: "月度存档",
 																value: et.length,
-																color: U[1]
+																color: G[1]
 															},
 															{
 																label: "完整版本",
 																value: Qe.length,
-																color: U[3]
+																color: G[3]
 															},
 															{
 																label: "账户数量",
 																value: M.length,
-																color: U[2]
+																color: G[2]
 															}
 														],
 														valueFormatter: (e) => `${e.toFixed(0)} 条`
@@ -18590,17 +19060,17 @@ function ei() {
 											})
 										})
 									}),
-									f === "health" && /* @__PURE__ */ (0, b.jsx)(ri, {
+									f === "health" && /* @__PURE__ */ (0, b.jsx)(yi, {
 										title: "财务健康评分",
 										desc: "100 分制，用现金流、应急金、负债、增长和趋势综合判断。",
-										children: /* @__PURE__ */ (0, b.jsx)(ni, {
+										children: /* @__PURE__ */ (0, b.jsx)(vi, {
 											data: /* @__PURE__ */ (0, b.jsxs)(b.Fragment, { children: [
 												/* @__PURE__ */ (0, b.jsxs)("div", {
 													className: "health-score",
-													style: { "--score": `${K.score}%` },
-													children: [/* @__PURE__ */ (0, b.jsx)("strong", { children: K.score }), /* @__PURE__ */ (0, b.jsx)("span", { children: "财务健康分" })]
+													style: { "--score": `${W.score}%` },
+													children: [/* @__PURE__ */ (0, b.jsx)("strong", { children: W.score }), /* @__PURE__ */ (0, b.jsx)("span", { children: "财务健康分" })]
 												}),
-												/* @__PURE__ */ (0, b.jsx)(Ei, {
+												/* @__PURE__ */ (0, b.jsx)(Hi, {
 													emergencyMonthlyNeed: Oe,
 													emergencyMonths: De,
 													addLiability: oa,
@@ -18615,19 +19085,19 @@ function ei() {
 													children: [
 														/* @__PURE__ */ (0, b.jsx)(q, {
 															label: "固定支出率",
-															value: _r(K.fixedRatio)
+															value: Mr(W.fixedRatio)
 														}),
 														/* @__PURE__ */ (0, b.jsx)(q, {
 															label: "应急覆盖",
-															value: `${K.emergencyCoverage.toFixed(1)}个月`
+															value: `${W.emergencyCoverage.toFixed(1)}个月`
 														}),
 														/* @__PURE__ */ (0, b.jsx)(q, {
 															label: "负债率",
-															value: _r(K.debtRatio)
+															value: Mr(W.debtRatio)
 														}),
 														/* @__PURE__ */ (0, b.jsx)(q, {
 															label: "投资盈亏",
-															value: W(K.investmentPnL)
+															value: K(W.investmentPnL)
 														})
 													]
 												})
@@ -18638,7 +19108,7 @@ function ei() {
 													/* @__PURE__ */ (0, b.jsx)(J, {
 														title: "健康维度拆解",
 														summary: "五项分数",
-														children: /* @__PURE__ */ (0, b.jsx)(Ai, {
+														children: /* @__PURE__ */ (0, b.jsx)(Ki, {
 															data: Uo,
 															valueFormatter: (e) => `${e.toFixed(0)}分`,
 															percentMode: !0
@@ -18647,26 +19117,26 @@ function ei() {
 													/* @__PURE__ */ (0, b.jsx)(J, {
 														title: "资产抗风险结构",
 														summary: "账户 / 应急 / 负债",
-														children: /* @__PURE__ */ (0, b.jsx)(Oi, {
+														children: /* @__PURE__ */ (0, b.jsx)(Wi, {
 															data: Za,
 															centerLabel: "覆盖",
-															centerValue: `${K.emergencyCoverage.toFixed(1)}月`
+															centerValue: `${W.emergencyCoverage.toFixed(1)}月`
 														})
 													}),
 													/* @__PURE__ */ (0, b.jsx)(J, {
 														title: "风险矩阵",
 														summary: "影响 × 紧迫",
-														children: /* @__PURE__ */ (0, b.jsx)(Li, { data: Wo })
+														children: /* @__PURE__ */ (0, b.jsx)($i, { data: Wo })
 													})
 												]
 											})
 										})
 									}),
-									f === "future" && /* @__PURE__ */ (0, b.jsx)(ri, {
+									f === "future" && /* @__PURE__ */ (0, b.jsx)(yi, {
 										title: "数据能力",
 										desc: "债务、保险、数据质量、规则引擎先放结构，等后续数据补齐再激活。",
-										children: /* @__PURE__ */ (0, b.jsx)(ni, {
-											data: /* @__PURE__ */ (0, b.jsx)(Di, {
+										children: /* @__PURE__ */ (0, b.jsx)(vi, {
+											data: /* @__PURE__ */ (0, b.jsx)(Ui, {
 												capabilities: Ke,
 												updateCapability: ya
 											}),
@@ -18675,7 +19145,7 @@ function ei() {
 												children: [/* @__PURE__ */ (0, b.jsx)(J, {
 													title: "能力成熟度",
 													summary: "未来模块占位评分",
-													children: /* @__PURE__ */ (0, b.jsx)(Ai, {
+													children: /* @__PURE__ */ (0, b.jsx)(Ki, {
 														data: Go,
 														valueFormatter: (e) => `${e.toFixed(0)}分`,
 														percentMode: !0
@@ -18683,7 +19153,7 @@ function ei() {
 												}), /* @__PURE__ */ (0, b.jsx)(J, {
 													title: "规则覆盖路线",
 													summary: "自动分类 / 校验 / 提醒",
-													children: /* @__PURE__ */ (0, b.jsx)(Ni, {
+													children: /* @__PURE__ */ (0, b.jsx)(Yi, {
 														data: Go,
 														valueFormatter: (e) => `${e.toFixed(0)}分`
 													})
@@ -18700,10 +19170,10 @@ function ei() {
 		})]
 	});
 }
-function ti(e, t, n, r) {
+function _i(e, t, n, r) {
 	return t === "USD" ? e * n : t === "HKD" ? e * r : e;
 }
-function ni({ data: e, charts: t }) {
+function vi({ data: e, charts: t }) {
 	return /* @__PURE__ */ (0, b.jsxs)("div", {
 		className: "data-chart-layout",
 		children: [/* @__PURE__ */ (0, b.jsxs)("section", {
@@ -18721,7 +19191,7 @@ function ni({ data: e, charts: t }) {
 		})]
 	});
 }
-function ri({ title: e, desc: t, children: n }) {
+function yi({ title: e, desc: t, children: n }) {
 	return /* @__PURE__ */ (0, b.jsxs)(b.Fragment, { children: [/* @__PURE__ */ (0, b.jsx)("div", {
 		className: "section-title",
 		children: /* @__PURE__ */ (0, b.jsxs)("div", { children: [/* @__PURE__ */ (0, b.jsx)("h2", { children: e }), /* @__PURE__ */ (0, b.jsx)("p", { children: t })] })
@@ -18736,7 +19206,7 @@ function q({ label: e, value: t }) {
 		children: [/* @__PURE__ */ (0, b.jsx)("span", { children: e }), /* @__PURE__ */ (0, b.jsx)("strong", { children: t })]
 	});
 }
-function ii({ records: e, selectedMonth: t, onAddMonth: n, onChange: r, onDeleteSelectedMonth: i }) {
+function bi({ records: e, selectedMonth: t, onAddMonth: n, onChange: r, onDeleteSelectedMonth: i }) {
 	return /* @__PURE__ */ (0, b.jsxs)("div", {
 		className: "month-selector-shell",
 		children: [/* @__PURE__ */ (0, b.jsx)("div", {
@@ -18746,7 +19216,7 @@ function ii({ records: e, selectedMonth: t, onAddMonth: n, onChange: r, onDelete
 				className: e.id === t ? "active" : "",
 				type: "button",
 				onClick: () => r(e.id),
-				children: [/* @__PURE__ */ (0, b.jsx)("strong", { children: vr(e.label) }), /* @__PURE__ */ (0, b.jsx)("span", { children: e.id === t ? "当前" : "切换" })]
+				children: [/* @__PURE__ */ (0, b.jsx)("strong", { children: Pr(e.label) }), /* @__PURE__ */ (0, b.jsx)("span", { children: e.id === t ? "当前" : "切换" })]
 			}, e.id))
 		}), (n || i) && /* @__PURE__ */ (0, b.jsxs)("div", {
 			className: "month-selector-actions",
@@ -18774,7 +19244,7 @@ function J({ title: e, summary: t, children: n, className: r = "" }) {
 		}), n]
 	});
 }
-function ai({ value: e, onChange: t, min: n = 0, max: r, step: i = 100, ariaLabel: a }) {
+function xi({ value: e, onChange: t, min: n = 0, max: r, step: i = 100, ariaLabel: a }) {
 	return /* @__PURE__ */ (0, b.jsx)("input", {
 		"aria-label": a,
 		className: "table-input",
@@ -18784,10 +19254,10 @@ function ai({ value: e, onChange: t, min: n = 0, max: r, step: i = 100, ariaLabe
 		step: i,
 		type: "number",
 		value: Number.isFinite(e) ? e : 0,
-		onChange: (e) => t(gr(e.target.value))
+		onChange: (e) => t(jr(e.target.value))
 	});
 }
-function oi({ value: e, onChange: t, ariaLabel: n, placeholder: r }) {
+function Si({ value: e, onChange: t, ariaLabel: n, placeholder: r }) {
 	return /* @__PURE__ */ (0, b.jsx)("input", {
 		"aria-label": n,
 		className: "table-input text",
@@ -18797,7 +19267,7 @@ function oi({ value: e, onChange: t, ariaLabel: n, placeholder: r }) {
 		onChange: (e) => t(e.target.value)
 	});
 }
-function si({ value: e, onChange: t, ariaLabel: n }) {
+function Ci({ value: e, onChange: t, ariaLabel: n }) {
 	return /* @__PURE__ */ (0, b.jsx)("input", {
 		"aria-label": n,
 		className: "table-input",
@@ -18809,7 +19279,7 @@ function si({ value: e, onChange: t, ariaLabel: n }) {
 		onChange: (e) => t(e.target.value)
 	});
 }
-function ci({ value: e, options: t, onChange: n, ariaLabel: r }) {
+function wi({ value: e, options: t, onChange: n, ariaLabel: r }) {
 	return /* @__PURE__ */ (0, b.jsx)("select", {
 		className: "table-input",
 		"aria-label": r,
@@ -18821,7 +19291,7 @@ function ci({ value: e, options: t, onChange: n, ariaLabel: r }) {
 		}, e))
 	});
 }
-function li({ checked: e, onChange: t, ariaLabel: n }) {
+function Y({ checked: e, onChange: t, ariaLabel: n }) {
 	return /* @__PURE__ */ (0, b.jsx)("input", {
 		"aria-label": n,
 		checked: e,
@@ -18830,17 +19300,17 @@ function li({ checked: e, onChange: t, ariaLabel: n }) {
 		onChange: (e) => t(e.target.checked)
 	});
 }
-function ui({ title: e, meta: t, action: n }) {
+function Ti({ title: e, meta: t, action: n }) {
 	return /* @__PURE__ */ (0, b.jsxs)("div", {
 		className: "table-toolbar",
 		children: [/* @__PURE__ */ (0, b.jsxs)("div", { children: [/* @__PURE__ */ (0, b.jsx)("strong", { children: e }), /* @__PURE__ */ (0, b.jsx)("span", { children: t })] }), n]
 	});
 }
-function di({ records: e, selectedMonth: t, onSelect: n, addMonthRecord: r, deleteMonthRecord: i, updateMonthRecord: a }) {
+function Ei({ records: e, selectedMonth: t, onSelect: n, addMonthRecord: r, deleteMonthRecord: i, updateMonthRecord: a }) {
 	let o = e.find((e) => e.id === t) ?? e[0];
-	return /* @__PURE__ */ (0, b.jsxs)(b.Fragment, { children: [/* @__PURE__ */ (0, b.jsx)(ui, {
+	return /* @__PURE__ */ (0, b.jsxs)(b.Fragment, { children: [/* @__PURE__ */ (0, b.jsx)(Ti, {
 		title: "月度收入底表",
-		meta: `${e.length} 个月 / 当前 ${o.label} / 实际收入 ${W(xr(o))}`,
+		meta: `${e.length} 个月 / 当前 ${o.label} / 实际收入 ${K(Lr(o))}`,
 		action: /* @__PURE__ */ (0, b.jsx)("button", {
 			className: "secondary-button",
 			type: "button",
@@ -18869,12 +19339,12 @@ function di({ records: e, selectedMonth: t, onSelect: n, addMonthRecord: r, dele
 						onClick: () => n(r.id),
 						children: r.label
 					}) }),
-					/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)(ai, {
+					/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)(xi, {
 						ariaLabel: `${r.label} 工资`,
 						value: r.salary,
 						onChange: (e) => a(r.id, { salary: e })
 					}) }),
-					/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)(ai, {
+					/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)(xi, {
 						ariaLabel: `${r.label} 到账日`,
 						max: 31,
 						min: 1,
@@ -18882,19 +19352,19 @@ function di({ records: e, selectedMonth: t, onSelect: n, addMonthRecord: r, dele
 						value: r.payday,
 						onChange: (e) => a(r.id, { payday: e })
 					}) }),
-					/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)(ai, {
+					/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)(xi, {
 						ariaLabel: `${r.label} 炒股月结`,
 						value: r.stockIncome,
 						onChange: (e) => a(r.id, { stockIncome: e })
 					}) }),
-					/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)(ai, {
+					/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)(xi, {
 						ariaLabel: `${r.label} 其他收入`,
 						value: r.otherIncome,
 						onChange: (e) => a(r.id, { otherIncome: e })
 					}) }),
 					/* @__PURE__ */ (0, b.jsx)("td", {
 						className: "calculated-cell",
-						children: W(xr(r))
+						children: K(Lr(r))
 					}),
 					/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)("span", {
 						className: r.id === t ? "pill good" : "pill",
@@ -18912,8 +19382,8 @@ function di({ records: e, selectedMonth: t, onSelect: n, addMonthRecord: r, dele
 		})
 	})] });
 }
-function fi({ settings: e, cloudPassphrase: t, cloudStatus: n, cloudSyncing: r, updateCloudSyncSettings: i, setCloudPassphrase: a, uploadCloudSync: o, downloadCloudSync: s, clearCloudSyncSettings: c }) {
-	return /* @__PURE__ */ (0, b.jsxs)(b.Fragment, { children: [/* @__PURE__ */ (0, b.jsx)(ui, {
+function Di({ settings: e, cloudPassphrase: t, cloudStatus: n, cloudSyncing: r, updateCloudSyncSettings: i, setCloudPassphrase: a, uploadCloudSync: o, downloadCloudSync: s, clearCloudSyncSettings: c }) {
+	return /* @__PURE__ */ (0, b.jsxs)(b.Fragment, { children: [/* @__PURE__ */ (0, b.jsx)(Ti, {
 		title: "云同步连接",
 		meta: e.gistId ? `Gist ${e.gistId}` : "首次上传会自动创建私密 Gist",
 		action: /* @__PURE__ */ (0, b.jsx)("span", {
@@ -19012,10 +19482,10 @@ function fi({ settings: e, cloudPassphrase: t, cloudStatus: n, cloudSyncing: r, 
 		]
 	})] });
 }
-function pi({ archives: e, currentArchive: t, selectedMonth: n, saveMonthlyArchive: r, deleteMonthlyArchive: i, onSelectMonth: a }) {
-	let o = [...e].sort((e, t) => t.monthId.localeCompare(e.monthId) || t.savedAt.localeCompare(e.savedAt)), s = e.find((e) => e.monthId === n), c = Wr(e, n), l = c ? t.income - c.income : 0, u = c ? t.spending - c.spending : 0, d = c ? t.accountTotal - c.accountTotal : 0, f = c ? t.netWorth - c.netWorth : 0;
+function Oi({ archives: e, currentArchive: t, selectedMonth: n, saveMonthlyArchive: r, deleteMonthlyArchive: i, onSelectMonth: a }) {
+	let o = [...e].sort((e, t) => t.monthId.localeCompare(e.monthId) || t.savedAt.localeCompare(e.savedAt)), s = e.find((e) => e.monthId === n), c = oi(e, n), l = c ? t.income - c.income : 0, u = c ? t.spending - c.spending : 0, d = c ? t.accountTotal - c.accountTotal : 0, f = c ? t.netWorth - c.netWorth : 0;
 	return /* @__PURE__ */ (0, b.jsxs)(b.Fragment, { children: [
-		/* @__PURE__ */ (0, b.jsx)(ui, {
+		/* @__PURE__ */ (0, b.jsx)(Ti, {
 			title: "月度存档底表",
 			meta: `${e.length} 条月报 / 当前 ${t.label}${s ? " 已保存" : " 未保存"}`,
 			action: /* @__PURE__ */ (0, b.jsx)("button", {
@@ -19033,10 +19503,10 @@ function pi({ archives: e, currentArchive: t, selectedMonth: n, saveMonthlyArchi
 					className: "archive-current-metric",
 					children: [
 						/* @__PURE__ */ (0, b.jsx)("span", { children: "当前收入" }),
-						/* @__PURE__ */ (0, b.jsx)("strong", { children: W(t.income) }),
+						/* @__PURE__ */ (0, b.jsx)("strong", { children: K(t.income) }),
 						/* @__PURE__ */ (0, b.jsx)("em", {
-							className: c ? Hr(l) : "",
-							children: c ? Vr(l) : "等待上月月报"
+							className: c ? ii(l) : "",
+							children: c ? ri(l) : "等待上月月报"
 						})
 					]
 				}),
@@ -19044,18 +19514,18 @@ function pi({ archives: e, currentArchive: t, selectedMonth: n, saveMonthlyArchi
 					className: "archive-current-metric",
 					children: [
 						/* @__PURE__ */ (0, b.jsx)("span", { children: "当前支出" }),
-						/* @__PURE__ */ (0, b.jsx)("strong", { children: W(t.spending) }),
-						/* @__PURE__ */ (0, b.jsx)("em", { children: c ? Vr(u) : "等待上月月报" })
+						/* @__PURE__ */ (0, b.jsx)("strong", { children: K(t.spending) }),
+						/* @__PURE__ */ (0, b.jsx)("em", { children: c ? ri(u) : "等待上月月报" })
 					]
 				}),
 				/* @__PURE__ */ (0, b.jsxs)("div", {
 					className: "archive-current-metric",
 					children: [
 						/* @__PURE__ */ (0, b.jsx)("span", { children: "账户余额" }),
-						/* @__PURE__ */ (0, b.jsx)("strong", { children: W(t.accountTotal) }),
+						/* @__PURE__ */ (0, b.jsx)("strong", { children: K(t.accountTotal) }),
 						/* @__PURE__ */ (0, b.jsx)("em", {
-							className: c ? Hr(d) : "",
-							children: c ? Vr(d) : "等待上月月报"
+							className: c ? ii(d) : "",
+							children: c ? ri(d) : "等待上月月报"
 						})
 					]
 				}),
@@ -19063,10 +19533,10 @@ function pi({ archives: e, currentArchive: t, selectedMonth: n, saveMonthlyArchi
 					className: "archive-current-metric",
 					children: [
 						/* @__PURE__ */ (0, b.jsx)("span", { children: "净资产" }),
-						/* @__PURE__ */ (0, b.jsx)("strong", { children: W(t.netWorth) }),
+						/* @__PURE__ */ (0, b.jsx)("strong", { children: K(t.netWorth) }),
 						/* @__PURE__ */ (0, b.jsx)("em", {
-							className: c ? Hr(f) : "",
-							children: c ? Vr(f) : "等待上月月报"
+							className: c ? ii(f) : "",
+							children: c ? ri(f) : "等待上月月报"
 						})
 					]
 				})
@@ -19092,7 +19562,7 @@ function pi({ archives: e, currentArchive: t, selectedMonth: n, saveMonthlyArchi
 					colSpan: 10,
 					children: "还没有月度存档。确认当月数据后点击“保存当前月报”。"
 				}) }), o.map((t) => {
-					let r = Wr(e, t.monthId), o = r ? t.income - r.income : 0, s = r ? t.spending - r.spending : 0, c = r ? t.accountTotal - r.accountTotal : 0, l = r ? t.netWorth - r.netWorth : 0;
+					let r = oi(e, t.monthId), o = r ? t.income - r.income : 0, s = r ? t.spending - r.spending : 0, c = r ? t.accountTotal - r.accountTotal : 0, l = r ? t.netWorth - r.netWorth : 0;
 					return /* @__PURE__ */ (0, b.jsxs)("tr", {
 						className: t.monthId === n ? "selected-row" : "",
 						children: [
@@ -19102,46 +19572,46 @@ function pi({ archives: e, currentArchive: t, selectedMonth: n, saveMonthlyArchi
 								onClick: () => a(t.monthId),
 								children: t.label
 							}) }),
-							/* @__PURE__ */ (0, b.jsx)("td", { children: Br(t.savedAt) }),
+							/* @__PURE__ */ (0, b.jsx)("td", { children: ni(t.savedAt) }),
 							/* @__PURE__ */ (0, b.jsx)("td", {
 								className: "calculated-cell",
-								children: W(t.income)
+								children: K(t.income)
 							}),
 							/* @__PURE__ */ (0, b.jsx)("td", {
 								className: "calculated-cell",
-								children: W(t.spending)
+								children: K(t.spending)
 							}),
 							/* @__PURE__ */ (0, b.jsx)("td", {
 								className: "calculated-cell",
-								children: W(t.allocation)
+								children: K(t.allocation)
 							}),
 							/* @__PURE__ */ (0, b.jsx)("td", {
-								className: Hr(t.surplus),
-								children: W(t.surplus)
-							}),
-							/* @__PURE__ */ (0, b.jsx)("td", {
-								className: "calculated-cell",
-								children: W(t.accountTotal)
+								className: ii(t.surplus),
+								children: K(t.surplus)
 							}),
 							/* @__PURE__ */ (0, b.jsx)("td", {
 								className: "calculated-cell",
-								children: W(t.netWorth)
+								children: K(t.accountTotal)
+							}),
+							/* @__PURE__ */ (0, b.jsx)("td", {
+								className: "calculated-cell",
+								children: K(t.netWorth)
 							}),
 							/* @__PURE__ */ (0, b.jsx)("td", { children: r ? /* @__PURE__ */ (0, b.jsxs)("div", {
 								className: "archive-change-stack",
 								children: [
 									/* @__PURE__ */ (0, b.jsxs)("span", {
-										className: Hr(o),
-										children: ["收入 ", Vr(o)]
+										className: ii(o),
+										children: ["收入 ", ri(o)]
 									}),
-									/* @__PURE__ */ (0, b.jsxs)("span", { children: ["支出 ", Vr(s)] }),
+									/* @__PURE__ */ (0, b.jsxs)("span", { children: ["支出 ", ri(s)] }),
 									/* @__PURE__ */ (0, b.jsxs)("span", {
-										className: Hr(c),
-										children: ["账户 ", Vr(c)]
+										className: ii(c),
+										children: ["账户 ", ri(c)]
 									}),
 									/* @__PURE__ */ (0, b.jsxs)("span", {
-										className: Hr(l),
-										children: ["净资产 ", Vr(l)]
+										className: ii(l),
+										children: ["净资产 ", ri(l)]
 									})
 								]
 							}) : /* @__PURE__ */ (0, b.jsx)("span", {
@@ -19161,7 +19631,7 @@ function pi({ archives: e, currentArchive: t, selectedMonth: n, saveMonthlyArchi
 		})
 	] });
 }
-function mi({ currentArchive: e, previousArchive: t }) {
+function ki({ currentArchive: e, previousArchive: t }) {
 	let n = new Map(e.accounts.map((e) => [e.id, e])), r = new Map((t?.accounts ?? []).map((e) => [e.id, e])), i = Array.from(new Set([...n.keys(), ...r.keys()])).map((e) => {
 		let t = n.get(e), i = r.get(e), a = t?.balance ?? 0, o = i?.balance ?? 0;
 		return {
@@ -19175,7 +19645,7 @@ function mi({ currentArchive: e, previousArchive: t }) {
 			status: t && !i ? "新增" : !t && i ? "已移除" : a === o ? "持平" : "变化"
 		};
 	}).sort((e, t) => Math.abs(t.delta) - Math.abs(e.delta) || t.currentBalance - e.currentBalance);
-	return /* @__PURE__ */ (0, b.jsxs)(b.Fragment, { children: [/* @__PURE__ */ (0, b.jsx)(ui, {
+	return /* @__PURE__ */ (0, b.jsxs)(b.Fragment, { children: [/* @__PURE__ */ (0, b.jsx)(Ti, {
 		title: "账户余额变化",
 		meta: t ? `${t.label} → ${e.label}` : "保存至少两个不同月份后显示账户环比"
 	}), /* @__PURE__ */ (0, b.jsx)("div", {
@@ -19201,15 +19671,15 @@ function mi({ currentArchive: e, previousArchive: t }) {
 				/* @__PURE__ */ (0, b.jsx)("td", { children: e.purpose || "未填写" }),
 				/* @__PURE__ */ (0, b.jsx)("td", {
 					className: "calculated-cell",
-					children: W(e.previousBalance)
+					children: K(e.previousBalance)
 				}),
 				/* @__PURE__ */ (0, b.jsx)("td", {
 					className: "calculated-cell",
-					children: W(e.currentBalance)
+					children: K(e.currentBalance)
 				}),
 				/* @__PURE__ */ (0, b.jsx)("td", {
-					className: Hr(e.delta),
-					children: Vr(e.delta)
+					className: ii(e.delta),
+					children: ri(e.delta)
 				}),
 				/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)("span", {
 					className: e.status === "持平" ? "pill" : "pill good",
@@ -19219,10 +19689,10 @@ function mi({ currentArchive: e, previousArchive: t }) {
 		})
 	})] });
 }
-function hi({ accountTotal: e, addCashflowCustomItem: t, monthlyInflow: n, monthlyOutflow: r, rows: i }) {
-	return /* @__PURE__ */ (0, b.jsxs)(b.Fragment, { children: [/* @__PURE__ */ (0, b.jsx)(ui, {
+function Ai({ accountTotal: e, addCashflowCustomItem: t, monthlyInflow: n, monthlyOutflow: r, rows: i }) {
+	return /* @__PURE__ */ (0, b.jsxs)(b.Fragment, { children: [/* @__PURE__ */ (0, b.jsx)(Ti, {
 		title: "现金流参数底表",
-		meta: `月流入 ${W(n)} / 月流出 ${W(r)} / 期初现金 ${W(e)}`,
+		meta: `月流入 ${K(n)} / 月流出 ${K(r)} / 期初现金 ${K(e)}`,
 		action: /* @__PURE__ */ (0, b.jsx)("button", {
 			className: "secondary-button",
 			type: "button",
@@ -19243,20 +19713,20 @@ function hi({ accountTotal: e, addCashflowCustomItem: t, monthlyInflow: n, month
 				colSpan: 4,
 				children: "暂无现金流行，点击新增现金流开始录入。"
 			}) }), i.map((e) => /* @__PURE__ */ (0, b.jsxs)("tr", { children: [
-				/* @__PURE__ */ (0, b.jsx)("td", { children: e.onNameChange ? /* @__PURE__ */ (0, b.jsx)(oi, {
+				/* @__PURE__ */ (0, b.jsx)("td", { children: e.onNameChange ? /* @__PURE__ */ (0, b.jsx)(Si, {
 					ariaLabel: `${e.name} 项目`,
 					value: e.name,
 					onChange: e.onNameChange
 				}) : e.name }),
 				/* @__PURE__ */ (0, b.jsx)("td", { children: e.readonlyAmount || !e.onAmountChange ? /* @__PURE__ */ (0, b.jsx)("span", {
 					className: "calculated-cell",
-					children: W(e.amount)
-				}) : /* @__PURE__ */ (0, b.jsx)(ai, {
+					children: K(e.amount)
+				}) : /* @__PURE__ */ (0, b.jsx)(xi, {
 					ariaLabel: `${e.name} 数值`,
 					value: e.amount,
 					onChange: e.onAmountChange
 				}) }),
-				/* @__PURE__ */ (0, b.jsx)("td", { children: e.onDirectionChange ? /* @__PURE__ */ (0, b.jsx)(ci, {
+				/* @__PURE__ */ (0, b.jsx)("td", { children: e.onDirectionChange ? /* @__PURE__ */ (0, b.jsx)(wi, {
 					ariaLabel: `${e.name} 口径`,
 					options: ["现金流出", "计入预测"],
 					value: e.direction === "inflow" ? "计入预测" : "现金流出",
@@ -19275,11 +19745,11 @@ function hi({ accountTotal: e, addCashflowCustomItem: t, monthlyInflow: n, month
 		})
 	})] });
 }
-function gi({ accounts: e, total: t, liquidAccountTotal: n, updateAccount: r, addAccount: i, deleteAccount: a, reorderAccount: o }) {
+function ji({ accounts: e, total: t, liquidAccountTotal: n, updateAccount: r, addAccount: i, deleteAccount: a, reorderAccount: o }) {
 	let [s, c] = (0, _.useState)(null);
-	return /* @__PURE__ */ (0, b.jsxs)(b.Fragment, { children: [/* @__PURE__ */ (0, b.jsx)(ui, {
+	return /* @__PURE__ */ (0, b.jsxs)(b.Fragment, { children: [/* @__PURE__ */ (0, b.jsx)(Ti, {
 		title: "账户底表",
-		meta: `${e.length} 个账户 / 合计 ${W(t)} / 可提取（含专项）${W(n)}`,
+		meta: `${e.length} 个账户 / 合计 ${K(t)} / 可提取（含专项）${K(n)}`,
 		action: /* @__PURE__ */ (0, b.jsx)("button", {
 			className: "secondary-button",
 			type: "button",
@@ -19333,32 +19803,32 @@ function gi({ accounts: e, total: t, liquidAccountTotal: n, updateAccount: r, ad
 							children: "⋮⋮"
 						})
 					}),
-					/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)(oi, {
+					/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)(Si, {
 						ariaLabel: `${t.name} 账户名称`,
 						value: t.name,
 						onChange: (e) => r(t.id, { name: e })
 					}) }),
-					/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)(oi, {
+					/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)(Si, {
 						ariaLabel: `${t.name} 类型`,
 						value: t.type,
 						onChange: (e) => r(t.id, { type: e })
 					}) }),
-					/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)(ai, {
+					/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)(xi, {
 						ariaLabel: `${t.name} 余额`,
 						value: t.balance,
 						onChange: (e) => r(t.id, { balance: e })
 					}) }),
-					/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)(oi, {
+					/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)(Si, {
 						ariaLabel: `${t.name} 用途`,
 						value: t.purpose,
 						onChange: (e) => r(t.id, { purpose: e })
 					}) }),
-					/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)(li, {
+					/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)(Y, {
 						ariaLabel: `${t.name} 可提取`,
 						checked: t.liquid,
 						onChange: (e) => r(t.id, { liquid: e })
 					}) }),
-					/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)(li, {
+					/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)(Y, {
 						ariaLabel: `${t.name} 计入个人现金`,
 						checked: t.includedInPersonal !== !1,
 						onChange: (e) => r(t.id, { includedInPersonal: e })
@@ -19375,11 +19845,11 @@ function gi({ accounts: e, total: t, liquidAccountTotal: n, updateAccount: r, ad
 		})
 	})] });
 }
-function _i({ holdings: e, fxUsd: t, fxHkd: n, updateHolding: r, addHolding: i, deleteHolding: a }) {
-	let o = e.reduce((e, r) => e + ti(r.value, r.currency, t, n), 0);
-	return /* @__PURE__ */ (0, b.jsxs)(b.Fragment, { children: [/* @__PURE__ */ (0, b.jsx)(ui, {
+function Mi({ holdings: e, fxUsd: t, fxHkd: n, updateHolding: r, addHolding: i, deleteHolding: a }) {
+	let o = e.reduce((e, r) => e + _i(r.value, r.currency, t, n), 0);
+	return /* @__PURE__ */ (0, b.jsxs)(b.Fragment, { children: [/* @__PURE__ */ (0, b.jsx)(Ti, {
 		title: "投资持仓底表",
-		meta: `持仓 ${e.length} 项 / 市值 ${W(o)}`,
+		meta: `持仓 ${e.length} 项 / 市值 ${K(o)}`,
 		action: /* @__PURE__ */ (0, b.jsx)("button", {
 			className: "secondary-button",
 			type: "button",
@@ -19400,14 +19870,14 @@ function _i({ holdings: e, fxUsd: t, fxHkd: n, updateHolding: r, addHolding: i, 
 				/* @__PURE__ */ (0, b.jsx)("th", { children: "盈亏" }),
 				/* @__PURE__ */ (0, b.jsx)("th", { children: "操作" })
 			] }) }), /* @__PURE__ */ (0, b.jsx)("tbody", { children: e.map((i) => {
-				let o = ti(i.value, i.currency, t, n), s = ti(i.cost, i.currency, t, n);
+				let o = _i(i.value, i.currency, t, n), s = _i(i.cost, i.currency, t, n);
 				return /* @__PURE__ */ (0, b.jsxs)("tr", { children: [
-					/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)(oi, {
+					/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)(Si, {
 						ariaLabel: `${i.name} 名称`,
 						value: i.name,
 						onChange: (e) => r(i.id, { name: e })
 					}) }),
-					/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)(ci, {
+					/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)(wi, {
 						ariaLabel: `${i.name} 市场`,
 						options: [
 							"A股",
@@ -19417,7 +19887,7 @@ function _i({ holdings: e, fxUsd: t, fxHkd: n, updateHolding: r, addHolding: i, 
 						value: i.market,
 						onChange: (e) => r(i.id, { market: e })
 					}) }),
-					/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)(ci, {
+					/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)(wi, {
 						ariaLabel: `${i.name} 币种`,
 						options: [
 							"CNY",
@@ -19427,23 +19897,23 @@ function _i({ holdings: e, fxUsd: t, fxHkd: n, updateHolding: r, addHolding: i, 
 						value: i.currency,
 						onChange: (e) => r(i.id, { currency: e })
 					}) }),
-					/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)(ai, {
+					/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)(xi, {
 						ariaLabel: `${i.name} 成本`,
 						value: i.cost,
 						onChange: (e) => r(i.id, { cost: e })
 					}) }),
-					/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)(ai, {
+					/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)(xi, {
 						ariaLabel: `${i.name} 当前市值`,
 						value: i.value,
 						onChange: (e) => r(i.id, { value: e })
 					}) }),
 					/* @__PURE__ */ (0, b.jsx)("td", {
 						className: "calculated-cell",
-						children: W(o)
+						children: K(o)
 					}),
 					/* @__PURE__ */ (0, b.jsx)("td", {
 						className: o >= s ? "positive" : "negative",
-						children: W(o - s)
+						children: K(o - s)
 					}),
 					/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)("button", {
 						className: "danger-button compact",
@@ -19457,11 +19927,11 @@ function _i({ holdings: e, fxUsd: t, fxHkd: n, updateHolding: r, addHolding: i, 
 		})
 	})] });
 }
-function vi({ balanceAssets: e, totalAssets: t, updateBalanceAsset: n, addBalanceAsset: r, deleteBalanceAsset: i }) {
+function Ni({ balanceAssets: e, totalAssets: t, updateBalanceAsset: n, addBalanceAsset: r, deleteBalanceAsset: i }) {
 	let a = e.reduce((e, t) => e + t.amount, 0);
-	return /* @__PURE__ */ (0, b.jsxs)(b.Fragment, { children: [/* @__PURE__ */ (0, b.jsx)(ui, {
+	return /* @__PURE__ */ (0, b.jsxs)(b.Fragment, { children: [/* @__PURE__ */ (0, b.jsx)(Ti, {
 		title: "资产底表",
-		meta: `${e.length} 项 / 补录资产 ${W(a)} / 总资产 ${W(t)}`,
+		meta: `${e.length} 项 / 补录资产 ${K(a)} / 总资产 ${K(t)}`,
 		action: /* @__PURE__ */ (0, b.jsx)("button", {
 			className: "secondary-button",
 			type: "button",
@@ -19479,24 +19949,24 @@ function vi({ balanceAssets: e, totalAssets: t, updateBalanceAsset: n, addBalanc
 				/* @__PURE__ */ (0, b.jsx)("th", { children: "占总资产" }),
 				/* @__PURE__ */ (0, b.jsx)("th", { children: "操作" })
 			] }) }), /* @__PURE__ */ (0, b.jsx)("tbody", { children: e.map((r) => /* @__PURE__ */ (0, b.jsxs)("tr", { children: [
-				/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)(oi, {
+				/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)(Si, {
 					ariaLabel: `${r.name} 资产项`,
 					value: r.name,
 					onChange: (e) => n(r.id, { name: e })
 				}) }),
-				/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)(ai, {
+				/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)(xi, {
 					ariaLabel: `${r.name} 资产金额`,
 					value: r.amount,
 					onChange: (e) => n(r.id, { amount: e })
 				}) }),
-				/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)(oi, {
+				/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)(Si, {
 					ariaLabel: `${r.name} 资产说明`,
 					value: r.note,
 					onChange: (e) => n(r.id, { note: e })
 				}) }),
 				/* @__PURE__ */ (0, b.jsx)("td", {
 					className: "calculated-cell",
-					children: _r(t ? r.amount / t : 0)
+					children: Mr(t ? r.amount / t : 0)
 				}),
 				/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)("button", {
 					className: "danger-button compact",
@@ -19509,11 +19979,11 @@ function vi({ balanceAssets: e, totalAssets: t, updateBalanceAsset: n, addBalanc
 		})
 	})] });
 }
-function yi({ liabilities: e, updateLiability: t, addLiability: n, deleteLiability: r }) {
+function Pi({ liabilities: e, updateLiability: t, addLiability: n, deleteLiability: r }) {
 	let i = e.reduce((e, t) => e + t.amount, 0);
-	return /* @__PURE__ */ (0, b.jsxs)(b.Fragment, { children: [/* @__PURE__ */ (0, b.jsx)(ui, {
+	return /* @__PURE__ */ (0, b.jsxs)(b.Fragment, { children: [/* @__PURE__ */ (0, b.jsx)(Ti, {
 		title: "负债底表",
-		meta: `${e.length} 项 / 总负债 ${W(i)}`,
+		meta: `${e.length} 项 / 总负债 ${K(i)}`,
 		action: /* @__PURE__ */ (0, b.jsx)("button", {
 			className: "secondary-button",
 			type: "button",
@@ -19530,19 +20000,19 @@ function yi({ liabilities: e, updateLiability: t, addLiability: n, deleteLiabili
 				/* @__PURE__ */ (0, b.jsx)("th", { children: "占比" }),
 				/* @__PURE__ */ (0, b.jsx)("th", { children: "操作" })
 			] }) }), /* @__PURE__ */ (0, b.jsx)("tbody", { children: e.map((n) => /* @__PURE__ */ (0, b.jsxs)("tr", { children: [
-				/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)(oi, {
+				/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)(Si, {
 					ariaLabel: `${n.name} 负债项`,
 					value: n.name,
 					onChange: (e) => t(n.id, { name: e })
 				}) }),
-				/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)(ai, {
+				/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)(xi, {
 					ariaLabel: `${n.name} 金额`,
 					value: n.amount,
 					onChange: (e) => t(n.id, { amount: e })
 				}) }),
 				/* @__PURE__ */ (0, b.jsx)("td", {
 					className: "calculated-cell",
-					children: _r(i ? n.amount / i : 0)
+					children: Mr(i ? n.amount / i : 0)
 				}),
 				/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)("button", {
 					className: "danger-button compact",
@@ -19555,11 +20025,11 @@ function yi({ liabilities: e, updateLiability: t, addLiability: n, deleteLiabili
 		})
 	})] });
 }
-function bi({ saveAction: e, accountCount: t, emergencyFund: n, setEmergencyFund: r, emergencyMonths: i, setEmergencyMonths: a, emergencyMonthlyNeed: o, setEmergencyMonthlyNeed: s }) {
+function Fi({ saveAction: e, accountCount: t, emergencyFund: n, setEmergencyFund: r, emergencyMonths: i, setEmergencyMonths: a, emergencyMonthlyNeed: o, setEmergencyMonthlyNeed: s }) {
 	let c = o * i;
-	return /* @__PURE__ */ (0, b.jsxs)(b.Fragment, { children: [/* @__PURE__ */ (0, b.jsx)(ui, {
+	return /* @__PURE__ */ (0, b.jsxs)(b.Fragment, { children: [/* @__PURE__ */ (0, b.jsx)(Ti, {
 		title: "应急金底表",
-		meta: `目标 ${W(c)} / 当前 ${W(n)} / ${t ? `${t} 个应急账户实时余额` : "手动参考余额，未关联账户"}`,
+		meta: `目标 ${K(c)} / 当前 ${K(n)} / ${t ? `${t} 个应急账户实时余额` : "手动参考余额，未关联账户"}`,
 		action: e
 	}), /* @__PURE__ */ (0, b.jsx)("div", {
 		className: "table-wrap spreadsheet-wrap",
@@ -19574,8 +20044,8 @@ function bi({ saveAction: e, accountCount: t, emergencyFund: n, setEmergencyFund
 					/* @__PURE__ */ (0, b.jsx)("td", { children: "当前应急金" }),
 					/* @__PURE__ */ (0, b.jsx)("td", { children: t > 1 ? /* @__PURE__ */ (0, b.jsxs)("span", {
 						className: "calculated-cell",
-						children: [W(n), "（账户管理汇总）"]
-					}) : /* @__PURE__ */ (0, b.jsx)(ai, {
+						children: [K(n), "（账户管理汇总）"]
+					}) : /* @__PURE__ */ (0, b.jsx)(xi, {
 						ariaLabel: "当前应急金",
 						value: n,
 						onChange: r
@@ -19591,7 +20061,7 @@ function bi({ saveAction: e, accountCount: t, emergencyFund: n, setEmergencyFund
 				] }),
 				/* @__PURE__ */ (0, b.jsxs)("tr", { children: [
 					/* @__PURE__ */ (0, b.jsx)("td", { children: "目标覆盖月数" }),
-					/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)(ai, {
+					/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)(xi, {
 						ariaLabel: "目标覆盖月数",
 						step: 1,
 						value: i,
@@ -19604,23 +20074,23 @@ function bi({ saveAction: e, accountCount: t, emergencyFund: n, setEmergencyFund
 				] }),
 				/* @__PURE__ */ (0, b.jsxs)("tr", { children: [
 					/* @__PURE__ */ (0, b.jsx)("td", { children: "月均必要支出" }),
-					/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)(ai, {
+					/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)(xi, {
 						ariaLabel: "月均必要支出",
 						value: o,
 						onChange: s
 					}) }),
 					/* @__PURE__ */ (0, b.jsxs)("td", {
 						className: "calculated-cell",
-						children: ["缺口 ", W(Math.max(0, c - n))]
+						children: ["缺口 ", K(Math.max(0, c - n))]
 					})
 				] })
 			] })]
 		})
 	})] });
 }
-function xi({ baseDate: e, reminders: t, updateReminder: n, addReminder: r, deleteReminder: i }) {
+function Ii({ baseDate: e, reminders: t, updateReminder: n, addReminder: r, deleteReminder: i }) {
 	let a = t.reduce((e, t) => e + t.amount, 0);
-	return /* @__PURE__ */ (0, b.jsxs)(b.Fragment, { children: [/* @__PURE__ */ (0, b.jsx)(ui, {
+	return /* @__PURE__ */ (0, b.jsxs)(b.Fragment, { children: [/* @__PURE__ */ (0, b.jsx)(Ti, {
 		title: "提醒底表",
 		meta: `${t.length} 条 / 金额 ${R(a)} / 北京时间 ${e}`,
 		action: /* @__PURE__ */ (0, b.jsx)("button", {
@@ -19641,22 +20111,22 @@ function xi({ baseDate: e, reminders: t, updateReminder: n, addReminder: r, dele
 				/* @__PURE__ */ (0, b.jsx)("th", { children: "距离" }),
 				/* @__PURE__ */ (0, b.jsx)("th", { children: "操作" })
 			] }) }), /* @__PURE__ */ (0, b.jsx)("tbody", { children: t.map((r) => /* @__PURE__ */ (0, b.jsxs)("tr", { children: [
-				/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)(oi, {
+				/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)(Si, {
 					ariaLabel: `${r.name} 事项`,
 					value: r.name,
 					onChange: (e) => n(r.id, { name: e })
 				}) }),
-				/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)(si, {
+				/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)(Ci, {
 					ariaLabel: `${r.name} 日期`,
 					value: r.date,
 					onChange: (e) => n(r.id, { date: e })
 				}) }),
-				/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)(ai, {
+				/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)(xi, {
 					ariaLabel: `${r.name} 金额`,
 					value: r.amount,
 					onChange: (e) => n(r.id, { amount: e })
 				}) }),
-				/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)(oi, {
+				/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)(Si, {
 					ariaLabel: `${r.name} 类型`,
 					value: r.kind,
 					onChange: (e) => n(r.id, { kind: e })
@@ -19676,11 +20146,11 @@ function xi({ baseDate: e, reminders: t, updateReminder: n, addReminder: r, dele
 		})
 	})] });
 }
-function Si({ goals: e, accounts: t, updateGoal: n, addGoal: r, deleteGoal: i }) {
+function Li({ goals: e, accounts: t, updateGoal: n, addGoal: r, deleteGoal: i }) {
 	let a = e.reduce((e, t) => e + t.target, 0), o = e.reduce((e, t) => e + t.current, 0), s = e.reduce((e, t) => e + t.actualMonthly, 0);
-	return /* @__PURE__ */ (0, b.jsxs)(b.Fragment, { children: [/* @__PURE__ */ (0, b.jsx)(ui, {
+	return /* @__PURE__ */ (0, b.jsxs)(b.Fragment, { children: [/* @__PURE__ */ (0, b.jsx)(Ti, {
 		title: "目标底表",
-		meta: `当前 ${W(o)} / 目标 ${W(a)} / 本月实际投入 ${W(s)}`,
+		meta: `当前 ${K(o)} / 目标 ${K(a)} / 本月实际投入 ${K(s)}`,
 		action: /* @__PURE__ */ (0, b.jsx)("button", {
 			className: "secondary-button",
 			type: "button",
@@ -19700,37 +20170,37 @@ function Si({ goals: e, accounts: t, updateGoal: n, addGoal: r, deleteGoal: i })
 				/* @__PURE__ */ (0, b.jsx)("th", { children: "进度" }),
 				/* @__PURE__ */ (0, b.jsx)("th", { children: "操作" })
 			] }) }), /* @__PURE__ */ (0, b.jsx)("tbody", { children: e.map((r) => /* @__PURE__ */ (0, b.jsxs)("tr", { children: [
-				/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)(oi, {
+				/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)(Si, {
 					ariaLabel: `${r.name} 名称`,
 					value: r.name,
 					onChange: (e) => n(r.id, { name: e })
 				}) }),
-				/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)(ai, {
+				/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)(xi, {
 					ariaLabel: `${r.name} 目标金额`,
 					value: r.target,
 					onChange: (e) => n(r.id, { target: e })
 				}) }),
 				/* @__PURE__ */ (0, b.jsx)("td", { children: Ct(r, e, t).mode === "accounts" ? /* @__PURE__ */ (0, b.jsxs)("span", {
 					className: "calculated-cell",
-					children: [W(r.current), /* @__PURE__ */ (0, b.jsx)("small", { children: Ct(r, e, t).label })]
-				}) : /* @__PURE__ */ (0, b.jsx)(ai, {
+					children: [K(r.current), /* @__PURE__ */ (0, b.jsx)("small", { children: Ct(r, e, t).label })]
+				}) : /* @__PURE__ */ (0, b.jsx)(xi, {
 					ariaLabel: `${r.name} 当前金额`,
 					value: r.current,
 					onChange: (e) => n(r.id, { current: e })
 				}) }),
-				/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)(ai, {
+				/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)(xi, {
 					ariaLabel: `${r.name} 每月预期准备`,
 					value: r.monthly,
 					onChange: (e) => n(r.id, { monthly: e })
 				}) }),
-				/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)(ai, {
+				/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)(xi, {
 					ariaLabel: `${r.name} 本月实际投入`,
 					value: r.actualMonthly,
 					onChange: (e) => n(r.id, { actualMonthly: e })
 				}) }),
 				/* @__PURE__ */ (0, b.jsx)("td", {
 					className: "calculated-cell",
-					children: _r(r.target ? r.current / r.target : 0)
+					children: Mr(r.target ? r.current / r.target : 0)
 				}),
 				/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)("button", {
 					className: "danger-button compact",
@@ -19743,12 +20213,12 @@ function Si({ goals: e, accounts: t, updateGoal: n, addGoal: r, deleteGoal: i })
 		})
 	})] });
 }
-function Ci({ accounts: e, buckets: t, updateFundBucket: n, addFundBucket: r, deleteFundBucket: i, investmentReserve: a, liquidAfterBuckets: o, monthlyNeed: s }) {
+function Ri({ accounts: e, buckets: t, updateFundBucket: n, addFundBucket: r, deleteFundBucket: i, investmentReserve: a, liquidAfterBuckets: o, monthlyNeed: s }) {
 	let c = t.reduce((e, t) => e + t.target, 0), l = t.reduce((e, t) => e + t.current, 0);
 	return /* @__PURE__ */ (0, b.jsxs)(b.Fragment, { children: [
-		/* @__PURE__ */ (0, b.jsx)(ui, {
+		/* @__PURE__ */ (0, b.jsx)(Ti, {
 			title: "大花费项目底表",
-			meta: `目标 ${W(c)} / 实际 ${W(l)} / 每月还需 ${W(s)} / 项目后现金 ${W(o)}`,
+			meta: `目标 ${K(c)} / 实际 ${K(l)} / 每月还需 ${K(s)} / 项目后现金 ${K(o)}`,
 			action: /* @__PURE__ */ (0, b.jsx)("button", {
 				className: "secondary-button",
 				type: "button",
@@ -19758,7 +20228,7 @@ function Ci({ accounts: e, buckets: t, updateFundBucket: n, addFundBucket: r, de
 		}),
 		/* @__PURE__ */ (0, b.jsxs)("div", {
 			className: "auto-bucket-row",
-			children: [/* @__PURE__ */ (0, b.jsxs)("strong", { children: ["自动锁定：投资待投金 ", W(a)] }), /* @__PURE__ */ (0, b.jsx)("span", { children: "应急、旅游、学习、家庭专户也计占用；关联同一账户的项目不重复扣款。未关联项目按额外占用计。" })]
+			children: [/* @__PURE__ */ (0, b.jsxs)("strong", { children: ["自动锁定：投资待投金 ", K(a)] }), /* @__PURE__ */ (0, b.jsx)("span", { children: "应急、旅游、学习、家庭专户也计占用；关联同一账户的项目不重复扣款。未关联项目按额外占用计。" })]
 		}),
 		/* @__PURE__ */ (0, b.jsx)("p", {
 			className: "table-subtext",
@@ -19783,33 +20253,33 @@ function Ci({ accounts: e, buckets: t, updateFundBucket: n, addFundBucket: r, de
 					/* @__PURE__ */ (0, b.jsx)("th", { children: "备注" }),
 					/* @__PURE__ */ (0, b.jsx)("th", { children: "操作" })
 				] }) }), /* @__PURE__ */ (0, b.jsx)("tbody", { children: t.map((r) => /* @__PURE__ */ (0, b.jsxs)("tr", { children: [
-					/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)(oi, {
+					/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)(Si, {
 						ariaLabel: `${r.name} 名称`,
 						value: r.name,
 						onChange: (e) => n(r.id, { name: e })
 					}) }),
-					/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)(ci, {
+					/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)(wi, {
 						ariaLabel: `${r.name} 类型`,
-						options: ir,
+						options: vr,
 						value: r.kind,
 						onChange: (e) => n(r.id, { kind: e })
 					}) }),
-					/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)(si, {
+					/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)(Ci, {
 						ariaLabel: `${r.name} 预算日期`,
 						value: r.dueDate,
 						onChange: (e) => n(r.id, { dueDate: e })
 					}) }),
-					/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)(si, {
+					/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)(Ci, {
 						ariaLabel: `${r.name} 实际日期`,
 						value: r.actualDate ?? "",
 						onChange: (e) => n(r.id, { actualDate: e })
 					}) }),
-					/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)(ai, {
+					/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)(xi, {
 						ariaLabel: `${r.name} 目标`,
 						value: r.target,
 						onChange: (e) => n(r.id, { target: e })
 					}) }),
-					/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)(ai, {
+					/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)(xi, {
 						ariaLabel: `${r.name} 实际`,
 						value: r.current,
 						onChange: (e) => n(r.id, { current: e })
@@ -19831,34 +20301,34 @@ function Ci({ accounts: e, buckets: t, updateFundBucket: n, addFundBucket: r, de
 								value: e.id,
 								children: [
 									e.name,
-									Dr(e) ? "（专项）" : "",
+									Ur(e) ? "（专项）" : "",
 									e.liquid ? "" : "（不可提取）"
 								]
 							}, e.id))
 						]
 					}) }),
-					/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)(li, {
+					/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)(Y, {
 						ariaLabel: `${r.name} 已计入支出账本`,
 						checked: !!r.includedInLedger,
 						onChange: (e) => n(r.id, { includedInLedger: e })
 					}) }),
 					/* @__PURE__ */ (0, b.jsxs)("td", { children: [/* @__PURE__ */ (0, b.jsx)("span", {
 						className: r.gap > 0 ? "negative" : "positive",
-						children: W(r.gap)
+						children: K(r.gap)
 					}), /* @__PURE__ */ (0, b.jsx)("span", {
 						className: "table-subtext",
 						children: r.status
 					})] }),
 					/* @__PURE__ */ (0, b.jsx)("td", {
 						className: "calculated-cell",
-						children: W(r.monthlyNeed)
+						children: K(r.monthlyNeed)
 					}),
-					/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)(li, {
+					/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)(Y, {
 						ariaLabel: `${r.name} 锁定`,
 						checked: r.locked,
 						onChange: (e) => n(r.id, { locked: e })
 					}) }),
-					/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)(oi, {
+					/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)(Si, {
 						ariaLabel: `${r.name} 备注`,
 						value: r.note,
 						onChange: (e) => n(r.id, { note: e })
@@ -19875,7 +20345,7 @@ function Ci({ accounts: e, buckets: t, updateFundBucket: n, addFundBucket: r, de
 		})
 	] });
 }
-function wi({ liquidity: e }) {
+function zi({ liquidity: e }) {
 	return /* @__PURE__ */ (0, b.jsxs)("section", {
 		className: "liquidity-summary",
 		"aria-label": "可动用现金核对",
@@ -19885,19 +20355,19 @@ function wi({ liquidity: e }) {
 				children: [
 					/* @__PURE__ */ (0, b.jsx)(q, {
 						label: "可提取账户余额",
-						value: W(e.liquidCash)
+						value: K(e.liquidCash)
 					}),
 					/* @__PURE__ */ (0, b.jsx)(q, {
 						label: "专项账户占用",
-						value: W(e.accountReserved)
+						value: K(e.accountReserved)
 					}),
 					/* @__PURE__ */ (0, b.jsx)(q, {
 						label: "项目追加锁定",
-						value: W(e.projectReserved)
+						value: K(e.projectReserved)
 					}),
 					/* @__PURE__ */ (0, b.jsx)(q, {
 						label: "可自由动用",
-						value: W(e.available)
+						value: K(e.available)
 					})
 				]
 			}),
@@ -19913,7 +20383,7 @@ function wi({ liquidity: e }) {
 							/* @__PURE__ */ (0, b.jsx)("th", { children: "口径" })
 						] }) }), /* @__PURE__ */ (0, b.jsxs)("tbody", { children: [e.deductions.map((e) => /* @__PURE__ */ (0, b.jsxs)("tr", { children: [
 							/* @__PURE__ */ (0, b.jsx)("td", { children: e.name }),
-							/* @__PURE__ */ (0, b.jsx)("td", { children: W(e.amount) }),
+							/* @__PURE__ */ (0, b.jsx)("td", { children: K(e.amount) }),
 							/* @__PURE__ */ (0, b.jsx)("td", { children: e.source })
 						] }, e.id)), !e.deductions.length && /* @__PURE__ */ (0, b.jsx)("tr", { children: /* @__PURE__ */ (0, b.jsx)("td", {
 							colSpan: 3,
@@ -19931,7 +20401,7 @@ function wi({ liquidity: e }) {
 				role: "alert",
 				children: [
 					"关联项目超过账户余额 ",
-					W(e.overallocated),
+					K(e.overallocated),
 					"，请核对实际金额。"
 				]
 			}),
@@ -19940,14 +20410,14 @@ function wi({ liquidity: e }) {
 				role: "alert",
 				children: [
 					"资金占用超出可提取余额 ",
-					W(-e.available),
+					K(-e.available),
 					"。"
 				]
 			})
 		]
 	});
 }
-function Y({ sections: e, reportText: t, copyStatus: n, onCopy: r }) {
+function Bi({ sections: e, reportText: t, copyStatus: n, onCopy: r }) {
 	return /* @__PURE__ */ (0, b.jsxs)("section", {
 		className: "monthly-report-panel",
 		children: [
@@ -19979,10 +20449,10 @@ function Y({ sections: e, reportText: t, copyStatus: n, onCopy: r }) {
 		]
 	});
 }
-function Ti({ rows: e, income: t, spending: n, allocation: r, surplus: i }) {
-	return /* @__PURE__ */ (0, b.jsxs)(b.Fragment, { children: [/* @__PURE__ */ (0, b.jsx)(ui, {
+function Vi({ rows: e, income: t, spending: n, allocation: r, surplus: i }) {
+	return /* @__PURE__ */ (0, b.jsxs)(b.Fragment, { children: [/* @__PURE__ */ (0, b.jsx)(Ti, {
 		title: "报表自动同步表",
-		meta: `收入 ${W(t)} / 含预留支出 ${W(n)}（其中基金预留 ${W(r)}）/ 可用结余 ${W(i)}`
+		meta: `收入 ${K(t)} / 含预留支出 ${K(n)}（其中基金预留 ${K(r)}）/ 可用结余 ${K(i)}`
 	}), /* @__PURE__ */ (0, b.jsx)("div", {
 		className: "table-wrap spreadsheet-wrap",
 		children: /* @__PURE__ */ (0, b.jsxs)("table", {
@@ -19999,11 +20469,11 @@ function Ti({ rows: e, income: t, spending: n, allocation: r, surplus: i }) {
 					/* @__PURE__ */ (0, b.jsx)("td", { children: e.name }),
 					/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)("span", {
 						className: r,
-						children: W(e.amount)
+						children: K(e.amount)
 					}) }),
 					/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)("span", {
 						className: r,
-						children: K(n)
+						children: Nr(n)
 					}) }),
 					/* @__PURE__ */ (0, b.jsx)("td", { children: e.flow }),
 					/* @__PURE__ */ (0, b.jsx)("td", { children: e.source })
@@ -20012,10 +20482,10 @@ function Ti({ rows: e, income: t, spending: n, allocation: r, surplus: i }) {
 		})
 	})] });
 }
-function Ei({ emergencyMonths: e, setEmergencyMonths: t, emergencyMonthlyNeed: n, setEmergencyMonthlyNeed: r, liabilities: i, updateLiability: a, addLiability: o, deleteLiability: s }) {
-	return /* @__PURE__ */ (0, b.jsxs)(b.Fragment, { children: [/* @__PURE__ */ (0, b.jsx)(ui, {
+function Hi({ emergencyMonths: e, setEmergencyMonths: t, emergencyMonthlyNeed: n, setEmergencyMonthlyNeed: r, liabilities: i, updateLiability: a, addLiability: o, deleteLiability: s }) {
+	return /* @__PURE__ */ (0, b.jsxs)(b.Fragment, { children: [/* @__PURE__ */ (0, b.jsx)(Ti, {
 		title: "健康评分输入底表",
-		meta: `目标覆盖 ${e} 月 / 负债 ${W(i.reduce((e, t) => e + t.amount, 0))}`,
+		meta: `目标覆盖 ${e} 月 / 负债 ${K(i.reduce((e, t) => e + t.amount, 0))}`,
 		action: /* @__PURE__ */ (0, b.jsx)("button", {
 			className: "secondary-button",
 			type: "button",
@@ -20034,7 +20504,7 @@ function Ei({ emergencyMonths: e, setEmergencyMonths: t, emergencyMonthlyNeed: n
 			] }) }), /* @__PURE__ */ (0, b.jsxs)("tbody", { children: [
 				/* @__PURE__ */ (0, b.jsxs)("tr", { children: [
 					/* @__PURE__ */ (0, b.jsx)("td", { children: "目标覆盖月数" }),
-					/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)(ai, {
+					/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)(xi, {
 						ariaLabel: "健康目标覆盖月数",
 						step: 1,
 						value: e,
@@ -20048,7 +20518,7 @@ function Ei({ emergencyMonths: e, setEmergencyMonths: t, emergencyMonthlyNeed: n
 				] }),
 				/* @__PURE__ */ (0, b.jsxs)("tr", { children: [
 					/* @__PURE__ */ (0, b.jsx)("td", { children: "月均必要支出" }),
-					/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)(ai, {
+					/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)(xi, {
 						ariaLabel: "健康月均必要支出",
 						value: n,
 						onChange: r
@@ -20060,12 +20530,12 @@ function Ei({ emergencyMonths: e, setEmergencyMonths: t, emergencyMonthlyNeed: n
 					})
 				] }),
 				i.map((e) => /* @__PURE__ */ (0, b.jsxs)("tr", { children: [
-					/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)(oi, {
+					/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)(Si, {
 						ariaLabel: `健康 ${e.name} 负债项`,
 						value: e.name,
 						onChange: (t) => a(e.id, { name: t })
 					}) }),
-					/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)(ai, {
+					/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)(xi, {
 						ariaLabel: `健康 ${e.name} 金额`,
 						value: e.amount,
 						onChange: (t) => a(e.id, { amount: t })
@@ -20083,8 +20553,8 @@ function Ei({ emergencyMonths: e, setEmergencyMonths: t, emergencyMonthlyNeed: n
 		})
 	})] });
 }
-function Di({ capabilities: e, updateCapability: t }) {
-	return /* @__PURE__ */ (0, b.jsxs)(b.Fragment, { children: [/* @__PURE__ */ (0, b.jsx)(ui, {
+function Ui({ capabilities: e, updateCapability: t }) {
+	return /* @__PURE__ */ (0, b.jsxs)(b.Fragment, { children: [/* @__PURE__ */ (0, b.jsx)(Ti, {
 		title: "数据能力底表",
 		meta: `平均成熟度 ${(e.reduce((e, t) => e + t.score, 0) / Math.max(e.length, 1)).toFixed(0)} 分`
 	}), /* @__PURE__ */ (0, b.jsx)("div", {
@@ -20096,17 +20566,17 @@ function Di({ capabilities: e, updateCapability: t }) {
 				/* @__PURE__ */ (0, b.jsx)("th", { children: "成熟度" }),
 				/* @__PURE__ */ (0, b.jsx)("th", { children: "状态" })
 			] }) }), /* @__PURE__ */ (0, b.jsx)("tbody", { children: e.map((e) => /* @__PURE__ */ (0, b.jsxs)("tr", { children: [
-				/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)(oi, {
+				/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)(Si, {
 					ariaLabel: `${e.name} 名称`,
 					value: e.name,
 					onChange: (n) => t(e.id, { name: n })
 				}) }),
-				/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)(ai, {
+				/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)(xi, {
 					ariaLabel: `${e.name} 成熟度`,
 					max: 100,
 					step: 1,
 					value: e.score,
-					onChange: (n) => t(e.id, { score: G(n) })
+					onChange: (n) => t(e.id, { score: Ar(n) })
 				}) }),
 				/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)("span", {
 					className: e.score >= 70 ? "pill good" : e.score >= 40 ? "pill warn" : "pill",
@@ -20116,12 +20586,12 @@ function Di({ capabilities: e, updateCapability: t }) {
 		})
 	})] });
 }
-function Oi({ data: e, centerLabel: t, centerValue: n }) {
+function Wi({ data: e, centerLabel: t, centerValue: n }) {
 	let r = e.filter((e) => e.value > 0), i = r.reduce((e, t) => e + t.value, 0), a = r.map((e) => i ? e.value / i * 100 : 0), o = a.map((e, t) => a.slice(0, t).reduce((e, t) => e + t, 0)), s = r.map((e, t) => {
 		let n = a[t] ?? 0, r = o[t] ?? 0, i = ((r + n / 2) / 100 * 360 - 90) * (Math.PI / 180), s = Math.cos(i), c = Math.sin(i), l = s >= 0 ? "right" : "left";
 		return {
 			...e,
-			color: e.color ?? U[t % U.length],
+			color: e.color ?? G[t % G.length],
 			share: n,
 			start: r,
 			anchorX: 110 + s * 36.5,
@@ -20131,7 +20601,7 @@ function Oi({ data: e, centerLabel: t, centerValue: n }) {
 			labelX: l === "right" ? 174 : 46,
 			lineEndX: l === "right" ? 164 : 56,
 			side: l,
-			y: G(66 + c * 53, 18, 114)
+			y: Ar(66 + c * 53, 18, 114)
 		};
 	}), c = (e) => {
 		let t = [...e].sort((e, t) => e.y - t.y), n = 18, r = t.map((e) => {
@@ -20148,7 +20618,7 @@ function Oi({ data: e, centerLabel: t, centerValue: n }) {
 		return r;
 	}, l = [...c(s.filter((e) => e.share >= 5 && e.side === "left")), ...c(s.filter((e) => e.share >= 5 && e.side === "right"))], u = r.length ? s.map((e) => ({
 		...e,
-		detail: e.detail?.includes("%") ? e.detail : `${_r(e.value / Math.max(i, 1))} / ${W(e.value)}${e.detail ? ` / ${e.detail}` : ""}`
+		detail: e.detail?.includes("%") ? e.detail : `${Mr(e.value / Math.max(i, 1))} / ${K(e.value)}${e.detail ? ` / ${e.detail}` : ""}`
 	})) : [{
 		label: "暂无数据",
 		value: 1,
@@ -20188,7 +20658,7 @@ function Oi({ data: e, centerLabel: t, centerValue: n }) {
 					className: "donut-annotation",
 					children: [
 						/* @__PURE__ */ (0, b.jsx)("polyline", { points: `${e.anchorX},${e.anchorY} ${e.elbowX},${e.elbowY} ${e.lineEndX},${e.y}` }),
-						/* @__PURE__ */ (0, b.jsx)("title", { children: `${e.label} ${_r(e.value / Math.max(i, 1))}` }),
+						/* @__PURE__ */ (0, b.jsx)("title", { children: `${e.label} ${Mr(e.value / Math.max(i, 1))}` }),
 						/* @__PURE__ */ (0, b.jsxs)("text", {
 							textAnchor: e.side === "right" ? "start" : "end",
 							x: e.labelX,
@@ -20220,20 +20690,20 @@ function Oi({ data: e, centerLabel: t, centerValue: n }) {
 					children: t
 				})
 			]
-		}), /* @__PURE__ */ (0, b.jsx)(ki, {
+		}), /* @__PURE__ */ (0, b.jsx)(Gi, {
 			data: u,
-			valueFormatter: W
+			valueFormatter: K
 		})]
 	});
 }
-function ki({ data: e, valueFormatter: t }) {
+function Gi({ data: e, valueFormatter: t }) {
 	return /* @__PURE__ */ (0, b.jsx)("div", {
 		className: "legend",
 		children: e.map((e, n) => /* @__PURE__ */ (0, b.jsxs)("div", {
 			className: "legend-item",
 			children: [/* @__PURE__ */ (0, b.jsx)("span", {
 				className: "legend-dot",
-				style: { backgroundColor: e.color ?? U[n % U.length] }
+				style: { backgroundColor: e.color ?? G[n % G.length] }
 			}), /* @__PURE__ */ (0, b.jsxs)("div", {
 				className: "legend-copy",
 				children: [/* @__PURE__ */ (0, b.jsx)("strong", { children: e.label }), /* @__PURE__ */ (0, b.jsx)("em", { children: e.detail ?? t(e.value) })]
@@ -20241,12 +20711,12 @@ function ki({ data: e, valueFormatter: t }) {
 		}, e.label))
 	});
 }
-function Ai({ data: e, valueFormatter: t, percentMode: n = !1 }) {
+function Ki({ data: e, valueFormatter: t, percentMode: n = !1 }) {
 	let r = Math.max(...e.map((e) => e.max ?? Math.abs(e.value)), n ? 100 : 1);
 	return /* @__PURE__ */ (0, b.jsx)("div", {
 		className: "horizontal-bars",
 		children: e.map((e, n) => {
-			let i = e.max ?? r, a = G(Math.abs(e.value) / Math.max(i, 1) * 100);
+			let i = e.max ?? r, a = Ar(Math.abs(e.value) / Math.max(i, 1) * 100);
 			return /* @__PURE__ */ (0, b.jsxs)("div", {
 				className: "bar-row",
 				children: [/* @__PURE__ */ (0, b.jsxs)("div", {
@@ -20270,7 +20740,7 @@ function Ai({ data: e, valueFormatter: t, percentMode: n = !1 }) {
 						style: {
 							width: `${a}%`,
 							minWidth: e.value === 0 ? 0 : void 0,
-							backgroundColor: e.color ?? U[n % U.length]
+							backgroundColor: e.color ?? G[n % G.length]
 						}
 					})
 				})]
@@ -20278,12 +20748,12 @@ function Ai({ data: e, valueFormatter: t, percentMode: n = !1 }) {
 		})
 	});
 }
-function ji({ data: e, valueFormatter: t }) {
+function qi({ data: e, valueFormatter: t }) {
 	let n = Math.max(...e.map((e) => e.value), 1);
 	return /* @__PURE__ */ (0, b.jsx)("div", {
 		className: "vertical-bars",
 		children: e.map((e, r) => {
-			let i = G(e.value / n * 100, 4, 100);
+			let i = Ar(e.value / n * 100, 4, 100);
 			return /* @__PURE__ */ (0, b.jsxs)("div", {
 				className: "vbar",
 				children: [
@@ -20294,7 +20764,7 @@ function ji({ data: e, valueFormatter: t }) {
 							className: "vbar-fill",
 							style: {
 								height: `${i}%`,
-								backgroundColor: e.color ?? U[r % U.length]
+								backgroundColor: e.color ?? G[r % G.length]
 							}
 						})
 					}),
@@ -20305,7 +20775,7 @@ function ji({ data: e, valueFormatter: t }) {
 		})
 	});
 }
-function Mi({ data: e, valueFormatter: t }) {
+function Ji({ data: e, valueFormatter: t }) {
 	let n = e.map((e) => e.value), r = Math.min(...n, 0), i = Math.max(...n, 1), a = Math.max(i - r, 1), o = e.map((t, n) => ({
 		x: 34 + n / Math.max(e.length - 1, 1) * 312,
 		y: 182 - (t.value - r) / a * 152,
@@ -20351,7 +20821,7 @@ function Mi({ data: e, valueFormatter: t }) {
 		})]
 	});
 }
-function Ni({ data: e, valueFormatter: t }) {
+function Yi({ data: e, valueFormatter: t }) {
 	let n = e.filter((e) => e.value > 0), r = n.reduce((e, t) => e + t.value, 0);
 	return /* @__PURE__ */ (0, b.jsxs)("div", {
 		className: "stacked-wrap",
@@ -20361,14 +20831,14 @@ function Ni({ data: e, valueFormatter: t }) {
 			children: n.length ? n.map((e, n) => /* @__PURE__ */ (0, b.jsx)("span", {
 				style: {
 					width: `${e.value / Math.max(r, 1) * 100}%`,
-					backgroundColor: e.color ?? U[n % U.length]
+					backgroundColor: e.color ?? G[n % G.length]
 				},
 				title: `${e.label} ${t(e.value)}`
 			}, e.label)) : /* @__PURE__ */ (0, b.jsx)("span", { style: {
 				width: "100%",
 				backgroundColor: "#d8e2ee"
 			} })
-		}), /* @__PURE__ */ (0, b.jsx)(ki, {
+		}), /* @__PURE__ */ (0, b.jsx)(Gi, {
 			data: n.length ? n : [{
 				label: "暂无数据",
 				value: 0,
@@ -20378,11 +20848,11 @@ function Ni({ data: e, valueFormatter: t }) {
 		})]
 	});
 }
-function Pi({ data: e, valueFormatter: t }) {
+function Xi({ data: e, valueFormatter: t }) {
 	return /* @__PURE__ */ (0, b.jsx)("div", {
 		className: "progress-list",
 		children: e.map((e, n) => {
-			let r = G(e.value / Math.max(e.max ?? e.value, 1) * 100);
+			let r = Ar(e.value / Math.max(e.max ?? e.value, 1) * 100);
 			return /* @__PURE__ */ (0, b.jsxs)("div", {
 				className: "progress-row",
 				children: [
@@ -20396,7 +20866,7 @@ function Pi({ data: e, valueFormatter: t }) {
 							className: "progress-fill",
 							style: {
 								width: `${r}%`,
-								backgroundColor: e.color ?? U[n % U.length]
+								backgroundColor: e.color ?? G[n % G.length]
 							}
 						})
 					}),
@@ -20406,7 +20876,7 @@ function Pi({ data: e, valueFormatter: t }) {
 		})
 	});
 }
-function Fi({ events: e }) {
+function Zi({ events: e }) {
 	return /* @__PURE__ */ (0, b.jsxs)("div", {
 		className: "cashflow-calendar",
 		children: [!e.length && /* @__PURE__ */ (0, b.jsx)("p", {
@@ -20424,18 +20894,18 @@ function Fi({ events: e }) {
 				e.paid && /* @__PURE__ */ (0, b.jsx)("small", { children: e.paidDate ? `实缴 ${e.paidDate}` : "实缴日期待补" }),
 				/* @__PURE__ */ (0, b.jsxs)("div", { children: [e.inflow !== 0 && /* @__PURE__ */ (0, b.jsx)("em", {
 					className: e.inflow > 0 ? "positive" : "negative",
-					children: W(e.inflow)
+					children: K(e.inflow)
 				}), e.outflow !== 0 && /* @__PURE__ */ (0, b.jsx)("em", {
 					className: e.outflow > 0 ? "negative" : "positive",
-					children: W(-e.outflow)
+					children: K(-e.outflow)
 				})] }),
 				/* @__PURE__ */ (0, b.jsx)("small", { children: e.kind === "已记账" ? "已记账，包含在月合计中" : "提醒金额，非新增记账" })
 			]
 		}, `${e.date}-${e.item}-${t}`))]
 	});
 }
-function Ii({ data: e }) {
-	let t = kn(e), n = t.flatMap((e) => [
+function Qi({ data: e }) {
+	let t = Un(e), n = t.flatMap((e) => [
 		e.before,
 		e.after,
 		0
@@ -20460,9 +20930,9 @@ function Ii({ data: e }) {
 						/* @__PURE__ */ (0, b.jsxs)("title", { children: [
 							e.label,
 							" ",
-							W(e.value),
+							K(e.value),
 							"；累计 ",
-							W(e.after)
+							K(e.after)
 						] }),
 						n < t.length - 1 && /* @__PURE__ */ (0, b.jsx)("line", {
 							className: "waterfall-connector",
@@ -20472,7 +20942,7 @@ function Ii({ data: e }) {
 							y2: o(e.after)
 						}),
 						/* @__PURE__ */ (0, b.jsx)("rect", {
-							fill: e.color ?? (e.value >= 0 ? U[1] : U[4]),
+							fill: e.color ?? (e.value >= 0 ? G[1] : G[4]),
 							height: a,
 							rx: "4",
 							width: c,
@@ -20483,7 +20953,7 @@ function Ii({ data: e }) {
 							className: "waterfall-label",
 							x: r + c / 2,
 							y: i - 7,
-							children: W(e.value)
+							children: K(e.value)
 						}),
 						/* @__PURE__ */ (0, b.jsx)("text", {
 							className: "waterfall-label",
@@ -20496,16 +20966,16 @@ function Ii({ data: e }) {
 			}),
 			/* @__PURE__ */ (0, b.jsxs)("div", {
 				className: "chart-caption",
-				children: [/* @__PURE__ */ (0, b.jsxs)("span", { children: ["流入 ", W(e.filter((e) => e.value > 0 && e.kind !== "start" && e.kind !== "end").reduce((e, t) => e + t.value, 0))] }), /* @__PURE__ */ (0, b.jsxs)("span", { children: ["流出 ", W(Math.abs(e.filter((e) => e.value < 0 && e.kind !== "start" && e.kind !== "end").reduce((e, t) => e + t.value, 0)))] })]
+				children: [/* @__PURE__ */ (0, b.jsxs)("span", { children: ["流入 ", K(e.filter((e) => e.value > 0 && e.kind !== "start" && e.kind !== "end").reduce((e, t) => e + t.value, 0))] }), /* @__PURE__ */ (0, b.jsxs)("span", { children: ["流出 ", K(Math.abs(e.filter((e) => e.value < 0 && e.kind !== "start" && e.kind !== "end").reduce((e, t) => e + t.value, 0)))] })]
 			}),
 			/* @__PURE__ */ (0, b.jsx)("div", {
 				className: "waterfall-values",
-				children: t.map((e) => /* @__PURE__ */ (0, b.jsxs)("div", { children: [/* @__PURE__ */ (0, b.jsx)("span", { children: e.label }), /* @__PURE__ */ (0, b.jsx)("strong", { children: W(e.value) })] }, e.label))
+				children: t.map((e) => /* @__PURE__ */ (0, b.jsxs)("div", { children: [/* @__PURE__ */ (0, b.jsx)("span", { children: e.label }), /* @__PURE__ */ (0, b.jsx)("strong", { children: K(e.value) })] }, e.label))
 			})
 		]
 	});
 }
-function Li({ data: e }) {
+function $i({ data: e }) {
 	return /* @__PURE__ */ (0, b.jsxs)("div", {
 		className: "matrix-layout",
 		children: [/* @__PURE__ */ (0, b.jsxs)("svg", {
@@ -20569,11 +21039,11 @@ function Li({ data: e }) {
 					children: "紧迫"
 				}),
 				e.map((e) => {
-					let t = 56 + G(e.x) / 100 * 248, n = 304 - G(e.y) / 100 * 248;
+					let t = 56 + Ar(e.x) / 100 * 248, n = 304 - Ar(e.y) / 100 * 248;
 					return /* @__PURE__ */ (0, b.jsxs)("g", { children: [/* @__PURE__ */ (0, b.jsx)("circle", {
 						cx: t,
 						cy: n,
-						fill: e.color ?? U[0],
+						fill: e.color ?? G[0],
 						r: "8"
 					}), /* @__PURE__ */ (0, b.jsx)("text", {
 						className: "matrix-point-label",
@@ -20583,7 +21053,7 @@ function Li({ data: e }) {
 					})] }, e.label);
 				})
 			]
-		}), /* @__PURE__ */ (0, b.jsx)(ki, {
+		}), /* @__PURE__ */ (0, b.jsx)(Gi, {
 			data: e.map((e) => ({
 				label: e.label,
 				value: 0,
@@ -20594,7 +21064,7 @@ function Li({ data: e }) {
 		})]
 	});
 }
-function Ri({ data: e, source: t, valueFormatter: n }) {
+function ea({ data: e, source: t, valueFormatter: n }) {
 	let r = Math.max(...e.map((e) => e.value), 1);
 	return /* @__PURE__ */ (0, b.jsxs)("div", {
 		className: "flow-map",
@@ -20607,8 +21077,8 @@ function Ri({ data: e, source: t, valueFormatter: n }) {
 				className: "flow-row",
 				children: [
 					/* @__PURE__ */ (0, b.jsx)("span", { style: {
-						width: `${G(e.value / r * 100, 4, 100)}%`,
-						backgroundColor: e.color ?? U[t % U.length]
+						width: `${Ar(e.value / r * 100, 4, 100)}%`,
+						backgroundColor: e.color ?? G[t % G.length]
 					} }),
 					/* @__PURE__ */ (0, b.jsx)("strong", { children: e.label }),
 					/* @__PURE__ */ (0, b.jsx)("em", { children: n(e.value) })
@@ -20617,7 +21087,7 @@ function Ri({ data: e, source: t, valueFormatter: n }) {
 		})]
 	});
 }
-function zi({ data: e, xLabel: t, yLabel: n }) {
+function ta({ data: e, xLabel: t, yLabel: n }) {
 	return /* @__PURE__ */ (0, b.jsxs)("div", {
 		className: "matrix-layout",
 		children: [/* @__PURE__ */ (0, b.jsxs)("svg", {
@@ -20660,11 +21130,11 @@ function zi({ data: e, xLabel: t, yLabel: n }) {
 					children: n
 				}),
 				e.map((e) => {
-					let t = 28 + G(e.x) / 100 * 164, n = 192 - G(e.y) / 100 * 164;
+					let t = 28 + Ar(e.x) / 100 * 164, n = 192 - Ar(e.y) / 100 * 164;
 					return /* @__PURE__ */ (0, b.jsxs)("g", { children: [/* @__PURE__ */ (0, b.jsx)("circle", {
 						cx: t,
 						cy: n,
-						fill: e.color ?? U[0],
+						fill: e.color ?? G[0],
 						r: "7"
 					}), /* @__PURE__ */ (0, b.jsx)("text", {
 						className: "matrix-point-label",
@@ -20674,7 +21144,7 @@ function zi({ data: e, xLabel: t, yLabel: n }) {
 					})] }, e.label);
 				})
 			]
-		}), /* @__PURE__ */ (0, b.jsx)(ki, {
+		}), /* @__PURE__ */ (0, b.jsx)(Gi, {
 			data: e.map((e) => ({
 				label: e.label,
 				value: 0,
@@ -20685,10 +21155,10 @@ function zi({ data: e, xLabel: t, yLabel: n }) {
 		})]
 	});
 }
-function Bi({ budgets: e, updateBudget: t, addBudget: n, deleteBudget: r, addDetailedBudgets: i }) {
+function na({ budgets: e, updateBudget: t, addBudget: n, deleteBudget: r, addDetailedBudgets: i }) {
 	let [a, o] = (0, _.useState)(!1), s = e.reduce((e, t) => e + t.plan, 0), c = e.reduce((e, t) => e + t.actual, 0);
 	return /* @__PURE__ */ (0, b.jsxs)(b.Fragment, { children: [
-		/* @__PURE__ */ (0, b.jsx)(ui, {
+		/* @__PURE__ */ (0, b.jsx)(Ti, {
 			title: "支出细项底表",
 			meta: a ? `细项参考 ${R(s)} / 已记实际 ${R(c)} / 参考差额 ${R(s - c)}` : `已记实际 ${R(c)} / ${e.length} 个细项`,
 			action: /* @__PURE__ */ (0, b.jsxs)("div", {
@@ -20723,12 +21193,12 @@ function Bi({ budgets: e, updateBudget: t, addBudget: n, deleteBudget: r, addDet
 			children: "投资和应急基金已在上方按月预留，计入月度支出占用与结余；下方仅记实际消费，转入基金不重复记账。周复盘汇总由对应复盘修订。"
 		}),
 		[
-			...ft.slice(0, 2),
+			...pt.slice(0, 2),
 			{
 				id: "investment",
 				name: "投资基金"
 			},
-			...ft.slice(2),
+			...pt.slice(2),
 			{
 				id: "unassigned",
 				name: "待归类（保留原始记录）"
@@ -20739,7 +21209,7 @@ function Bi({ budgets: e, updateBudget: t, addBudget: n, deleteBudget: r, addDet
 				/* @__PURE__ */ (0, b.jsxs)("summary", { children: [
 					n.name,
 					" · ",
-					n.id === "investment" ? "已按月预留" : `${R(e.filter((e) => pt(e) === n.id).reduce((e, t) => e + Math.round(t.actual * 100), 0) / 100)} · ${e.filter((e) => pt(e) === n.id).length} 项`
+					n.id === "investment" ? "已按月预留" : `${R(e.filter((e) => mt(e) === n.id).reduce((e, t) => e + Math.round(t.actual * 100), 0) / 100)} · ${e.filter((e) => mt(e) === n.id).length} 项`
 				] }),
 				n.id === "investment" && /* @__PURE__ */ (0, b.jsx)("p", {
 					className: "spending-detail-note",
@@ -20759,12 +21229,12 @@ function Bi({ budgets: e, updateBudget: t, addBudget: n, deleteBudget: r, addDet
 							/* @__PURE__ */ (0, b.jsx)("th", { children: "必须" }),
 							/* @__PURE__ */ (0, b.jsx)("th", { children: "固定" }),
 							/* @__PURE__ */ (0, b.jsx)("th", { children: "操作" })
-						] }) }), /* @__PURE__ */ (0, b.jsx)("tbody", { children: e.filter((e) => pt(e) === n.id).map((n) => /* @__PURE__ */ (0, b.jsxs)("tr", { children: [
+						] }) }), /* @__PURE__ */ (0, b.jsx)("tbody", { children: e.filter((e) => mt(e) === n.id).map((n) => /* @__PURE__ */ (0, b.jsxs)("tr", { children: [
 							/* @__PURE__ */ (0, b.jsx)("td", { children: n.reviewPeriod ? /* @__PURE__ */ (0, b.jsxs)("span", { children: [n.name, /* @__PURE__ */ (0, b.jsxs)("small", { children: [
 								n.reviewPeriod.start,
 								" 至 ",
 								n.reviewPeriod.end
-							] })] }) : /* @__PURE__ */ (0, b.jsx)(oi, {
+							] })] }) : /* @__PURE__ */ (0, b.jsx)(Si, {
 								ariaLabel: `${n.name} 分类`,
 								value: n.name,
 								onChange: (e) => t(n.id, { name: e })
@@ -20773,22 +21243,22 @@ function Bi({ budgets: e, updateBudget: t, addBudget: n, deleteBudget: r, addDet
 								className: "table-input",
 								disabled: !!n.reviewPeriod,
 								"aria-label": `${n.name} 所属大类`,
-								value: pt(n),
+								value: mt(n),
 								onChange: (e) => t(n.id, { group: e.target.value }),
 								children: [/* @__PURE__ */ (0, b.jsx)("option", {
 									value: "unassigned",
 									children: "待归类"
-								}), ft.map((e) => /* @__PURE__ */ (0, b.jsx)("option", {
+								}), pt.map((e) => /* @__PURE__ */ (0, b.jsx)("option", {
 									value: e.id,
 									children: e.name
 								}, e.id))]
 							}) }),
-							a && /* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)(ai, {
+							a && /* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)(xi, {
 								ariaLabel: `${n.name} 预算`,
 								value: n.plan,
 								onChange: (e) => t(n.id, { plan: e })
 							}) }),
-							/* @__PURE__ */ (0, b.jsx)("td", { children: n.reviewPeriod ? R(n.actual) : /* @__PURE__ */ (0, b.jsx)(ai, {
+							/* @__PURE__ */ (0, b.jsx)("td", { children: n.reviewPeriod ? R(n.actual) : /* @__PURE__ */ (0, b.jsx)(xi, {
 								ariaLabel: `${n.name} 实际`,
 								step: .01,
 								min: -1e8,
@@ -20801,18 +21271,18 @@ function Bi({ budgets: e, updateBudget: t, addBudget: n, deleteBudget: r, addDet
 							}),
 							/* @__PURE__ */ (0, b.jsx)("td", {
 								className: "spending-purpose",
-								children: /* @__PURE__ */ (0, b.jsx)(oi, {
+								children: /* @__PURE__ */ (0, b.jsx)(Si, {
 									ariaLabel: `${n.name} 具体用途`,
 									value: n.note ?? "",
 									onChange: (e) => t(n.id, { note: e })
 								})
 							}),
-							/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)(li, {
+							/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)(Y, {
 								ariaLabel: `${n.name} 必须`,
 								checked: n.required,
 								onChange: (e) => t(n.id, { required: e })
 							}) }),
-							/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)(li, {
+							/* @__PURE__ */ (0, b.jsx)("td", { children: /* @__PURE__ */ (0, b.jsx)(Y, {
 								ariaLabel: `${n.name} 固定`,
 								checked: n.fixed,
 								onChange: (e) => t(n.id, { fixed: e })
@@ -20831,8 +21301,8 @@ function Bi({ budgets: e, updateBudget: t, addBudget: n, deleteBudget: r, addDet
 		}, n.id))
 	] });
 }
-function Vi({ budgets: e, monthLabel: t, allowance: n }) {
-	let r = V(e);
+function ra({ budgets: e, monthLabel: t, allowance: n }) {
+	let r = H(e);
 	return /* @__PURE__ */ (0, b.jsxs)("section", {
 		className: "learning-usage",
 		"aria-label": `${t}学习用途`,
@@ -20874,6 +21344,6 @@ function Vi({ budgets: e, monthLabel: t, allowance: n }) {
 }
 //#endregion
 //#region app/static-entry.tsx
-var Hi = document.getElementById("root");
-Hi && (0, v.createRoot)(Hi).render(/* @__PURE__ */ (0, b.jsx)(_.StrictMode, { children: /* @__PURE__ */ (0, b.jsx)(ei, {}) }));
+var ia = document.getElementById("root");
+ia && (0, v.createRoot)(ia).render(/* @__PURE__ */ (0, b.jsx)(_.StrictMode, { children: /* @__PURE__ */ (0, b.jsx)(gi, {}) }));
 //#endregion

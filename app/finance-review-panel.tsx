@@ -19,6 +19,8 @@ import type {WeeklyNotes} from "./review-note-model";
 import {reviewExpenseMonths} from "./review-ledger-sync";
 import {expenseMonth} from "./expense-period";
 import MonthlyReviewPanel from "./monthly-review-panel";
+import MonthlyModuleComparison from "./monthly-module-comparison";
+import {monthlyModuleReport} from "./monthly-module-model";
 import {goalBalanceSource} from "./goal-sync-model";
 
 function download(name: string, content: string, type: string) {
@@ -78,6 +80,7 @@ export default function FinanceReviewPanel({records, weeklyNotes = {}, onSaveNot
   const [confirmation, setConfirmation] = useState<{message: string; action: () => void} | null>(null);
   const selected = records.find(record => record.id === selectedId) ?? records[0];
   const analysis = selected ? analyzeFinanceReview(selected, records,focusSource.projects) : null;
+  const monthlyModuleBaseline=selected?.monthlyModuleBaseline ?? (analysis?.previous?{start:analysis.previous.start,end:analysis.previous.end,modules:analysis.previous.monthlyModules??{}}:undefined);
   const lastReportUpdate=moduleUpdates.findLastIndex(row=>row.reviewId===selected?.id && !row.module);
   const reportHasPendingModules=moduleUpdates.some((row,index)=>index>lastReportUpdate && row.reviewId===selected?.id && Boolean(row.module));
   const latestCutoff=[dashboardAsOf ?? "",latestWeeklyReview(records)?.end ?? "",...moduleUpdates.filter(row=>row.published).map(row=>row.asOf)].sort().at(-1)!;
@@ -600,10 +603,10 @@ export default function FinanceReviewPanel({records, weeklyNotes = {}, onSaveNot
       <div className="review-toolbar">
         <label className="field"><span>报告期间</span><select aria-label="报告期间" value={selected.id} onChange={event => setSelectedId(event.target.value)}>{records.map(record => <option key={record.id} value={record.id}>{reviewTypeNames[record.type]} · {record.start} 至 {record.end}</option>)}</select></label>
         <div className="data-actions"><button className="secondary-button" type="button" onClick={() => confirmOrRun(hasDraft, "修订会替换当前未保存的输入，是否继续？", () => reviseSelected(selected))}>修订本期</button>
-          <button className="secondary-button" type="button" onClick={() => download(`finance-${selected.type}-${selected.start}.md`,financeReviewReport(selected,records,focusSource.projects),"text/markdown;charset=utf-8")}>下载报告</button>
+          <button className="secondary-button" type="button" onClick={() => download(`finance-${selected.type}-${selected.start}.md`,[financeReviewReport(selected,records,focusSource.projects),selected.monthlyModules?monthlyModuleReport(selected.monthlyModules,monthlyModuleBaseline?.modules??{},selected,monthlyModuleBaseline??selected):""].filter(Boolean).join("\n\n"),"text/markdown;charset=utf-8")}>下载报告</button>
           <button className="secondary-button" type="button" disabled={!backupReady} onClick={onExportBackup}>下载本地完整备份</button></div>
       </div>
-      <p className="review-caption">{analysis.previous ? `对比上期：${analysis.previous.start} 至 ${analysis.previous.end}` : "首次基准，暂无上期对比"}</p>
+      <p className="review-caption">{analysis.previous ? `对比上期：${analysis.previous.start} 至 ${analysis.previous.end}` : monthlyModuleBaseline?"收支暂无已存上期月报；模块按保存时的上账期快照比较。":"首次基准，暂无上期对比"}</p>
       {selected.type === "week" && selected.overallChange && <section aria-label="整体变化说明情况"><h3>整体变化说明情况</h3>
         <p style={{whiteSpace:"pre-wrap",overflowWrap:"anywhere"}}>{selected.overallChange}</p></section>}
       {selected.type==="month"&&<p className="review-caption">{selected.monthStartDay===10 ? "10号账期：每月10日至下月9日" : "自然月报告：沿用原口径"}</p>}
@@ -615,18 +618,18 @@ export default function FinanceReviewPanel({records, weeklyNotes = {}, onSaveNot
         <div><span>本期收支结余</span><strong>{reviewMoney(analysis.totals.surplus)}</strong></div>
         <div><span>期末净资产</span><strong>{reviewMoney(analysis.totals.netWorth)}</strong><small>较上期余额 {change(analysis.netWorthDelta)}</small></div>
       </div>
-      <ReviewInvestmentComparison current={selected} previous={analysis.previous}/>
-      <section className="review-highlights" aria-label="本期关键变化"><h3>本期关键变化</h3>
+      {selected.monthlyModules?<MonthlyModuleComparison current={selected.monthlyModules} previous={monthlyModuleBaseline?.modules??{}} currentRange={selected} previousRange={monthlyModuleBaseline??selected}/>:<ReviewInvestmentComparison current={selected} previous={analysis.previous}/>}
+      {!selected.monthlyModules&&<section className="review-highlights" aria-label="本期关键变化"><h3>本期关键变化</h3>
         {analysis.highlights.map(row=><details key={row.id} className="review-highlight"><summary><span className="review-highlight-title">{row.title}<small>{row.state}</small></span><span>{row.summary}</span></summary>
           {row.details.length ? <ul>{row.details.map((detail,index)=><li key={index}>{detail}</li>)}</ul> : <p className="review-caption">暂无额外明细。</p>}
         </details>)}
-      </section>
+      </section>}
       <h3>下期动作</h3><ul>{analysis.actions.map(action => <li key={action}>{action}</li>)}</ul>
       <details className="review-method"><summary>收支分类明细</summary>
       <div className="table-wrap"><table className="review-table"><thead><tr><th>项目</th><th>本期</th><th>上期</th><th>变化</th><th>本期事项</th></tr></thead>
         <tbody>{analysis.rows.map(row => <tr key={row.id}><th scope="row">{row.name}{row.flow === "transfer" && <small>划拨，不计消费</small>}</th><td>{reviewMoney(row.amount)}</td><td>{row.previous === null ? "无基准" : reviewMoney(row.previous)}</td><td>{change(row.delta)}</td><td>{row.note || "未填写"}</td></tr>)}</tbody>
       </table></div></details>
-      {analysis.accountRows.length > 0 && <details className="review-method" aria-label="账户余额对比"><summary>账户余额对比</summary>
+      {!selected.monthlyModules&&analysis.accountRows.length > 0 && <details className="review-method" aria-label="账户余额对比"><summary>账户余额对比</summary>
         <div className="table-wrap"><table className="review-table"><thead><tr><th>账户</th><th>本期期末</th><th>上期期末</th><th>变化</th><th>计入现金</th><th>本期说明</th></tr></thead>
           <tbody>{analysis.accountRows.map(row => <tr key={row.id}><th scope="row">{row.name}<small>{row.purpose}</small></th><td>{row.current === null ? "未记录" : reviewMoney(row.current)}</td><td>{row.previous === null ? "无基准" : reviewMoney(row.previous)}</td><td>{change(row.delta)}</td><td>{row.included === null ? "未记录" : row.included ? "是" : "否"}</td><td>{row.note || "未填写"}<small>{row.status}</small></td></tr>)}</tbody>
         </table></div></details>}

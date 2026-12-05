@@ -1,9 +1,10 @@
 import {newReviewDraft, parseFinanceReview, reviewCategories, type FinanceReview, type ReviewDraft, type ReviewCategory} from "./finance-review-model";
 import {mergeReviewModule, revisionModules, revisionSpending} from "./review-module-sync";
 import type {ReviewUpdate} from "./review-dashboard-sync";
-import {expenseMonth, expensePeriod} from "./expense-period";
+import {expenseMonth, expensePeriod, shiftExpenseMonth} from "./expense-period";
 import {projectPayments, type PaymentSource} from "./project-payments";
 import {datedReviewSource, type DatedEntry, type LedgerMonth} from "./dated-ledger-model";
+import {monthlyModuleSnapshots} from "./monthly-module-model";
 
 const sum=(values:number[])=>values.reduce((s,n)=>s+Math.round(n*100),0)/100;
 export type SavedWeek=ReviewDraft & {savedAt:string};
@@ -74,14 +75,17 @@ export function monthlyReviewSummary(records:FinanceReview[],updates:ReviewUpdat
     days++;if(weeks.some(w=>w.start<=date&&w.end>=date))coveredDays++;else gaps.push(date);
   }
   const closing=[...weeks].filter(w=>w.end<=end).at(-1);
+  const modules=monthlyModuleSnapshots(records,updates,period.start,end);
   const complete=days>0&&coveredDays===days&&!missing.length;
   let report:FinanceReview|undefined;
   if(complete&&closing&&Object.values(closing.balances).every(n=>n!==null)) {
+    const prior=expensePeriod(shiftExpenseMonth(month,-1));
     report=parseFinanceReview({...newReviewDraft("month",end,10),income,amounts,balances:closing.balances,
       accounts:closing.accounts,investments:closing.investments,goals:closing.goals,
       summary:`由 ${weeks.length} 周记录自动汇总；${period.start} 至 ${end}，已覆盖 ${coveredDays}/${days} 天；余额截至 ${closing.end}。`,
       notes:Object.fromEntries(reviewCategories.map(c=>[c.id,weeks.filter(w=>w.notes[c.id]).map(w=>`${w.start}：${w.notes[c.id]}`).join("；")])),
-      monthlyProjectPaid:paid});
+      monthlyProjectPaid:paid,monthlyModules:modules,
+      monthlyModuleBaseline:{...prior,modules:monthlyModuleSnapshots(records,updates,prior.start,prior.end)}});
   }
-  return {month,start:period.start,end,limit:period.end,weeks,income,amounts,ordinary,projectPaid:paid,spending,surplus,coveredDays,days,gaps,missing,complete,report,closing};
+  return {month,start:period.start,end,limit:period.end,weeks,income,amounts,ordinary,projectPaid:paid,spending,surplus,coveredDays,days,gaps,missing,complete,report,closing,modules};
 }

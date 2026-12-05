@@ -81,6 +81,21 @@
 .monthly-review .review-table th:first-child {min-width:0;width:28%;}
 .monthly-review .review-table td,.monthly-review .review-table thead th:not(:first-child) {text-align:right;}
 .monthly-review .monthly-review-total {background:#f0f8f5;font-weight:600;}
+.monthly-module-block {border-top:3px solid var(--module-accent);margin-top:28px;padding-top:12px;}
+.monthly-module-accounts {--module-accent:#205ec5;}
+.monthly-module-investments {--module-accent:#07866a;}
+.monthly-module-projects {--module-accent:#b87918;}
+.monthly-module-bills {--module-accent:#7051bb;}
+.monthly-module-block header {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+.monthly-module-block header h3 {margin:0;color:var(--module-accent);}
+.monthly-module-block header>span {font-size:13px;color:var(--muted);}
+.monthly-module-dates {display:flex;gap:8px 24px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin:10px 0 4px;}
+.monthly-module-state {color:var(--module-accent);}
+.monthly-module-state.unchanged {color:var(--muted);}
+.monthly-review .monthly-module-detail td {text-align:left;background:var(--soft);font-size:13px;}
+.monthly-module-detail ul {margin:0;padding-left:18px;}
+.monthly-module-detail p {margin:4px 0;white-space:pre-wrap;overflow-wrap:anywhere;}
+.monthly-module-notes {white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.7;}
 @media(max-width:600px){
   .monthly-review .review-table th,.monthly-review .review-table td {padding:10px 5px;font-size:12px;}
 }

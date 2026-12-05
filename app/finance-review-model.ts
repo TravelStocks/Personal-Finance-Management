@@ -87,6 +87,13 @@ export type ReviewFocus = ReviewFocusSource & {
   checks: Record<ReviewFocusKey, boolean>;
   notes: Partial<Record<ReviewFocusKey, string>>;
 };
+export type MonthlyModuleData = {
+  accounts:ReviewAccount[];
+  investments:ReviewInvestments;
+  projects:ReviewFocusSource["projects"];
+  bills:ReviewBill[];
+};
+export type MonthlyModuleSnapshots = {[K in keyof MonthlyModuleData]?:{asOf:string;savedAt:string;data:MonthlyModuleData[K];note:string}};
 export function newReviewFocus(source: ReviewFocusSource): ReviewFocus {
   return {projects: source.projects.map(row => ({...row})), bills: source.bills.map(row => ({...row})),
     assets: source.assets.map(row => ({...row})), debts: source.debts.map(row => ({...row})), holdings: source.holdings,
@@ -120,6 +127,8 @@ export type FinanceReview = {
   amounts: Record<ReviewCategory, number>;
   expenseMonthSplit?: Partial<Record<Exclude<ReviewCategory,"investment"|"emergency">,number>>;
   monthlyProjectPaid?: number;
+  monthlyModules?: MonthlyModuleSnapshots;
+  monthlyModuleBaseline?: {start:string;end:string;modules:MonthlyModuleSnapshots};
   notes: Partial<Record<ReviewCategory, string>>;
   balances: ReviewBalances;
   summary: string;
@@ -310,6 +319,18 @@ export function parseFinanceReview(value: unknown): FinanceReview {
     if(type!=="month")throw new Error("月度项目实付快照仅用于月度复盘。");
     record.monthlyProjectPaid=amount(input.monthlyProjectPaid,"月度项目实付");
   }
+  if(input.monthlyModules!==undefined) {
+    if(type!=="month")throw new Error("月度模块快照仅用于月度复盘。");
+    record.monthlyModules=parseMonthlyModuleSnapshots(input.monthlyModules,start,end);
+  }
+  if(input.monthlyModuleBaseline!==undefined) {
+    if(type!=="month"||monthStartDay!==10)throw new Error("月度模块对比基准仅用于10号账期月报。");
+    const baseline=object(input.monthlyModuleBaseline);
+    const priorEnd=iso(new Date(dateValue(start).getTime()-dayMs));
+    const prior=reviewPeriod("month",priorEnd,10);
+    if(baseline.start!==prior.start||baseline.end!==priorEnd)throw new Error("月度模块基准须为紧邻的上一账期。");
+    record.monthlyModuleBaseline={start:prior.start,end:priorEnd,modules:parseMonthlyModuleSnapshots(baseline.modules,prior.start,priorEnd)};
+  }
   if (input.investments !== undefined) {
     const raw=object(input.investments), ids=new Set<string>();
     if (!Array.isArray(raw.holdings)) throw new Error("投资明细须为列表");
@@ -358,6 +379,36 @@ export function parseFinanceReview(value: unknown): FinanceReview {
     if (!record.ledger) record.incomeLedger = rows;
   }
   return record;
+}
+
+function parseMonthlyModuleSnapshots(value:unknown,start:string,end:string):MonthlyModuleSnapshots {
+  const raw=object(value),result:MonthlyModuleSnapshots={};
+  if(!value||typeof value!=="object"||Array.isArray(value)||Object.keys(raw).some(key=>!["accounts","investments","projects","bills"].includes(key)))throw new Error("月度模块快照格式无效。");
+  for(const scope of Object.keys(raw) as Array<keyof MonthlyModuleData>) {
+    const snapshot=object(raw[scope]);dateValue(snapshot.asOf);
+    const asOf=snapshot.asOf as string,savedAt=snapshot.savedAt;
+    if(asOf<start||asOf>end||typeof savedAt!=="string"||!Number.isFinite(Date.parse(savedAt)))throw new Error("月度模块快照日期不属于该账期。");
+    const meta={asOf,savedAt,note:typeof snapshot.note==="string"?snapshot.note:""};
+    // Validation shells reuse the existing snapshot validators; they are never persisted.
+    const shell={...newReviewDraft("week",asOf),income:0,amounts:Object.fromEntries(reviewCategories.map(c=>[c.id,0])),balances:{cash:0,investments:0,otherAssets:0,debt:0}};
+    if(scope==="accounts") {
+      if(!Array.isArray(snapshot.data))throw new Error("账户快照须为列表");
+      const cash=sum(snapshot.data.map(object).filter(row=>row.included===true).map(row=>Number(row.balance)));
+      const parsed=parseFinanceReview({...shell,accounts:snapshot.data,balances:{...shell.balances,cash}});
+      result.accounts={...meta,data:parsed.accounts!};
+    } else if(scope==="investments") {
+      const data=object(snapshot.data);
+      if(!Array.isArray(data.holdings))throw new Error("投资明细须为列表");
+      const investments=sum(data.holdings.map(object).map(row=>Number(row.value)*Number(row.currency==="USD"?data.fxUsd:row.currency==="HKD"?data.fxHkd:1)));
+      const parsed=parseFinanceReview({...shell,investments:data,balances:{...shell.balances,investments}});
+      result.investments={...meta,data:parsed.investments!};
+    } else {
+      const focus=parseReviewFocus({...newReviewFocus({projects:[],bills:[],assets:[],debts:[],holdings:0}),[scope]:snapshot.data});
+      if(scope==="projects")result.projects={...meta,data:focus.projects};
+      else result.bills={...meta,data:focus.bills};
+    }
+  }
+  return result;
 }
 export function upsertFinanceReview(records: FinanceReview[], record: FinanceReview) {
   return [...records.filter(item => item.id !== record.id), record].sort((a, b) => b.end.localeCompare(a.end) || a.id.localeCompare(b.id));

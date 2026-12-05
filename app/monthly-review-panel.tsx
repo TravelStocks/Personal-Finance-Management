@@ -6,6 +6,7 @@ import {expenseMonth,shiftExpenseMonth} from "./expense-period";
 import {reviewCategories,reviewMoney,type FinanceReview} from "./finance-review-model";
 import type {ReviewUpdate} from "./review-dashboard-sync";
 import type {PaymentSource} from "./project-payments";
+import MonthlyModuleComparison from "./monthly-module-comparison";
 
 export default function MonthlyReviewPanel({records,updates,today,projects,onSave}:{records:FinanceReview[];updates:ReviewUpdate[];today:string;projects:PaymentSource[];onSave:(record:FinanceReview)=>void}) {
   const [month,setMonth]=useState(()=>expenseMonth(today));
@@ -27,6 +28,7 @@ export default function MonthlyReviewPanel({records,updates,today,projects,onSav
     <h3>分类复盘</h3>
     <p className="review-caption">投资和应急净划拨按周复盘截至日归属账期，不计入实际消费。</p>
     <div className="table-wrap"><table className="review-table"><thead><tr><th>分类</th><th>本期实际</th><th>上期实际</th><th>金额变化</th></tr></thead><tbody>{reviewCategories.map(row=><tr key={row.id}><th>{row.name}{row.flow==="transfer"&&<small>净划拨，不计消费</small>}</th><td>{money(current.amounts[row.id])}</td><td>{money(previous.amounts[row.id])}</td><td>{delta(current.amounts[row.id],previous.amounts[row.id])}</td></tr>)}</tbody></table></div>
+    <MonthlyModuleComparison current={current.modules} previous={previous.modules} currentRange={current} previousRange={previous}/>
     <h3>本账期周复盘</h3>
     {current.weeks.length?current.weeks.map(week=><details className="review-method" key={week.start}><summary>{week.start} 至 {week.end}</summary><p>{week.overallChange||week.summary||"未填写整体变化说明"}</p>{reviewCategories.filter(c=>week.notes[c.id]).map(c=><p key={c.id}><strong>{c.name}：</strong>{week.notes[c.id]}</p>)}</details>):<p className="muted">本账期尚无已保存的周复盘。</p>}
     {current.closing&&<p className="review-caption">期末余额取最近已保存周记录：{current.closing.end}，不累加各周余额。</p>}

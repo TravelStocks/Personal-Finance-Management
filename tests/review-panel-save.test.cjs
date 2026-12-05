@@ -33,6 +33,7 @@ function harness(fail=false,today='2026-10-29') {
     if(name==='./use-finance-today')return {useFinanceToday:()=>today};
     if(name==='./dated-ledger-editor')return {default:()=>null};
     if(name==='./monthly-review-panel')return {default:()=>null};
+    if(name==='./monthly-module-comparison')return {default:()=>null};
     if(name==='./finance-review-model')return {...m,reviewToday:()=>today};
     if(name.startsWith('./'))return loadModel(name.slice(2));
     return require(name);
