@@ -16,6 +16,8 @@ import "./dated-ledger.css";
 import {mergeReviewModule, normalizeReviewModule, restoreReviewModules, revisionModules, revisionSpending, reviewModuleLabels, reviewModuleSignature, sameWeeklySpending, weeklySpendingSource, type ReviewModule, type ReviewModulePatch} from "./review-module-sync";
 import {advanceDashboardSource, changedDashboardScopes, dashboardScopes, dashboardSourceSignature, type DashboardScope, type DashboardState, type ReviewUpdate} from "./review-dashboard-sync";
 import type {WeeklyNotes} from "./review-note-model";
+import {reviewExpenseMonths} from "./review-ledger-sync";
+import {expenseMonth} from "./expense-period";
 import {goalBalanceSource} from "./goal-sync-model";
 
 function download(name: string, content: string, type: string) {
@@ -512,7 +514,7 @@ export default function FinanceReviewPanel({records, weeklyNotes = {}, onSaveNot
           if(!event.target.value)return;
           const v=spendingVersions[Number(event.target.value)];
           confirmOrRun(true,"仅替换这张表的金额和备注，提交前不会改账。",()=>{
-            setDraft(current=>({...current,amounts:{...v.amounts},notes:{...v.notes},ledger:undefined}));
+            setDraft(current=>({...current,amounts:{...v.amounts},notes:{...v.notes},expenseMonthSplit:v.expenseMonthSplit,ledger:undefined}));
             setLedgerLinked(false);setLedgerConfirmed(false);
           });
         }}><option value="">选择历史版本</option>{spendingVersions.map((v,i)=><option key={i} value={String(i)}>{v.label} · {new Date(v.savedAt).toLocaleString("zh-CN")} · 消费 {reviewMoney(reviewCategories.reduce((s,c)=>s+(c.flow==="expense"?Math.round(v.amounts[c.id]*100):0),0)/100)}</option>)}</select></label>}</div>}
@@ -528,6 +530,18 @@ export default function FinanceReviewPanel({records, weeklyNotes = {}, onSaveNot
         <div className="table-wrap"><table className="review-table"><thead><tr><th>消费分类</th><th>本周账本（含周汇总）</th><th>本次修订</th></tr></thead><tbody>{reviewCategories.filter(row=>row.flow==="expense").map(row=><tr key={row.id}><th>{row.name}</th><td>{reviewMoney(currentSpending.filter(item=>item.group===row.id).reduce((n,item)=>n+Math.round(item.amount*100),0)/100)}</td><td>{draft.amounts[row.id]===null?"待填":reviewMoney(draft.amounts[row.id]!)}</td></tr>)}</tbody></table></div>
         <p>核对后保留上方填写的金额和备注，不会立即写入账本。</p>
         <button className="secondary-button" type="button" onClick={()=>{setDraftModules(base=>({...base,spending:moduleSignatures.spending}));setStatus("已核对本周账本，请保存支出。");}}>已核对，保留本次修订</button></div>}
+      {draft.type==="week" && <p className="review-caption">支出账期：{expenseMonth(draft.start)===expenseMonth(draft.end) ? expenseMonth(draft.end) : `${expenseMonth(draft.start)} / ${expenseMonth(draft.end)}`} · 每月10日至次月9日，10日前归上月</p>}
+      {draft.type==="week" && expenseMonth(draft.start)!==expenseMonth(draft.end) && <section aria-label="跨账期支出归属" className="review-cross-month">
+        <h3>跨账期支出归属</h3>
+        <div className="table-wrap"><table className="review-table"><thead><tr><th>项目</th><th>{expenseMonth(draft.start)} 账期（10日前）</th><th>{expenseMonth(draft.end)} 账期（10日起）</th></tr></thead>
+          <tbody>{reviewExpenseMonths(draft,ledgerSource.rows).map(row=><tr key={row.group}><th>{row.name}</th>
+            <td><input type="number" step="0.01" aria-label={`${row.name}${expenseMonth(draft.start)}实际支出`} value={row.first ?? ""} readOnly={boundLedger&&(!revision||ledgerLinked)} placeholder="待填写" onChange={event=>{
+              const split={...draft.expenseMonthSplit};
+              if(event.target.value==="") delete split[row.group];else split[row.group]=Number(event.target.value);
+              setDraft({...draft,expenseMonthSplit:split,...(revision && draft.ledger ? {ledger:undefined,incomeLedger:draft.ledger.filter(item=>item.flow==="income")} : {})});
+            }}/></td><td><output aria-label={`${row.name}${expenseMonth(draft.end)}实际支出`}>{row.last===undefined ? "待确认" : reviewMoney(row.last)}</output></td></tr>)}</tbody>
+        </table></div>
+      </section>}
       <div className="data-actions">{moduleButton("spending")}</div></section>
       <ReviewInvestmentsEditor value={draft.investments} onChange={updateInvestments} confirmed={investmentsConfirmed} onConfirm={setInvestmentsConfirmed} onOpen={()=>onOpenModule("investment")} saveAction={moduleButton("investments")}/>
       <ReviewFocusChecklist focus={draft.focus} asOf={draft.end} live={followsSource} onChange={focus=>{

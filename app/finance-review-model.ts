@@ -1,4 +1,5 @@
 import {projectPayments, type PaymentSource} from "./project-payments";
+import {expenseMonth} from "./expense-period";
 
 export const reviewCategories = [
   {id: "rent", name: "房租", flow: "expense"},
@@ -117,6 +118,7 @@ export type FinanceReview = {
   savedAt: string;
   income: number;
   amounts: Record<ReviewCategory, number>;
+  expenseMonthSplit?: Partial<Record<Exclude<ReviewCategory,"investment"|"emergency">,number>>;
   notes: Partial<Record<ReviewCategory, string>>;
   balances: ReviewBalances;
   summary: string;
@@ -297,6 +299,12 @@ export function parseFinanceReview(value: unknown): FinanceReview {
     summary: typeof input.summary === "string" ? input.summary : "", ...(budget ? {budget} : {}), ...(accounts ? {accounts} : {}),
     ...(type === "week" && typeof input.overallChange === "string" && input.overallChange.trim() ? {overallChange: input.overallChange} : {}),
     ...(input.focus === undefined ? {} : {focus: parseReviewFocus(input.focus)})};
+  if (input.expenseMonthSplit !== undefined) {
+    if(type!=="week" || expenseMonth(start)===expenseMonth(end)) throw new Error("支出月份归属仅用于跨10日账期的周复盘。");
+    const split=object(input.expenseMonthSplit);
+    if(Object.keys(split).some(key=>!reviewCategories.some(row=>row.flow==="expense" && row.id===key))) throw new Error("跨月支出分类无效。");
+    record.expenseMonthSplit=Object.fromEntries(Object.entries(split).map(([key,value])=>[key,amount(value,`${key}跨月归属金额`)]));
+  }
   if (input.investments !== undefined) {
     const raw=object(input.investments), ids=new Set<string>();
     if (!Array.isArray(raw.holdings)) throw new Error("投资明细须为列表");
@@ -336,6 +344,7 @@ export function parseFinanceReview(value: unknown): FinanceReview {
   if (input.ledger !== undefined) {
     record.ledger = parseLedger(input.ledger);
     if (sum(record.ledger.filter(row=>row.group==="income").map(row=>row.amount))!==record.income || reviewCategories.filter(row=>row.flow==="expense").some(category=>sum(record.ledger!.filter(row=>row.group===category.id).map(row=>row.amount))!==record.amounts[category.id])) throw new Error("复盘收支与日期明细不一致，请重新带入或改为手填");
+    if(Object.entries(record.expenseMonthSplit ?? {}).some(([group,value])=>sum(record.ledger!.filter(row=>row.group===group && expenseMonth(row.date)===expenseMonth(start)).map(row=>row.amount))!==value)) throw new Error("账期归属与日期明细不一致，请重新带入或改为手填。");
   }
   if (input.incomeLedger !== undefined) {
     const rows = parseLedger(input.incomeLedger);

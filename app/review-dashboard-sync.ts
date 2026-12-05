@@ -1,6 +1,7 @@
 import {newReviewDraft, parseFinanceReview, reviewInvestmentTotal, reviewToday, type FinanceReview, type ReviewHolding} from "./finance-review-model";
 import {mergeReviewModule, normalizeReviewModule, revisionModules, reviewModuleLabels, reviewModuleSignature, sameWeeklySpending, type ReviewModule, type ReviewModulePatch} from "./review-module-sync";
 import {syncWeeklyReview} from "./review-ledger-sync";
+import {expenseMonth} from "./expense-period";
 import type {DatedEntry, LedgerMonth} from "./dated-ledger-model";
 import {addParentSupport, mergeManualGoals, type GoalBalance} from "./goal-sync-model";
 
@@ -83,7 +84,7 @@ export function commitReviewUpdate<T extends DashboardState>(state:T, records:Fi
     const entries=state.datedEntries ?? [];
     const datedIncome=entries.filter(row=>row.flow==="income" && row.date>=record.start && row.date<=record.end).reduce((sum,row)=>sum+Math.round(row.amount*100),0)/100;
     if((!request.revision.module || request.revision.module==="income") && record.income!==baseline.income && record.income!==datedIncome)throw new Error("修订收入请先核对原周的到账明细，再保存收入。");
-    if(JSON.stringify(record.amounts)!==JSON.stringify(prior.amounts) || JSON.stringify(record.notes)!==JSON.stringify(prior.notes)) {
+    if(JSON.stringify(record.amounts)!==JSON.stringify(prior.amounts) || JSON.stringify(record.notes)!==JSON.stringify(prior.notes) || JSON.stringify(record.expenseMonthSplit)!==JSON.stringify(prior.expenseMonthSplit)) {
       if(!sameWeeklySpending(spending,reviewModuleSignature(state,"spending"),record.start,record.end)) throw new Error("本周支出账本有变化，请核对后再提交修订。");
       // Older reports may contain hand-entered income; an expense correction doesn't rebook that income.
       next.monthlyRecords=syncWeeklyReview(state.monthlyRecords,entries,{...record,income:datedIncome});
@@ -127,7 +128,7 @@ export function commitReviewUpdate<T extends DashboardState>(state:T, records:Fi
     sameIds(state.reminders,focus.bills,"账单");sameIds(state.fundBuckets,focus.projects,"大花费项目");sameIds(state.goals,record.goals,"目标");
     if(total(focus.assets)!==record.balances.otherAssets || total(focus.debts)!==record.balances.debt || focus.holdings!==reviewInvestmentTotal(record.investments)) throw new Error("资产负债合计与明细不一致，请重新核对。");
     next={...next,
-      monthlyRecords:syncWeeklyReview(state.monthlyRecords,state.datedEntries ?? [],record),selectedMonth:record.end.slice(0,7),
+      monthlyRecords:syncWeeklyReview(state.monthlyRecords,state.datedEntries ?? [],record),selectedMonth:expenseMonth(record.end),
       accounts:state.accounts.map(row=>{
         const update=record.accounts!.find(item=>item.id===row.id)!;
         return {...row,balance:update.balance,includedInPersonal:update.included};

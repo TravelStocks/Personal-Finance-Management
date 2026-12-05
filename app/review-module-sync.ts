@@ -1,11 +1,12 @@
 import {newReviewDraft, newReviewFocus, parseFinanceReview, reviewAccountCash, reviewCategories, reviewInvestmentTotal, reviewPeriod, reviewToday, type FinanceReview, type ReviewDraft, type ReviewFocus} from "./finance-review-model";
 import type {DashboardState, ReviewUpdate} from "./review-dashboard-sync";
 import {syncWeeklyReview} from "./review-ledger-sync";
+import {expenseMonth} from "./expense-period";
 import {addParentSupport, mergeManualGoals, syncAccountGoals} from "./goal-sync-model";
 
 export const reviewModuleLabels = {income:"收入",spending:"支出",accounts:"账户余额",investments:"投资账户",projects:"大花费项目",bills:"账单与订阅",balance:"资产负债",goals:"目标余额"} as const;
 export type ReviewModule = keyof typeof reviewModuleLabels;
-export type ReviewModulePatch = Partial<Pick<ReviewDraft,"income"|"incomeLedger"|"amounts"|"notes"|"accounts"|"investments"|"goals">> & {focus?:Partial<ReviewFocus>};
+export type ReviewModulePatch = Partial<Pick<ReviewDraft,"income"|"incomeLedger"|"amounts"|"expenseMonthSplit"|"notes"|"accounts"|"investments"|"goals">> & {focus?:Partial<ReviewFocus>};
 const total=(rows:Array<{amount:number}>)=>rows.reduce((sum,row)=>sum+Math.round(row.amount*100),0)/100;
 
 export function mergeReviewModule(draft:ReviewDraft, patch:ReviewModulePatch):ReviewDraft {
@@ -29,7 +30,7 @@ export function normalizeReviewModule(draft:ReviewDraft, module:ReviewModule):Re
     balances:{cash:0,investments:0,otherAssets:0,debt:0}};
   let patch:ReviewModulePatch;
   if(module==="income") patch={income:draft.income,...(draft.incomeLedger?{incomeLedger:draft.incomeLedger}:{})};
-  else if(module==="spending") patch={amounts:draft.amounts,notes:draft.notes};
+  else if(module==="spending") patch={amounts:draft.amounts,notes:draft.notes,expenseMonthSplit:draft.expenseMonthSplit};
   else if(module==="accounts") {
     if(!draft.accounts) throw new Error("请带入账户余额明细。");
     patch={accounts:draft.accounts};
@@ -50,7 +51,7 @@ export function normalizeReviewModule(draft:ReviewDraft, module:ReviewModule):Re
   }
   const parsed=parseFinanceReview(mergeReviewModule(shell,patch));
   if(module==="income") return {income:parsed.income,...(parsed.incomeLedger?{incomeLedger:parsed.incomeLedger}:{})};
-  if(module==="spending") return {amounts:parsed.amounts,notes:parsed.notes};
+  if(module==="spending") return {amounts:parsed.amounts,notes:parsed.notes,expenseMonthSplit:parsed.expenseMonthSplit};
   if(module==="accounts") return {accounts:parsed.accounts};
   if(module==="investments") return {investments:parsed.investments};
   if(module==="goals") return {goals:parsed.goals};
@@ -88,11 +89,11 @@ export function sameWeeklySpending(base:string,current:string,start:string,end:s
 
 // Report-only saves do not write the spending ledger. Keep explicit zeroes from actual spending saves.
 export function revisionSpending(record:FinanceReview,updates:ReviewUpdate[],signature:string) {
-  type Values=Pick<FinanceReview,"amounts"|"notes">;
+  type Values=Pick<FinanceReview,"amounts"|"notes"|"expenseMonthSplit">;
   const versions:Array<Values & {savedAt:string;label:string}>=[];
   const add=(value:Values,savedAt:string,label:string)=>{
-    if(!versions.some(v=>reviewCategories.every(({id})=>v.amounts[id]===value.amounts[id] && (v.notes[id]??"")===(value.notes[id]??""))))
-      versions.push({amounts:{...value.amounts},notes:{...value.notes},savedAt,label});
+    if(!versions.some(v=>JSON.stringify(v.expenseMonthSplit)===JSON.stringify(value.expenseMonthSplit) && reviewCategories.every(({id})=>v.amounts[id]===value.amounts[id] && (v.notes[id]??"")===(value.notes[id]??""))))
+      versions.push({amounts:{...value.amounts},notes:{...value.notes},expenseMonthSplit:value.expenseMonthSplit,savedAt,label});
   };
   let written:Values|undefined;
   for(const u of [...updates].reverse()){
@@ -102,12 +103,12 @@ export function revisionSpending(record:FinanceReview,updates:ReviewUpdate[],sig
     const value=u.module==="spending" && u.moduleDraft?.amounts ? u.moduleDraft as Values : !u.module ? after : undefined;
     if(value){
       add(value,u.savedAt,u.module?"单独保存的支出":"整期记录");
-      if(!written && u.published && (!u.revisedWeek || !before || reviewCategories.some(({id})=>before.amounts[id]!==value.amounts[id] || before.notes[id]!==value.notes[id]))) written=value;
+      if(!written && u.published && (!u.revisedWeek || !before || JSON.stringify(before.expenseMonthSplit)!==JSON.stringify(value.expenseMonthSplit) || reviewCategories.some(({id})=>before.amounts[id]!==value.amounts[id] || before.notes[id]!==value.notes[id]))) written=value;
     }
     if(before) add(before,before.savedAt,"修订前记录");
   }
   add(record,record.savedAt,"原周报告");
-  const initial={amounts:{...(written??record).amounts},notes:{...(written??record).notes}};
+  const initial={amounts:{...(written??record).amounts},notes:{...(written??record).notes},expenseMonthSplit:(written??record).expenseMonthSplit};
   if(!written){
     const rows=(weeklySpendingSource(signature,record.start,record.end)??[]).filter(r=>!r.date.includes("/") || r.category===record.id && r.date===record.start+"/"+record.end);
     for(const {id,flow} of reviewCategories){
@@ -187,11 +188,11 @@ export function commitReviewModule<T extends DashboardState>(state:T,draft:Revie
     if(module==="income") {
       if(income!==patch.income) throw new Error("收入合计与到账明细不一致，请先保存带日期的工资和其他收入，或带入本期收入。");
     } else {
-      const valid={...newReviewDraft("week",draft.end),income,amounts:patch.amounts!,notes:patch.notes!,balances:{cash:0,investments:0,otherAssets:0,debt:0}};
+      const valid={...newReviewDraft("week",draft.end),income,amounts:patch.amounts!,notes:patch.notes!,expenseMonthSplit:patch.expenseMonthSplit,balances:{cash:0,investments:0,otherAssets:0,debt:0}};
       next.monthlyRecords=syncWeeklyReview(state.monthlyRecords,state.datedEntries ?? [],parseFinanceReview(valid));
       next.goals=addParentSupport(state.goals,`week:${draft.start}`,patch.amounts!.parents!);
     }
-    next.selectedMonth=draft.end.slice(0,7);
+    next.selectedMonth=module==="spending" ? expenseMonth(draft.end) : draft.end.slice(0,7);
   }
   if(module==="accounts" || module==="spending" || module==="goals") next.goals=syncAccountGoals(next.goals,next.accounts);
   const snapshot=(data:DashboardState)=>{const copy={...data};delete copy.reviewUpdates;return structuredClone(copy);};

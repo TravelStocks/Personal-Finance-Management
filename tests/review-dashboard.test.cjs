@@ -22,6 +22,21 @@ function record(s=state(),end='2026-10-28'){
 }
 const commit=(s,r,publish=true)=>d.commitReviewUpdate(s,m.upsertFinanceReview(s.financeReviews??[],r),{record:r,publish,sourceSignature:d.dashboardSourceSignature(s)},'2026-10-29T01:00:00Z','2026-10-29');
 
+test('historical split-only revision updates both months, retains newer balances and round-trips full history',()=>{
+  const s=state();s.monthlyRecords=['2026-11','2026-12'].map(id=>({...s.monthlyRecords[0],id}));
+  const r={...record(s,'2026-12-12'),expenseMonthSplit:{daily:25}};
+  const first=d.commitReviewUpdate(s,[r],{record:r,publish:true,sourceSignature:d.dashboardSourceSignature(s)},'2026-12-12T01:00:00Z','2026-12-12');
+  first.dashboardAsOf='2026-12-19';first.accounts[0].balance=9999;
+  const module=loadModel('review-module-sync');
+  const original=first.financeReviews[0],revision={...original,expenseMonthSplit:{daily:20}};
+  const next=d.commitReviewUpdate(first,[revision],{record:revision,publish:true,revision:{original,spending:module.reviewModuleSignature(first,'spending')}},'2026-12-19T01:00:00Z','2026-12-19');
+  assert.deepEqual(next.monthlyRecords.map(month=>month.budgets.reduce((s,r)=>s+r.actual,0)),[20,80]);
+  assert.equal(next.accounts[0].balance,9999);assert.equal(next.dashboardAsOf,'2026-12-19');
+  assert.deepEqual(next.reviewUpdates.at(-1).before.financeReviews[0].expenseMonthSplit,{daily:25});
+  const restored=d.parseReviewUpdates(JSON.parse(JSON.stringify(next.reviewUpdates)));
+  assert.deepEqual(restored.at(-1).after.financeReviews[0].expenseMonthSplit,{daily:20});
+});
+
 test('latest completed week updates every actual module, preserves plans, and keeps before/after snapshots',()=>{
   const s=state(),before=structuredClone(s),r=record(s),next=commit(s,r);
   assert.deepEqual(s,before);
@@ -98,7 +113,8 @@ test('partial, stale, inconsistent or undated cross-month updates fail before an
   assert.throws(()=>commit(s,{...r,balances:{...r.balances,debt:10}}),/不一致/);
   assert.throws(()=>d.commitReviewUpdate(s,[r],{record:r,publish:true,sourceSignature:'stale'},undefined,'2026-10-29'),/已变化/);
   const cross=record(s,'2026-11-01');
-  assert.throws(()=>d.commitReviewUpdate(s,[cross],{record:cross,publish:true,sourceSignature:d.dashboardSourceSignature(s)},undefined,'2026-11-02'),/跨自然月/);
+  const saved=d.commitReviewUpdate(s,[cross],{record:cross,publish:true,sourceSignature:d.dashboardSourceSignature(s)},undefined,'2026-11-02');
+  assert.equal(saved.selectedMonth,'2026-10');assert.equal(saved.monthlyRecords[0].budgets.reduce((sum,row)=>sum+row.actual,0),100);
   assert.deepEqual(s,before);
 });
 test('investment snapshots validate IDs, zero values and conversion; report and comparisons remain per-account',()=>{

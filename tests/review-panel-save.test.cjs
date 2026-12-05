@@ -12,11 +12,12 @@ const compiled=ts.transpileModule(fs.readFileSync(path.join(__dirname,'../app/fi
   compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,jsx:ts.JsxEmit.ReactJSX}
 }).outputText;
 
-function harness(fail=false) {
+function harness(fail=false,today='2026-10-29') {
   let state={accounts:[{id:'bank',name:'Test bank',type:'bank',purpose:'daily',balance:100}],
     holdings:[{id:'broker',name:'Test broker',market:'A股',currency:'CNY',cost:100,value:200}],fxUsd:7,fxHkd:1,
     balanceAssets:[],liabilities:[],reminders:[],fundBuckets:[],goals:[],
     monthlyRecords:[{id:'2026-10',salary:0,otherIncome:0,stockIncome:0,budgets:[]}],datedEntries:[],financeReviews:[]};
+  if(today!=='2026-10-29')state.monthlyRecords=[...new Set([loadModel('expense-period').expenseMonth(m.reviewPeriod('week',today).start),today.slice(0,7)])].map(id=>({id,salary:0,otherIncome:0,stockIncome:0,budgets:[]}));
   const slots=[];let cursor=0,dirty=false,tree,props;
   const react={...require('react'),useState:initial=>{
     const i=cursor++;if(!(i in slots))slots[i]=typeof initial==='function'?initial():initial;
@@ -29,9 +30,9 @@ function harness(fail=false) {
     if(name.endsWith('.css'))return {};
     if(name==='./finance-review-focus')return {default:focusComponent};
     if(name==='./review-investments')return {ReviewInvestmentsEditor:investmentComponent,ReviewInvestmentComparison:()=>null};
-    if(name==='./use-finance-today')return {useFinanceToday:()=> '2026-10-29'};
+    if(name==='./use-finance-today')return {useFinanceToday:()=>today};
     if(name==='./dated-ledger-editor')return {default:()=>null};
-    if(name==='./finance-review-model')return {...m,reviewToday:()=> '2026-10-29'};
+    if(name==='./finance-review-model')return {...m,reviewToday:()=>today};
     if(name.startsWith('./'))return loadModel(name.slice(2));
     return require(name);
   });
@@ -43,7 +44,7 @@ function harness(fail=false) {
     moduleUpdates:state.reviewUpdates ?? [],moduleSignatures:Object.fromEntries(Object.keys(modules.reviewModuleLabels).map(key=>[key,modules.reviewModuleSignature(state,key)])),
     onSaveModule:(draft,module,signature)=>{
       if(fail)throw new Error('Storage quota exceeded');
-      const result=modules.commitReviewModule(state,draft,module,signature,'2026-10-29T01:00:00Z','2026-10-29');state=result.data;
+      const result=modules.commitReviewModule(state,draft,module,signature,today+'T01:00:00Z',today);state=result.data;
       return {patch:result.patch,moduleSignature:modules.reviewModuleSignature(state,module),sourceSignature:d.dashboardSourceSignature(state)};
     },
     investments:{holdings:state.holdings,fxUsd:7,fxHkd:1},goals:state.goals,dashboardAsOf:state.dashboardAsOf,
@@ -51,7 +52,7 @@ function harness(fail=false) {
     ledgerMonths:state.monthlyRecords,datedEntries:[],onSaveIncome:()=>{},onDeleteIncome:()=>{},onOpenModule:()=>{},
     onChange:(records,request)=>{
       if(fail)throw new Error('Storage quota exceeded');
-      state=d.commitReviewUpdate(state,records,request,'2026-10-29T01:00:00Z','2026-10-29');
+      state=d.commitReviewUpdate(state,records,request,today+'T01:00:00Z',today);
       return {sourceSignature:d.dashboardSourceSignature(state),record:records.find(row=>row.id===request?.record?.id),moduleSignatures:Object.fromEntries(Object.keys(modules.reviewModuleLabels).map(key=>[key,modules.reviewModuleSignature(state,key)]))};
     }};}
   function render(){let count=0;do{dirty=false;cursor=0;tree=exported.default(props);assert.ok(++count<10);}while(dirty);return tree;}
@@ -77,6 +78,39 @@ function harness(fail=false) {
   updateProps();render();
   return {prepare,submit,button,input,find,state:()=>state,refresh:()=>{updateProps();render();},reopen:()=>{slots.length=0;state=JSON.parse(JSON.stringify(state));updateProps();render();}};
 }
+
+test('cross-month spending retains inputs on missing allocation, saves both months, and restores split on revision',()=>{
+  const h=harness(false,'2026-12-12');h.prepare();h.input('日常使用本期金额','100');h.input('日常使用本期事项','Cross-month purchase');
+  const before=structuredClone(h.state());h.button('保存并更新支出');
+  assert.deepEqual(h.state(),before);
+  assert.equal(h.find(n=>n.props?.['aria-label']==='日常使用本期金额').props.value,100);
+  h.input('日常使用2026-11实际支出','25');
+  assert.equal(h.find(n=>n.props?.['aria-label']==='日常使用2026-12实际支出').props.children,'¥75.00');
+  h.button('保存并更新支出');h.refresh();
+  const totals=()=>h.state().monthlyRecords.map(month=>month.budgets.reduce((s,b)=>s+b.actual,0));
+  assert.deepEqual(totals(),[25,75]);
+  h.reopen();assert.equal(h.find(n=>n.props?.['aria-label']==='日常使用2026-11实际支出').props.value,25);
+  h.prepare();h.input('日常使用本期金额','100');h.submit();h.refresh();
+  assert.deepEqual(totals(),[25,75]);
+  assert.deepEqual(h.state().financeReviews[0].expenseMonthSplit,{daily:25});
+  h.button('修订本期');h.button('确认');
+  assert.equal(h.find(n=>n.props?.['aria-label']==='日常使用2026-11实际支出').props.value,25);
+  h.input('日常使用2026-11实际支出','20');h.button('保存并更新支出');h.refresh();
+  assert.deepEqual(totals(),[20,80]);
+  assert.deepEqual(h.state().reviewUpdates.at(-1).moduleDraft.expenseMonthSplit,{daily:20});
+  h.submit();h.button('确认');h.refresh();
+  assert.deepEqual(h.state().financeReviews[0].expenseMonthSplit,{daily:20});
+});
+
+test('this week saves directly into November with no split input and preserves weekly dates',()=>{
+  const h=harness(false,'2026-12-05');h.prepare();h.input('日常使用本期金额','100');
+  h.button('保存并更新支出');h.refresh();
+  assert.deepEqual(h.state().monthlyRecords.map(month=>month.budgets.reduce((s,b)=>s+b.actual,0)),[100,0]);
+  assert.equal(h.state().selectedMonth,'2026-11');
+  h.submit();h.refresh();
+  assert.equal(h.state().financeReviews[0].start,'2026-11-30');assert.equal(h.state().financeReviews[0].end,'2026-12-05');
+  assert.deepEqual(h.state().monthlyRecords.map(month=>month.budgets.reduce((s,b)=>s+b.actual,0)),[100,0]);
+});
 
 test('project refresh imports current targets, actuals and deadlines without writing or losing other draft fields',()=>{
   const h=harness();h.prepare();

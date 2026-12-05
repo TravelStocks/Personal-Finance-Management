@@ -61,3 +61,17 @@
 @media(max-width:600px){.review-focus-check {grid-template-columns:minmax(0,1fr) 80px;gap:8px;}.review-highlight summary {grid-template-columns:1fr;gap:6px;}.review-highlight-title small {display:inline;margin-left:10px;}}
 @media(max-width:1000px){.review-metrics,.review-fields.balances {grid-template-columns:repeat(2,minmax(0,1fr));}}
 @media(max-width:600px){.review-fields {grid-template-columns:1fr;}.review-toolbar>.field {width:100%;}.review-metrics strong {font-size:20px;}}
+.review-cross-month {
+  margin: 16px 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.review-cross-month h3 {
+  font-size: 16px;
+}
+
+.review-cross-month input {
+  max-width: 180px;
+  width: 100%;
+}
