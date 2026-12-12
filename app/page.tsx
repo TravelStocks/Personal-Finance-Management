@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useEffectEvent, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import {SureSidebar, SureHeader, SurePageHeading} from "./sure-shell";
+import {WalletCards, Landmark, ArrowRight} from "lucide-react";
 import { initialMonthlyCashPlan, normalizeMonthlyCashPlan, type MonthlyCashPlan } from "./monthly-cash-plan";
 import AnnualBudgetPlanner, {AnnualBudgetAllocationTable} from "./annual-budget-plan";
 import { calculateAnnualBudgetPlan, calculateCashflowScenario, initialAnnualBudgetPlan, normalizeAnnualBudgetPlan, type AnnualBudgetPlan } from "./annual-budget-model";
@@ -26,6 +28,9 @@ import {commitReviewUpdate, dashboardSourceSignature, parseReviewUpdates, type R
 import {commitReviewModule, reviewModuleLabels, reviewModuleSignature, type ReviewModule} from "./review-module-sync";
 import {goalKind, goalBalanceSource, syncAccountGoals, parseParentReviewAmounts} from "./goal-sync-model";
 import {changeDatedEntry, parseDatedEntries, preserveDatedSalaries, type DatedEntry, type EntryMode} from "./dated-ledger-model";
+import StatementImportPanel from "./statement-import-panel";
+import {commitStatementImport, importedWeekFlows, parseImportState} from "./statement-import-model";
+import {emptyImportState, type ImportState} from "./statement-import-types";
 import {parseFinanceReviews, rollPaidReminder, reviewDayDistance, reviewDeadlineLabel, reviewMoney, reviewToday, reviewInvestmentTotal, type FinanceReview} from "./finance-review-model";
 import {useFinanceToday} from "./use-finance-today";
 import {financeBackupSignature, financeDataOnly, financeSaveConflict, hasPendingFinanceSave, latestMonthlyArchiveVersions, localFinanceBackupFile, markFinanceCloudSaved, writeLocalFinanceData} from "./finance-save-model";
@@ -35,6 +40,7 @@ import {addSpendingDetailPresets, getSpendingGroup, nextMonthSpendingRows, spend
 type Period = "周" | "月" | "季" | "年";
 type Tone = "blue" | "green" | "amber" | "red" | "violet";
 type ModuleId =
+  | "statementImport"
   | "income"
   | "spending"
   | "cashflow"
@@ -182,6 +188,7 @@ type ReportRow = {
 };
 
 type PersistedFinanceData = {
+  statementImports?: ImportState;
   reviewUpdates?: ReviewUpdate[];
   dashboardAsOf?: string;
   salarySettingsVersion?: number;
@@ -328,7 +335,7 @@ type ScatterPoint = {
 
 type GoalKind = "travel" | "learning" | "parent" | "partner" | "emergency" | "other";
 
-const palette = ["#1f5fbf", "#07835f", "#b7791f", "#6852bd", "#c53030", "#2b6cb0", "#0f766e", "#805ad5"];
+const palette = ["#4263d5", "#098968", "#c58a28", "#8a64c5", "#d44e52", "#4598ae", "#248a82", "#ac6b9a"];
 
 const initialAccounts: Account[] = [
   { id: "icbc2616", name: "工行 2616", type: "银行卡", balance: 1479.79, purpose: "工资主账户", liquid: true },
@@ -506,6 +513,7 @@ const financeCloudPassphraseKey = "personal-finance-management-cloud-passphrase-
 const cloudSyncFileName = "personal-finance-management-sync.json";
 
 const moduleList: Array<{ id: ModuleId; title: string; desc: string }> = [
+  { id: "statementImport", title: "每周流水导入", desc: "账户流水核对与本地导入记录" },
   { id: "income", title: "收入", desc: "税后工资、实际到账、炒股月结算记录" },
   { id: "spending", title: "支出", desc: "实际花费、必要支出、可取消支出" },
   { id: "cashflow", title: "现金流预测", desc: "当前预算与可自由动用现金" },
@@ -521,7 +529,7 @@ const moduleList: Array<{ id: ModuleId; title: string; desc: string }> = [
   { id: "periodReview", title: "周期复盘", desc: "九类数据更新、周月季度对比和下期动作" },
   { id: "weeklyChanges", title: "每周整体变化说明", desc: "按周回看财务变化、原因和下周安排" },
   { id: "monthlyArchive", title: "月度存档", desc: "保存每月收入、支出、账户余额和净资产变化" },
-  { id: "cloudSync", title: "云同步", desc: "用加密 GitHub Gist 跨电脑保存和恢复数据" },
+  { id: "cloudSync", title: "备份与云同步", desc: "完整备份、历史版本与加密同步" },
   { id: "health", title: "健康评分", desc: "100 分制财务健康状态" },
   { id: "future", title: "数据能力", desc: "保险、债务策略、规则引擎、数据质量" },
 ];
@@ -915,7 +923,7 @@ function base64ToBytes(value: string) {
   return bytes;
 }
 
-async function deriveCloudSyncKey(passphrase: string, salt: Uint8Array, iterations: number) {
+async function deriveCloudSyncKey(passphrase: string, salt: Uint8Array<ArrayBuffer>, iterations: number) {
   const passphraseBytes = new TextEncoder().encode(passphrase);
   const baseKey = await window.crypto.subtle.importKey("raw", passphraseBytes, "PBKDF2", false, ["deriveKey"]);
   return window.crypto.subtle.deriveKey(
@@ -1065,10 +1073,10 @@ export default function FinanceDashboard() {
   const [reviewUpdates,setReviewUpdates] = useState<ReviewUpdate[]>([]);
   const [dashboardAsOf,setDashboardAsOf] = useState<string | undefined>();
   const [datedEntries, setDatedEntries] = useState<DatedEntry[]>([]);
+  const [statementImports,setStatementImports] = useState<ImportState>(emptyImportState);
   const [monthlyCashPlan, setMonthlyCashPlan] = useState<MonthlyCashPlan>(initialMonthlyCashPlan);
-  const [ledgerOpen, setLedgerOpen] = useState(false);
   const [activeModules, setActiveModules] = useState<ModuleId[]>([]);
-  const [navigationTarget, setNavigationTarget] = useState<{ id: ModuleId | "overview" } | null>(null);
+  const [navigationTarget, setNavigationTarget] = useState<{ id: ModuleId | "overview" } | null>({id:"overview"});
   const [period, setPeriod] = useState<Period>("月");
   const [selectedMonth, setSelectedMonth] = useState("2026-06");
   const [monthlyRecords, setMonthlyRecords] = useState<MonthRecord[]>(initialMonthRecords);
@@ -1121,6 +1129,7 @@ export default function FinanceDashboard() {
 
   function getPersistedFinanceData(): PersistedFinanceData {
     return {
+      ...(statementImports.sheets.length || statementImports.rows.length || statementImports.batches.length ? {statementImports} : {}),
       salarySettingsVersion,
       annualBudgetPlan,
       financeReviews,
@@ -1186,6 +1195,7 @@ export default function FinanceDashboard() {
     const restoredReviews = saved.financeReviews === undefined ? undefined : parseFinanceReviews(saved.financeReviews);
     const restoredNotes = parseWeeklyNotes(saved.weeklyNotes);
     const restoredEntries = parseDatedEntries(saved.datedEntries);
+    const restoredImports = parseImportState(saved.statementImports);
     const restoredPlan = normalizeAnnualBudgetPlan(saved.annualBudgetPlan);
     const salaryData = migrateSalarySettings(Array.isArray(saved.monthlyRecords) ? saved.monthlyRecords : initialMonthRecords, restoredPlan.salary, saved.salarySettingsVersion);
     setReviewUpdates(restoredUpdates);
@@ -1198,6 +1208,7 @@ export default function FinanceDashboard() {
     if (saved.selectedMonth) setSelectedMonth(saved.selectedMonth);
     setMonthlyRecords(preserveDatedSalaries(salaryData.records, saved.monthlyRecords ?? initialMonthRecords, restoredEntries));
     setDatedEntries(restoredEntries);
+    setStatementImports(restoredImports);
     if (Array.isArray(saved.accounts)) setAccounts(saved.accounts);
     if (Array.isArray(saved.holdings)) setHoldings(saved.holdings);
     if (typeof saved.fxUsd === "number") setFxUsd(saved.fxUsd);
@@ -1375,6 +1386,7 @@ export default function FinanceDashboard() {
     reviewUpdates,
     dashboardAsOf,
     datedEntries,
+    statementImports,
     monthlyCashPlan,
     period,
     selectedMonth,
@@ -1456,10 +1468,11 @@ export default function FinanceDashboard() {
     window.localStorage.setItem(financeSnapshotsKey, JSON.stringify(nextSnapshots));
   }
 
-  function exportBackup() {
+  function exportBackup() { exportBackupData(); }
+  function exportBackupData(dataOverride?:PersistedFinanceData) {
     if (!savedDataReady || cloudSyncing) return;
     try {
-      const backup = localFinanceBackupFile(getCloudSyncBackup(), window.crypto.randomUUID().slice(0, 8));
+      const backup = localFinanceBackupFile(getCloudSyncBackup(dataOverride?{data:dataOverride}:{}), window.crypto.randomUUID().slice(0, 8));
       const url = URL.createObjectURL(new Blob([backup.content], { type: "application/json" }));
       const anchor = document.createElement("a");
       anchor.href = url;
@@ -1470,7 +1483,7 @@ export default function FinanceDashboard() {
         window.setTimeout(() => URL.revokeObjectURL(url), 1000);
       }
       const counts = backup.summary;
-      const message = `已发起本地完整备份下载：${backup.name}。${counts.ledgerMonths} 个月账本、${counts.datedEntries} 笔日期明细、${counts.reviews} 期复盘、${counts.updates} 次更新前后记录、${counts.weeklyNotes} 条独立周说明、${counts.snapshots} 个历史快照、${counts.monthlyArchives} 条月度存档。包含当前仍保留的全部历史，不含未提交的复盘输入；本次导出未上传云端。`;
+      const message = `已发起本地完整备份下载：${backup.name}。${counts.ledgerMonths} 个月账本、${counts.datedEntries} 笔日期明细、${counts.reviews} 期复盘、${counts.updates} 次更新前后记录、${counts.weeklyNotes} 条独立周说明、${counts.snapshots} 个历史快照、${counts.monthlyArchives} 条月度存档、${counts.statementImportBatches??0} 批流水导入历史及全部待核对流水。包含当前仍保留的全部历史，不含未提交的复盘输入；本次导出未上传云端。`;
       setSaveStatus(message);
       setLocalBackupStatus(message);
     } catch {
@@ -1480,7 +1493,7 @@ export default function FinanceDashboard() {
     }
   }
   function exportReviewUpdate(update:ReviewUpdate,side:"before"|"after") {
-    const data={...update[side],reviewUpdates} as PersistedFinanceData;
+    const data={...getPersistedFinanceData(),...update[side],reviewUpdates,statementImports} as PersistedFinanceData;
     const url=URL.createObjectURL(new Blob([JSON.stringify(getCloudSyncBackup({data}),null,2)],{type:"application/json"}));
     const anchor=document.createElement("a");anchor.href=url;anchor.download=`finance-${update.asOf}-${side}-${update.id.replace(/[^a-zA-Z0-9-]/g,"_")}.json`;anchor.click();
     window.setTimeout(()=>URL.revokeObjectURL(url),1000);
@@ -1552,16 +1565,21 @@ export default function FinanceDashboard() {
 
   async function uploadCloudSync(silent = false, backup: CloudSyncBackup = getCloudSyncBackup()) {
     if (!savedDataReady || cloudOperationRef.current) return false;
+    const pending = backup.data.statementImports;
+    if (pending?.sheets.length || pending?.rows.length) {
+      setCloudStatus("流水待核对，云同步已暂停。请先完成核对或移除待导入流水。");
+      return false;
+    }
     if (!cloudSyncSettings.token.trim()) {
       if (!silent) {
-        setActiveModules((items) => (items.includes("cloudSync") ? items : [...items, "cloudSync"]));
+        navigateToSection("cloudSync");
         window.alert("请先填写 GitHub Token。");
       }
       return false;
     }
     if (!cloudPassphrase.trim()) {
       if (!silent) {
-        setActiveModules((items) => (items.includes("cloudSync") ? items : [...items, "cloudSync"]));
+        navigateToSection("cloudSync");
         window.alert("请先填写同步密码。这个密码用于加密云端数据。");
       }
       return false;
@@ -1573,7 +1591,14 @@ export default function FinanceDashboard() {
     try {
       persistLocalFinanceData(backup.data);
       const gist = await pushCloudSyncBackup({
-        backup,
+        backup: {
+          ...backup,
+          snapshots: backup.snapshots.map(snapshot => {
+            const imports = snapshot.data.statementImports;
+            if (!imports?.sheets.length && !imports?.rows.length) return snapshot;
+            return {...snapshot, data: {...snapshot.data, statementImports: {...imports, sheets: [], rows: []}}};
+          }),
+        },
         gistId: cloudSyncSettings.gistId,
         passphrase: cloudPassphrase,
         token: cloudSyncSettings.token,
@@ -2081,6 +2106,25 @@ export default function FinanceDashboard() {
     setMonthlyRecords(records => records.map(record => record.id === selectedMonth ? {...record, budgets: addSpendingDetailPresets(record.budgets)} : record));
   }
 
+  function saveStatementStage(next:ImportState) {
+    if(!savedDataReady)throw new Error("本地数据尚未载入，请稍后再试。");
+    const checked=parseImportState(next);
+    if(JSON.stringify(checked.batches)!==JSON.stringify(statementImports.batches))throw new Error("历史导入记录不可通过待核对清单修改。");
+    try {persistLocalFinanceData({...getPersistedFinanceData(),statementImports:checked});}
+    catch(error){if(error instanceof DOMException&&error.name==="QuotaExceededError")throw new Error("本地空间不足，待核对清单未保存。原账本与历史未改动，请先下载完整备份，并减少单批流水。");throw error;}
+    setStatementImports(checked);
+  }
+  function confirmStatementImport() {
+    if(!savedDataReady)throw new Error("本地数据尚未载入，请稍后再试。");
+    const next=commitStatementImport(getPersistedFinanceData());
+    try {persistLocalFinanceData(next);}
+    catch(error){if(error instanceof DOMException&&error.name==="QuotaExceededError")throw new Error("本地空间不足，本批未入账，原账本与历史完整保留。请先下载完整备份，再减少单批流水。");throw error;}
+    setMonthlyRecords(next.monthlyRecords);setDatedEntries(next.datedEntries??[]);
+    setFinanceReviews(next.financeReviews??[]);setReviewUpdates(next.reviewUpdates??[]);
+    setStatementImports(next.statementImports!);
+    exportBackupData(next);
+  }
+
   function saveDatedEntry(entry:DatedEntry, previousId:string|undefined, mode:EntryMode, group?:Budget["group"]) {
     const next = changeDatedEntry(monthlyRecords,datedEntries,entry,previousId,mode,group === "unassigned" ? undefined : group);
     persistLocalFinanceData({...getPersistedFinanceData(),monthlyRecords:next.records,datedEntries:next.entries});
@@ -2247,17 +2291,12 @@ export default function FinanceDashboard() {
     setFutureCapabilities((items) => items.map((item) => (item.id === id ? { ...item, ...patch } : item)));
   }
 
-  function toggleModule(id: ModuleId) {
-    setLedgerOpen(true);
-    setActiveModules((items) => (items.includes(id) ? items.filter((item) => item !== id) : [...items, id]));
-  }
-
   function navigateToSection(id: ModuleId | "overview") {
-    setLedgerOpen(true);
     if (id !== "overview") {
       setActiveModules((items) => (items.includes(id) ? items : [...items, id]));
     }
     setNavigationTarget({ id });
+    window.scrollTo({top:0,behavior:"instant"});
   }
 
   useEffect(() => {
@@ -2266,6 +2305,7 @@ export default function FinanceDashboard() {
     const frame = window.requestAnimationFrame(() => {
       const target = document.getElementById(`finance-${navigationTarget.id}`);
       if (!target) return;
+      if (navigationTarget.id === "cloudSync") return;
       const stickyHeight = Array.from(document.querySelectorAll<HTMLElement>(".topbar, .selected-title"))
         .reduce((height, header) => window.getComputedStyle(header).position === "sticky"
           ? Math.max(height, header.getBoundingClientRect().height) : height, 0);
@@ -2273,15 +2313,11 @@ export default function FinanceDashboard() {
       target.focus({ preventScroll: true });
       target.scrollIntoView({
         block: "start",
-        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+        behavior: "instant",
       });
     });
     return () => window.cancelAnimationFrame(frame);
   }, [navigationTarget]);
-
-  function openAllModules() {
-    setActiveModules(moduleList.map((item) => item.id));
-  }
 
   const liabilitySummary = liabilities.length
     ? `${liabilities
@@ -2905,52 +2941,13 @@ export default function FinanceDashboard() {
   }
 
   return (
-    <main className="finance-page">
-      <nav className="side-nav" aria-label="财务模块导航">
-        <div className="brand">
-          <span className="brand-mark">PF</span>
-          <div>
-            <strong>个人财务系统</strong>
-            <small>年度预算 / 财务账本</small>
-          </div>
-        </div>
-        <button
-          className={!navigationTarget || navigationTarget.id === "overview" ? "active" : ""}
-          aria-current={!navigationTarget || navigationTarget.id === "overview" ? "location" : undefined}
-          type="button"
-          onClick={() => navigateToSection("overview")}
-        >
-          总览
-        </button>
-        {moduleList.map((item) => (
-          <button
-            className={navigationTarget?.id === item.id ? "active" : ""}
-            aria-current={navigationTarget?.id === item.id ? "location" : undefined}
-            key={item.id}
-            type="button"
-            onClick={() => navigateToSection(item.id)}
-          >
-            {item.title}
-          </button>
-        ))}
-      </nav>
+    <main className="finance-page sure-app">
+      <SureSidebar active={navigationTarget?.id??"overview"} items={moduleList} onNavigate={id=>navigateToSection(id as ModuleId|"overview")} status={saveStatus} syncStatus={cloudStatus}/>
 
       <section className="workspace">
-        <header className="topbar">
-          <div>
-            <h1>长期个人财务管理系统</h1>
-            <p>平时先用手机上的「咔皮记账」记录支出，每周复盘时再同步到这里。早餐、地铁通勤和零食等小额支出不在 App 里逐笔记录，只在这里按周汇总。</p>
-          </div>
-          <div className="period-tabs" aria-label="时间视图">
-            {(["周", "月", "季", "年"] as Period[]).map((item) => (
-              <button className={period === item ? "active" : ""} key={item} onClick={() => setPeriod(item)}>
-                {item}
-              </button>
-            ))}
-          </div>
-        </header>
+        <SureHeader badge={cloudSyncing?"同步中":cloudSyncSettings.gistId?"云同步已配置":"本机账本"} title={navigationTarget?.id==="overview"?"总览":moduleList.find(item=>item.id===navigationTarget?.id)?.title??"总览"} ready={savedDataReady && !cloudSyncing} onExport={exportBackup} onImport={()=>importInputRef.current?.click()} onHistory={()=>setHistoryOpen(open=>!open)}/>
 
-        <section className="data-safety-bar" aria-label="数据保存与备份">
+        <section className="data-safety-bar" aria-label="数据保存与备份" hidden={navigationTarget?.id!=="cloudSync"}>
           <div className="save-indicator">
             <span className={savedDataReady ? "save-dot ready" : "save-dot"} />
             <div>
@@ -2962,9 +2959,6 @@ export default function FinanceDashboard() {
             <button className="primary-button" disabled={!savedDataReady || cloudSyncing} type="button" onClick={() => void saveCurrentData()}>保存当前数据</button>
             <button className="secondary-button" disabled={!savedDataReady || cloudSyncing} type="button" onClick={() => void saveMonthlyArchive()}>保存本月月报</button>
             <button className="secondary-button" disabled={!savedDataReady || cloudSyncing} type="button" onClick={() => void saveSnapshot()}>保存完整版本</button>
-            <button className="secondary-button" type="button" onClick={() => setActiveModules((items) => (items.includes("cloudSync") ? items : [...items, "cloudSync"]))}>
-              打开云同步
-            </button>
             <button className="secondary-button" type="button" onClick={() => setHistoryOpen((open) => !open)}>
               历史版本 {snapshots.length > 0 ? `(${snapshots.length})` : ""}
             </button>
@@ -3013,28 +3007,27 @@ export default function FinanceDashboard() {
           </section>
         )}
 
-        <AnnualBudgetPlanner plan={annualBudgetPlan} onChange={updateAnnualBudgetPlan}
+        {navigationTarget?.id==="budget"&&<AnnualBudgetPlanner plan={annualBudgetPlan} onChange={updateAnnualBudgetPlan}
           saveAction={<button type="button" disabled={!savedDataReady || cloudSyncing} onClick={() => void saveCurrentData()}>保存分配预算</button>}
-          saveStatus={`${saveStatus} · ${cloudStatus}`} />
-        <details className="finance-ledger" open={ledgerOpen} onToggle={event => setLedgerOpen(event.currentTarget.open)}>
-          <summary>查看账本、资产与历史记录 <span>按已保存的月份查看实际数据</span></summary>
-          <p className="ledger-context">预算汇总与上方年度方案和所选月份类型同步。账户余额、资产和历史收支按已录入数据计算；核算当前净资产前，请更新公司借款及各账户余额。</p>
-        <section className="overview" id="finance-overview" tabIndex={-1} aria-labelledby="finance-overview-title">
+          saveStatus={`${saveStatus} · ${cloudStatus}`} />}
+        <div className="finance-ledger sure-ledger">
+        <section className="overview" id="finance-overview" tabIndex={-1} aria-labelledby="finance-overview-title" hidden={navigationTarget?.id!=="overview"}>
+          <SurePageHeading month={selectedMonth} months={monthlyRecords} onMonthChange={setSelectedMonth} onReview={()=>navigateToSection("periodReview")}/>
           <div className="section-title">
             <div>
-              <h2 id="finance-overview-title">账户与收支总览</h2>
-              <p>{accountingLabel} · 10号账期 · {dashboardAsOf ? `最近整期更新截至 ${dashboardAsOf}` : "尚未整期更新"} · 账户与持仓为当前模块余额。</p>
+              <h2 id="finance-overview-title">本期收支</h2>
+              <p>{accountingLabel}</p>
             </div>
-            <span className="pill good">公开页已脱敏</span>
+            <span className="sure-period-note">每月 10 日起算</span>
           </div>
           <div className="overview-grid" aria-label="所选月收支概览">
             {overviewCards.slice(0, 4).map(item => <article key={item.id} data-testid={item.id} className={`overview-card ${item.tone}`}>
               <span>{item.title}</span><strong>{item.value}</strong><small>{item.detail}</small>
             </article>)}
           </div>
-          <ReviewOverview records={financeReviews} accounts={accounts} projects={fundBuckets} onOpen={() => navigateToSection("periodReview")} />
-          <ReviewActivity records={financeReviews} updates={reviewUpdates} />
-          <CycleFocusHistory today={currentDate} records={financeReviews} updates={reviewUpdates} projects={fundBuckets}/>
+          <div className="sure-wealth-strip"><div><WalletCards size={19}/><span>账户现金</span><strong>{money(totals.accountTotal)}</strong></div><div><Landmark size={19}/><span>个人净资产</span><strong>{money(totals.netWorth)}</strong></div><button type="button" onClick={()=>navigateToSection("accounts")}>查看账户 <ArrowRight size={15}/></button></div>
+          <details className="sure-deep-details">
+          <summary>资产与储备明细</summary>
           <article className="total-assets-hero">
             <div className="total-assets-main">
               <span>当前总资产与负债</span>
@@ -3079,17 +3072,16 @@ export default function FinanceDashboard() {
               </article>
             ))}
           </div>
-
+          </details>
           <section className="analytics-section">
             <div className="section-title compact">
               <div>
-                <h2>图表分析区</h2>
-                <p>{accountingLabel} · 10号账期 · 账户余额按最新数据统计。</p>
+                <h2>资金动态</h2>
                 {accounting.undatedCount>0&&<p>历史底表有 {accounting.undatedCount} 项未标日期金额，暂沿用原月份归属。</p>}
                 {accounting.warnings.length>0&&<p role="alert">待确认：{accounting.warnings.join("；")}。待确认金额未补算。</p>}
               </div>
             </div>
-            <div className="chart-grid four">
+            <div className="chart-grid four sure-primary-charts">
               <ChartPanel title="账本现金流日历" summary={accountingLabel}>
                 <CashflowCalendar events={ledgerEvents} />
               </ChartPanel>
@@ -3109,6 +3101,8 @@ export default function FinanceDashboard() {
               <ChartPanel title="本月预算分配" summary={`计划 ${money(totals.budgetUsage.budget)} / 含投资与应急预留`}>
                 <HorizontalBarChart data={monthlyBudgetData} valueFormatter={money} />
               </ChartPanel>
+            </div>
+            <details className="sure-deep-details"><summary>资产结构与长期规划</summary><div className="chart-grid four sure-secondary-charts">
               <ChartPanel title="资产结构" summary={`总资产 ${money(totals.totalAssets)}`}>
                 <DonutChart data={assetStructureData} centerLabel="总资产" centerValue={money(totals.totalAssets)} />
               </ChartPanel>
@@ -3119,39 +3113,17 @@ export default function FinanceDashboard() {
               <ChartPanel title="账本风险矩阵" summary={`${activeMonth.label}账本模型`} className="wide risk-panel">
                 <RiskMatrix data={riskMatrixData} />
               </ChartPanel>
-            </div>
+            </div></details>
           </section>
-
-          <div className="module-grid">
-            {moduleList.map((item) => (
-              <button
-                className={`module-card ${activeModules.includes(item.id) ? "selected" : ""}`}
-                key={item.id}
-                onClick={() => toggleModule(item.id)}
-              >
-                <strong>{item.title}</strong>
-                <span>{item.desc}</span>
-                <em>{activeModules.includes(item.id) ? "已打开，点击关闭" : "打开详情"}</em>
-              </button>
-            ))}
-          </div>
+          <ReviewOverview records={financeReviews} accounts={accounts} projects={fundBuckets} importedFlow={importedWeekFlows(financeReviews,reviewUpdates,fundBuckets).at(-1)} onOpen={() => navigateToSection("periodReview")} />
+          <details className="sure-deep-details"><summary>每周项目与关键事项变化</summary><ReviewActivity records={financeReviews} updates={reviewUpdates}/><CycleFocusHistory today={currentDate} records={financeReviews} updates={reviewUpdates} projects={fundBuckets}/></details>
         </section>
 
         {activeModules.length > 0 && (
           <section className="selected-modules">
-            <div className="section-title selected-title">
-              <div>
-                <h2>已打开模块</h2>
-                <p>可以同时观看多个模块；每个模块左侧是数据，右侧是图表。</p>
-              </div>
-              <div className="panel-actions">
-                <button onClick={openAllModules}>打开全部</button>
-                <button onClick={() => setActiveModules([])}>全部收起</button>
-              </div>
-            </div>
-
             {activeModules.map((moduleId) => (
-              <section className="detail-panel" id={`finance-${moduleId}`} tabIndex={-1} aria-label={moduleList.find(item => item.id === moduleId)?.title} key={moduleId}>
+              <section className="detail-panel" id={`finance-${moduleId}`} tabIndex={-1} aria-label={moduleList.find(item => item.id === moduleId)?.title} key={moduleId} hidden={navigationTarget?.id!==moduleId}>
+                {moduleId==="statementImport"&&<StatementImportPanel state={statementImports} accounts={accounts} months={monthlyRecords} entries={datedEntries} onChange={saveStatementStage} onCommit={confirmStatementImport} onBackup={exportBackup}/>}
                 {moduleId === "income" && (
                   <Module title="收入" desc="收入只看实际到账；炒股月结算单独记录，不进入现金流预测。">
                     <EditableNumber label="每月工资规划（元）" value={annualBudgetPlan.salary} onChange={value => updateAnnualBudgetPlan({...annualBudgetPlan, salary:value})}/>
@@ -3625,6 +3597,7 @@ export default function FinanceDashboard() {
                 </Module>}
                 {moduleId === "periodReview" && (
                   <Module title="周期复盘" desc="本期实际收支与期末余额；整期更新、历史版本及逐账户变化。">
+                    {statementImports.batches.length>0&&<details className="review-method" open><summary>流水周汇总 · 已确认入账</summary><div className="table-wrap"><table><thead><tr><th>所属周 / 截至日</th><th>实际收入</th><th>实际消费</th><th>收支结余</th><th>复盘状态</th></tr></thead><tbody>{importedWeekFlows(financeReviews,reviewUpdates,fundBuckets).reverse().map(week=><tr key={week.start}><th>{week.start} 至 {week.end}</th><td>{reviewMoney(week.income)}</td><td>{reviewMoney(week.spending)}</td><td>{reviewMoney(week.surplus)}</td><td>{week.complete?"收支已更新，原期末余额保留":"收支已入账，期末余额待核对"}</td></tr>)}</tbody></table></div></details>}
                     <FinanceReviewPanel records={financeReviews} plan={annualBudgetPlan} accounts={accounts} investments={{holdings,fxUsd,fxHkd}} goals={plannedGoals.map(({id,name,current})=>({id,name,current}))} dashboardAsOf={dashboardAsOf} sourceSignature={dashboardSourceSignature(getPersistedFinanceData())}
                       onExportBackup={exportBackup} backupReady={savedDataReady && !cloudSyncing} backupStatus={localBackupStatus}
                       weeklyNotes={weeklyNotes} onSaveNote={(week,text)=>{
@@ -3896,7 +3869,7 @@ export default function FinanceDashboard() {
             ))}
           </section>
         )}
-        </details>
+        </div>
       </section>
     </main>
   );
@@ -5706,7 +5679,7 @@ function ProgressList({ data, valueFormatter }: { data: ChartDatum[]; valueForma
 
 function CashflowCalendar({ events }: { events: CashflowEvent[] }) {
   return (
-    <div className="cashflow-calendar">
+    <div className="cashflow-calendar" tabIndex={0} role="region" aria-label="本账期现金流日期明细">
       {!events.length && <p className="muted">暂无日期明细或提醒</p>}
       {events.map((event, index) => (
         <article className={`calendar-event${event.paid ? " calendar-event-paid" : ""}`} key={`${event.date}-${event.item}-${index}`}>

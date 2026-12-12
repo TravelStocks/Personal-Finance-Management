@@ -195,7 +195,7 @@ export function commitReviewModule<T extends DashboardState>(state:T,draft:Revie
     next.selectedMonth=expenseMonth(draft.end);
   }
   if(module==="accounts" || module==="spending" || module==="goals") next.goals=syncAccountGoals(next.goals,next.accounts);
-  const snapshot=(data:DashboardState)=>{const copy={...data};delete copy.reviewUpdates;return structuredClone(copy);};
+  const snapshot=(data:DashboardState)=>{const copy={...data} as Record<string,unknown>;delete copy.reviewUpdates;delete copy.statementImports;return structuredClone(copy);};
   const update:ReviewUpdate={id:`${now}:${(state.reviewUpdates ?? []).length}`,reviewId:`${draft.type}:${draft.start}`,asOf:draft.end,savedAt:now,published:true,module,moduleDraft:patch,before:snapshot(state),after:snapshot(next)};
   next={...next,reviewUpdates:[...(state.reviewUpdates ?? []),update]};
   return {data:next,patch};

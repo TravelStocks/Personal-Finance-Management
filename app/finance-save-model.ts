@@ -50,11 +50,13 @@ export function localFinanceBackupFile(backup: {version: 1; exportedAt: string; 
   const {version, exportedAt, data, snapshots, monthlyArchives} = backup;
   const rows = data as Record<string, unknown>;
   const count = (key: string) => Array.isArray(rows[key]) ? rows[key].length : 0;
+  const intake=rows.statementImports as {batches?:unknown[];rows?:unknown[];sheets?:unknown[]}|undefined;
   const backupSummary = {
     ledgerMonths: count("monthlyRecords"), datedEntries: count("datedEntries"),
     reviews: count("financeReviews"), updates: count("reviewUpdates"),
     weeklyNotes: rows.weeklyNotes && typeof rows.weeklyNotes === "object" ? Object.keys(rows.weeklyNotes).length : 0,
     snapshots: snapshots.length, monthlyArchives: monthlyArchives.length,
+    ...(intake?{statementImportBatches:intake.batches?.length??0,statementPendingRows:intake.rows?.length??0,statementPendingSheets:intake.sheets?.length??0}:{}),
   };
   return {
     name: `personal-finance-full-${stamp}-${uniqueId}.json`,

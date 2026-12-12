@@ -6,7 +6,7 @@ import type {DatedEntry, LedgerMonth} from "./dated-ledger-model";
 import {addParentSupport, mergeManualGoals, type GoalBalance} from "./goal-sync-model";
 
 export type WeekRevision = {original:FinanceReview; spending:string; module?:ReviewModule};
-export type ReviewUpdate = {id:string; reviewId:string; asOf:string; savedAt:string; published:boolean; revisedWeek?:boolean; revisedModule?:ReviewModule; module?:ReviewModule; moduleDraft?:ReviewModulePatch; before:Record<string,unknown>; after:Record<string,unknown>};
+export type ReviewUpdate = {id:string; reviewId:string; asOf:string; savedAt:string; published:boolean; importBatchId?:string; revisedWeek?:boolean; revisedModule?:ReviewModule; module?:ReviewModule; moduleDraft?:ReviewModulePatch; before:Record<string,unknown>; after:Record<string,unknown>};
 export type DashboardState = {
   monthlyRecords:LedgerMonth[]; datedEntries?:DatedEntry[]; financeReviews?:FinanceReview[];
   accounts:Array<{id:string;name:string;type:string;purpose:string;balance:number;includedInPersonal?:boolean}>;
@@ -58,7 +58,10 @@ export function parseReviewUpdates(value:unknown):ReviewUpdate[] {
       if(!Object.hasOwn(reviewModuleLabels,row.module) || !row.moduleDraft || !row.published) throw new Error("模块更新历史无效，未导入。");
       const draft=newReviewDraft("week",row.asOf);
       if(row.reviewId!==`week:${draft.start}`) throw new Error("模块更新历史周期无效，未导入。");
-      row.moduleDraft=normalizeReviewModule(mergeReviewModule(draft,row.moduleDraft),row.module);
+      const unknownTransfers=row.importBatchId&&row.module==="spending" ? {investment:row.moduleDraft.amounts?.investment??null,emergency:row.moduleDraft.amounts?.emergency??null} : undefined;
+      const patch=unknownTransfers?{...row.moduleDraft,amounts:{...row.moduleDraft.amounts!,investment:unknownTransfers.investment??0,emergency:unknownTransfers.emergency??0}}:row.moduleDraft;
+      row.moduleDraft=normalizeReviewModule(mergeReviewModule(draft,patch),row.module);
+      if(unknownTransfers)row.moduleDraft.amounts={...row.moduleDraft.amounts!,...unknownTransfers};
     }
     for(const snapshot of [row.before,row.after]) {
       if(!snapshot || typeof snapshot!=="object" || "reviewUpdates" in snapshot || !["accounts","holdings","balanceAssets","liabilities","monthlyRecords","reminders","fundBuckets","goals"].every(key=>Array.isArray(snapshot[key]))) throw new Error("整期更新历史快照不完整，未导入。");
@@ -145,6 +148,7 @@ export function commitReviewUpdate<T extends DashboardState>(state:T, records:Fi
   const snapshot=(value:DashboardState)=>{
     const copy={...value} as Record<string,unknown>;
     delete copy.reviewUpdates;
+    delete copy.statementImports;
     return structuredClone(copy);
   };
   const update:ReviewUpdate={id:`${now}:${(state.reviewUpdates ?? []).length}`,reviewId:record?.id ?? "import",asOf:record?.end ?? today,savedAt:now,published:request.publish,...(request.revision?{revisedWeek:true,revisedModule:request.revision.module}:{}),before:snapshot(state),after:snapshot(next)};
